@@ -19,11 +19,12 @@ import model.Transaksi;
  * peninjauan dan persetujuan {@link Transaksi} dari pelanggan.
  */
 public class AdminDriver extends Driver {
+    private static int invoiceCounter = 1;
+
     private final Admin akun;
     private final ListBarang listBarang;
     private final ArrayList<Transaksi> listTransaksi;
     private final String catalogFilePath;
-    private int invoiceCounter;
 
     /**
      * Membuat instance {@code AdminDriver}.
@@ -44,7 +45,6 @@ public class AdminDriver extends Driver {
         this.listBarang = listBarang;
         this.listTransaksi = listTransaksi;
         this.catalogFilePath = catalogFilePath;
-        this.invoiceCounter = 1;
     }
 
     /**
