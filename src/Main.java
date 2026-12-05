@@ -1,0 +1,410 @@
+import driver.AdminDriver;
+import driver.CustomerDriver;
+import driver.Driver;
+import exception.AuthException;
+import exception.DataNotFoundException;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+import model.Admin;
+import model.Akun;
+import model.Barang;
+import model.Customer;
+import model.Invoice;
+import model.ListBarang;
+import model.Pembayaran;
+import model.Transaksi;
+import service.AuthService;
+
+/**
+ * Titik masuk utama ({@code Main}) untuk backend sistem Firearms Marketplace.
+ *
+ * <p>Mengelola sesi aktif ({@link Akun} dan {@link Driver}) secara polimorfik:
+ * saat pengguna melakukan {@link #login(String, String)}, sistem secara otomatis
+ * mengarahkan sesi ke {@link AdminDriver} atau {@link CustomerDriver} sesuai peran akun.</p>
+ */
+public class Main {
+    private static final String DEFAULT_CATALOG_PATH = "data/barang.txt";
+
+    private final AuthService authService;
+    private final ListBarang listBarang;
+    private final ArrayList<Transaksi> listTransaksi;
+
+    private Akun akun;
+    private Driver driverAkun;
+
+    /**
+     * Membuat instance controller utama {@code Main} dan memuat katalog awal dari file teks.
+     */
+    public Main() {
+        this.authService = new AuthService();
+        this.listBarang = new ListBarang();
+        this.listTransaksi = new ArrayList<>();
+        muatKatalogAwal();
+    }
+
+    /**
+     * Memuat katalog barang dari {@code data/barang.txt} jika tersedia.
+     */
+    private void muatKatalogAwal() {
+        try {
+            listBarang.muatDariFile(DEFAULT_CATALOG_PATH);
+        } catch (IOException e) {
+            System.err.println("Peringatan: gagal memuat katalog awal (" + e.getMessage() + ")");
+        }
+    }
+
+    /**
+     * Mengembalikan layanan autentikasi untuk dipakai oleh CLI maupun antarmuka GUI.
+     *
+     * @return instance {@link AuthService}
+     */
+    public AuthService getAuthService() {
+        return authService;
+    }
+
+    /**
+     * Mengembalikan katalog barang bersama.
+     *
+     * @return instance {@link ListBarang}
+     */
+    public ListBarang getListBarang() {
+        return listBarang;
+    }
+
+    /**
+     * Mengembalikan daftar transaksi sistem.
+     *
+     * @return daftar {@link Transaksi}
+     */
+    public ArrayList<Transaksi> getListTransaksi() {
+        return listTransaksi;
+    }
+
+    /**
+     * Mengembalikan akun yang sedang login, atau {@code null} jika belum login.
+     *
+     * @return objek {@link Akun} aktif
+     */
+    public Akun getAkun() {
+        return akun;
+    }
+
+    /**
+     * Mengembalikan driver aktif ({@link AdminDriver} atau {@link CustomerDriver}) secara polimorfik.
+     *
+     * @return objek {@link Driver} aktif
+     */
+    public Driver getDriverAkun() {
+        return driverAkun;
+    }
+
+    /**
+     * Memproses autentikasi pengguna dan secara polimorfik membentuk {@link Driver}
+     * yang sesuai dengan peran akun ({@link Admin} atau {@link Customer}).
+     * Method ini dapat dipanggil langsung dari layer GUI (Swing / FlatLaf).
+     *
+     * @param username username pengguna
+     * @param password password pengguna
+     * @return instance {@link Driver} yang siap digunakan
+     * @throws AuthException jika kredensial tidak valid
+     */
+    public Driver login(String username, String password) throws AuthException {
+        Akun authenticated = authService.login(username, password);
+        this.akun = authenticated;
+
+        if (authenticated instanceof Admin) {
+            this.driverAkun = new AdminDriver((Admin) authenticated, listBarang, listTransaksi, DEFAULT_CATALOG_PATH);
+        } else if (authenticated instanceof Customer) {
+            this.driverAkun = new CustomerDriver((Customer) authenticated, listBarang, listTransaksi, DEFAULT_CATALOG_PATH);
+        } else {
+            throw new AuthException("Peran akun tidak dikenali: " + authenticated.getRole());
+        }
+        return this.driverAkun;
+    }
+
+    /**
+     * Menjalankan alur login interaktif berbasis konsol (CLI) sesuai kontrak Class Diagram.
+     */
+    public void login() {
+        Scanner scanner = new Scanner(System.in);
+        boolean berjalan = true;
+
+        System.out.println("============================================");
+        System.out.println("   ARMORY MARKETPLACE - BACKEND CLI DEMO    ");
+        System.out.println("============================================");
+
+        while (berjalan) {
+            System.out.println("\n1. Login");
+            System.out.println("2. Registrasi Customer Baru");
+            System.out.println("0. Keluar Aplikasi");
+            System.out.print("Pilih menu: ");
+            String pilihan = scanner.nextLine().trim();
+
+            switch (pilihan) {
+                case "1":
+                    prosesLoginCli(scanner);
+                    break;
+                case "2":
+                    prosesRegistrasiCli(scanner);
+                    break;
+                case "0":
+                    berjalan = false;
+                    System.out.println("Terima kasih telah menggunakan Armory Marketplace.");
+                    break;
+                default:
+                    System.out.println("Pilihan tidak valid.");
+            }
+        }
+    }
+
+    /**
+     * Mengakhiri sesi akun dan driver yang sedang aktif.
+     */
+    public void logout() {
+        this.akun = null;
+        this.driverAkun = null;
+    }
+
+    private void prosesLoginCli(Scanner scanner) {
+        System.out.print("Username: ");
+        String username = scanner.nextLine();
+        System.out.print("Password: ");
+        String password = scanner.nextLine();
+
+        try {
+            Driver driver = login(username, password);
+            System.out.println("Login berhasil sebagai " + akun.getRole() + " (" + akun.getNamaLengkap() + ").");
+            if (driver instanceof AdminDriver) {
+                jalankanMenuAdmin((AdminDriver) driver, scanner);
+            } else if (driver instanceof CustomerDriver) {
+                jalankanMenuCustomer((CustomerDriver) driver, scanner);
+            }
+        } catch (AuthException e) {
+            System.out.println("[AUTH ERROR] " + e.getMessage());
+        }
+    }
+
+    private void prosesRegistrasiCli(Scanner scanner) {
+        System.out.print("Username baru  : ");
+        String username = scanner.nextLine();
+        System.out.print("Password baru  : ");
+        String password = scanner.nextLine();
+        System.out.print("Nama lengkap   : ");
+        String nama = scanner.nextLine();
+        System.out.print("Nomor lisensi  : ");
+        String lisensi = scanner.nextLine();
+
+        try {
+            Customer baru = authService.registrasiCustomer(username, password, nama, lisensi);
+            System.out.println("Registrasi berhasil: " + baru.tampilkanProfil());
+        } catch (AuthException e) {
+            System.out.println("[REGISTRASI GAGAL] " + e.getMessage());
+        }
+    }
+
+    private void jalankanMenuAdmin(AdminDriver adminDriver, Scanner scanner) {
+        boolean aktif = true;
+        while (aktif) {
+            adminDriver.tampilkanMenu();
+            System.out.print("Pilih aksi admin: ");
+            String pilihan = scanner.nextLine().trim();
+
+            try {
+                switch (pilihan) {
+                    case "1":
+                        tampilkanDaftarBarang(adminDriver.getListBarang().getBarang());
+                        break;
+                    case "2":
+                        System.out.print("ID Barang (cth WPN-007): ");
+                        String id = scanner.nextLine().trim();
+                        System.out.print("Nama Barang: ");
+                        String nama = scanner.nextLine().trim();
+                        System.out.print("Kategori: ");
+                        String kategori = scanner.nextLine().trim();
+                        System.out.print("Kaliber: ");
+                        String kaliber = scanner.nextLine().trim();
+                        System.out.print("Harga: ");
+                        double harga = Double.parseDouble(scanner.nextLine().trim());
+                        System.out.print("Stok: ");
+                        int stok = Integer.parseInt(scanner.nextLine().trim());
+                        adminDriver.tambahBarang(new Barang(id, nama, kategori, kaliber, harga, stok));
+                        System.out.println("Barang berhasil ditambahkan.");
+                        break;
+                    case "3":
+                        System.out.print("ID Barang yang diedit: ");
+                        String idEdit = scanner.nextLine().trim();
+                        System.out.print("Nama Baru: ");
+                        String namaBaru = scanner.nextLine().trim();
+                        System.out.print("Kategori Baru: ");
+                        String katBaru = scanner.nextLine().trim();
+                        System.out.print("Kaliber Baru: ");
+                        String kalBaru = scanner.nextLine().trim();
+                        System.out.print("Harga Baru: ");
+                        double hargaBaru = Double.parseDouble(scanner.nextLine().trim());
+                        System.out.print("Stok Baru: ");
+                        int stokBaru = Integer.parseInt(scanner.nextLine().trim());
+                        adminDriver.editBarang(idEdit, namaBaru, katBaru, kalBaru, hargaBaru, stokBaru);
+                        System.out.println("Barang berhasil diperbarui.");
+                        break;
+                    case "4":
+                        System.out.print("ID Barang yang dihapus: ");
+                        String idHapus = scanner.nextLine().trim();
+                        adminDriver.hapusBarang(idHapus);
+                        System.out.println("Barang berhasil dihapus.");
+                        break;
+                    case "5":
+                        List<Transaksi> semua = adminDriver.getListTransaksi();
+                        if (semua.isEmpty()) {
+                            System.out.println("Belum ada transaksi.");
+                        } else {
+                            for (Transaksi trx : semua) {
+                                System.out.println(trx);
+                            }
+                        }
+                        break;
+                    case "6":
+                        System.out.print("Masukkan ID Transaksi yang diterima: ");
+                        String idTrx = scanner.nextLine().trim();
+                        Invoice invoice = adminDriver.terimaTransaksi(idTrx);
+                        System.out.println("Transaksi diterima! Invoice diterbitkan:");
+                        System.out.println(invoice.formatInvoice());
+                        break;
+                    case "0":
+                        logout();
+                        aktif = false;
+                        System.out.println("Logout berhasil.");
+                        break;
+                    default:
+                        System.out.println("Pilihan tidak valid.");
+                }
+            } catch (DataNotFoundException | IllegalArgumentException | IllegalStateException e) {
+                System.out.println("[ERROR] " + e.getMessage());
+            }
+        }
+    }
+
+    private void jalankanMenuCustomer(CustomerDriver customerDriver, Scanner scanner) {
+        boolean aktif = true;
+        while (aktif) {
+            customerDriver.tampilkanMenu();
+            System.out.print("Pilih aksi customer: ");
+            String pilihan = scanner.nextLine().trim();
+
+            try {
+                switch (pilihan) {
+                    case "1":
+                        tampilkanDaftarBarang(customerDriver.lihatDaftarBarang());
+                        break;
+                    case "2":
+                        System.out.print("Masukkan ID Barang: ");
+                        String idBarang = scanner.nextLine().trim();
+                        System.out.print("Jumlah beli: ");
+                        int jumlah = Integer.parseInt(scanner.nextLine().trim());
+                        customerDriver.tambahKeKeranjang(idBarang, jumlah);
+                        System.out.println("Barang berhasil ditambahkan ke keranjang.");
+                        break;
+                    case "3":
+                        List<Barang> isi = customerDriver.getKeranjang().getBarang();
+                        if (isi.isEmpty()) {
+                            System.out.println("Keranjang belanja masih kosong.");
+                        } else {
+                            for (Barang item : isi) {
+                                System.out.printf("- [%s] %s x%d (Rp %,.0f)%n",
+                                        item.getId(), item.getNama(), item.getStok(), item.getHarga() * item.getStok());
+                            }
+                            System.out.printf("Total sementara: Rp %,.0f%n", customerDriver.getKeranjang().hitungTotal());
+                        }
+                        break;
+                    case "4":
+                        System.out.println("Pilih Metode Pembayaran: 1. QRIS | 2. Bank | 3. COD");
+                        System.out.print("Pilihan: ");
+                        String metode = scanner.nextLine().trim();
+                        Pembayaran pembayaran = buatPembayaranSementara(metode);
+                        Transaksi trx = customerDriver.checkout(pembayaran);
+                        System.out.println("Checkout berhasil! Menunggu persetujuan admin.");
+                        System.out.println(trx);
+                        break;
+                    case "5":
+                        List<Invoice> history = customerDriver.lihatHistoryBelanja();
+                        if (history.isEmpty()) {
+                            System.out.println("Belum ada transaksi selesai.");
+                        } else {
+                            for (Invoice inv : history) {
+                                System.out.println(inv.formatInvoice());
+                            }
+                        }
+                        break;
+                    case "0":
+                        logout();
+                        aktif = false;
+                        System.out.println("Logout berhasil.");
+                        break;
+                    default:
+                        System.out.println("Pilihan tidak valid.");
+                }
+            } catch (DataNotFoundException | IllegalArgumentException | IllegalStateException e) {
+                System.out.println("[ERROR] " + e.getMessage());
+            }
+        }
+    }
+
+    private void tampilkanDaftarBarang(List<Barang> daftar) {
+        if (daftar.isEmpty()) {
+            System.out.println("Katalog barang kosong.");
+            return;
+        }
+        System.out.println("\n--- Katalog Armory Marketplace ---");
+        for (Barang item : daftar) {
+            System.out.println(item);
+        }
+    }
+
+    /**
+     * Factory sementara untuk metode pembayaran pada demo CLI sebelum kelas konkret
+     * {@code QRIS}, {@code Bank}, dan {@code COD} digabungkan oleh tim terkait.
+     */
+    private Pembayaran buatPembayaranSementara(String pilihan) {
+        final String namaMetode;
+        final String prefix;
+        switch (pilihan) {
+            case "1":
+                namaMetode = "QRIS";
+                prefix = "QRIS";
+                break;
+            case "2":
+                namaMetode = "Transfer Bank";
+                prefix = "BANK";
+                break;
+            case "3":
+                namaMetode = "COD";
+                prefix = "COD";
+                break;
+            default:
+                throw new IllegalArgumentException("Pilihan metode pembayaran tidak valid.");
+        }
+        String idBayar = prefix + "-" + System.currentTimeMillis() % 100000;
+        return new Pembayaran(idBayar) {
+            @Override
+            public String getNamaMetode() {
+                return namaMetode;
+            }
+
+            @Override
+            public boolean prosesPembayaran(double jumlah) {
+                return jumlah > 0;
+            }
+        };
+    }
+
+    /**
+     * Entry point aplikasi Java.
+     *
+     * @param args argumen baris perintah
+     */
+    public static void main(String[] args) {
+        Main app = new Main();
+        app.login();
+    }
+}
