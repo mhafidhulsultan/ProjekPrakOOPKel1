@@ -1,0 +1,230 @@
+package driver;
+
+import exception.DataNotFoundException;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import model.Akun;
+import model.Barang;
+import model.Customer;
+import model.Invoice;
+import model.Keranjang;
+import model.ListBarang;
+import model.Pembayaran;
+import model.Transaksi;
+
+/**
+ * Penggerak operasi khusus {@link Customer}.
+ * Menangani penelusuran katalog {@link Barang}, pengelolaan {@link Keranjang},
+ * proses checkout beserta pemilihan {@link Pembayaran}, dan riwayat belanja ({@link Invoice}).
+ */
+public class CustomerDriver extends Driver {
+    private static int transaksiCounter = 1;
+
+    private final Customer akun;
+    private Transaksi transaksi;
+    private final ListBarang barang;
+    private final ArrayList<Transaksi> listTransaksiSistem;
+    private final String catalogFilePath;
+
+    /**
+     * Membuat instance {@code CustomerDriver}.
+     *
+     * @param akun                akun {@link Customer} yang sedang login
+     * @param barang              katalog barang bersama
+     * @param listTransaksiSistem antrean transaksi bersama yang dipantau admin
+     * @param catalogFilePath     lokasi file teks katalog (opsional, boleh null)
+     */
+    public CustomerDriver(Customer akun, ListBarang barang,
+                          ArrayList<Transaksi> listTransaksiSistem, String catalogFilePath) {
+        if (akun == null) {
+            throw new IllegalArgumentException("Akun customer tidak boleh null.");
+        }
+        if (barang == null || listTransaksiSistem == null) {
+            throw new IllegalArgumentException("ListBarang dan listTransaksiSistem tidak boleh null.");
+        }
+        this.akun = akun;
+        this.barang = barang;
+        this.listTransaksiSistem = listTransaksiSistem;
+        this.catalogFilePath = catalogFilePath;
+    }
+
+    /**
+     * Konstruktor overloaded {@code CustomerDriver} dengan lokasi katalog default {@code data/barang.txt}.
+     *
+     * @param akun                akun {@link Customer} yang sedang login
+     * @param barang              katalog barang bersama
+     * @param listTransaksiSistem antrean transaksi bersama
+     */
+    public CustomerDriver(Customer akun, ListBarang barang, ArrayList<Transaksi> listTransaksiSistem) {
+        this(akun, barang, listTransaksiSistem, "data/barang.txt");
+    }
+
+    @Override
+    public Akun getAkun() {
+        return akun;
+    }
+
+    /**
+     * Mengembalikan objek {@link Customer} secara spesifik.
+     *
+     * @return akun customer aktif
+     */
+    public Customer getCustomer() {
+        return akun;
+    }
+
+    /**
+     * Mengembalikan transaksi terakhir yang dibuat pada sesi ini.
+     *
+     * @return transaksi terakhir, atau {@code null} jika belum checkout
+     */
+    public Transaksi getTransaksiTerakhir() {
+        return transaksi;
+    }
+
+    @Override
+    public String getRoleTitle() {
+        return "PANEL CUSTOMER - ARMORY MARKETPLACE";
+    }
+
+    @Override
+    public List<String> getMenuOptions() {
+        return Collections.unmodifiableList(Arrays.asList(
+                "Lihat Daftar Barang",
+                "Tambah Barang ke Keranjang",
+                "Lihat Keranjang Belanja",
+                "Checkout & Pilih Metode Pembayaran",
+                "Lihat History Belanja (Invoice Selesai)"
+        ));
+    }
+
+    /**
+     * Mengembalikan daftar seluruh barang yang dijual pada marketplace.
+     *
+     * @return daftar barang tersedia
+     */
+    public List<Barang> lihatDaftarBarang() {
+        return barang.getBarang();
+    }
+
+    /**
+     * Mencari barang berdasarkan kata kunci nama atau kategori.
+     *
+     * @param kataKunci kata kunci pencarian
+     * @return daftar barang yang cocok
+     */
+    public ArrayList<Barang> cariBarang(String kataKunci) {
+        return barang.cariBarang(kataKunci);
+    }
+
+    /**
+     * Memasukkan barang dari katalog ke dalam {@link Keranjang} milik customer.
+     *
+     * @param idBarang kode unik barang di katalog
+     * @param jumlah   jumlah unit yang ingin dibeli
+     * @throws DataNotFoundException    jika ID barang tidak ditemukan di katalog
+     * @throws IllegalArgumentException jika jumlah tidak valid atau melebihi stok
+     */
+    public void tambahKeKeranjang(String idBarang, int jumlah) throws DataNotFoundException {
+        if (jumlah <= 0) {
+            throw new IllegalArgumentException("Jumlah barang harus lebih dari 0.");
+        }
+        Barang itemKatalog = barang.cariById(idBarang);
+        if (jumlah > itemKatalog.getStok()) {
+            throw new IllegalArgumentException("Stok tidak mencukupi. Stok tersedia: " + itemKatalog.getStok());
+        }
+        akun.getKeranjang().tambahBarang(itemKatalog, jumlah);
+    }
+
+    /**
+     * Menghapus barang tertentu dari keranjang customer.
+     *
+     * @param idBarang kode barang yang akan dihapus
+     * @return {@code true} jika berhasil dihapus
+     */
+    public boolean hapusDariKeranjang(String idBarang) {
+        return akun.getKeranjang().hapusBarang(idBarang);
+    }
+
+    /**
+     * Mengembalikan {@link Keranjang} milik customer aktif.
+     *
+     * @return keranjang belanja
+     */
+    public Keranjang getKeranjang() {
+        return akun.getKeranjang();
+    }
+
+    /**
+     * Melakukan checkout seluruh isi keranjang dengan metode pembayaran yang dipilih,
+     * mengurangi stok katalog, dan mengirimkan {@link Transaksi} ke antrean admin.
+     *
+     * @param metodePembayaran implementasi konkret {@link Pembayaran} (QRIS, Bank, atau COD)
+     * @return objek {@link Transaksi} yang baru dibuat
+     * @throws DataNotFoundException    jika salah satu barang di keranjang tidak lagi tersedia di katalog
+     * @throws IllegalStateException    jika keranjang kosong atau pembayaran ditolak
+     */
+    public Transaksi checkout(Pembayaran metodePembayaran) throws DataNotFoundException {
+        Keranjang keranjang = akun.getKeranjang();
+        if (keranjang.isKosong()) {
+            throw new IllegalStateException("Keranjang masih kosong. Tambahkan barang sebelum checkout.");
+        }
+        if (metodePembayaran == null) {
+            throw new IllegalArgumentException("Metode pembayaran harus dipilih.");
+        }
+
+        // Validasi ketersediaan stok seluruh item terlebih dahulu sebelum mengurangi stok.
+        List<Barang> itemKeranjang = keranjang.getBarang();
+        for (Barang item : itemKeranjang) {
+            Barang katalogItem = barang.cariById(item.getId());
+            if (item.getStok() > katalogItem.getStok()) {
+                throw new IllegalStateException("Stok '" + katalogItem.getNama()
+                        + "' tidak mencukupi (tersisa " + katalogItem.getStok() + ").");
+            }
+        }
+
+        double totalBayar = keranjang.hitungTotal();
+        if (!metodePembayaran.prosesPembayaran(totalBayar)) {
+            throw new IllegalStateException("Pembayaran melalui " + metodePembayaran.getNamaMetode() + " gagal diproses.");
+        }
+
+        for (Barang item : itemKeranjang) {
+            Barang katalogItem = barang.cariById(item.getId());
+            katalogItem.kurangiStok(item.getStok());
+        }
+
+        String idTransaksi = String.format("TRX-%04d", transaksiCounter++);
+        ArrayList<Barang> itemDibeli = keranjang.salinIsiKeranjang();
+        Transaksi transaksiBaru = new Transaksi(idTransaksi, akun, itemDibeli, metodePembayaran);
+
+        this.transaksi = transaksiBaru;
+        listTransaksiSistem.add(transaksiBaru);
+        keranjang.kosongkan();
+        simpanKatalogJikaTersedia();
+
+        return transaksiBaru;
+    }
+
+    /**
+     * Mengembalikan daftar riwayat belanja ({@link Invoice}) yang telah diterima oleh admin.
+     *
+     * @return daftar invoice selesai milik customer
+     */
+    public List<Invoice> lihatHistoryBelanja() {
+        return akun.getInvoiceSelesai();
+    }
+
+    private void simpanKatalogJikaTersedia() {
+        if (catalogFilePath == null || catalogFilePath.trim().isEmpty()) {
+            return;
+        }
+        try {
+            barang.simpanKeFile(catalogFilePath);
+        } catch (IOException e) {
+            System.err.println("Peringatan: gagal menyimpan pembaruan stok ke " + catalogFilePath);
+        }
+    }
+}
