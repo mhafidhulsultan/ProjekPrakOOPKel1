@@ -1,11 +1,27 @@
 package model;
 
-public class COD implements Pembayaran {
-    @Override
-    public String prosesPembayaran(double nominal) {
-        return "Pembayaran Cash on Delivery (COD) sebesar Rp" + nominal + " akan ditagihkan saat barang militer tiba.";
+/**
+ * Implementasi metode pembayaran Cash on Delivery (COD).
+ * Mewarisi {@link Pembayaran} sehingga dapat diproses secara polimorfik.
+ */
+public class COD extends Pembayaran {
+
+    /**
+     * Membuat pembayaran COD dengan ID unik.
+     *
+     * @param id kode unik pembayaran
+     */
+    public COD(String id) {
+        super(id);
     }
 
     @Override
-    public String getJenisPembayaran() { return "COD"; }
+    public String getNamaMetode() {
+        return "COD";
+    }
+
+    @Override
+    public boolean prosesPembayaran(double jumlah) {
+        return jumlah > 0;
+    }
 }

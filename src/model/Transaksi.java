@@ -5,6 +5,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Merepresentasikan transaksi checkout yang dibuat oleh {@link Customer}
@@ -12,6 +13,7 @@ import java.util.List;
  */
 public class Transaksi {
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+    private static final Locale INDONESIA = Locale.forLanguageTag("id-ID");
 
     private final String idTransaksi;
     private final Customer akun;
@@ -96,7 +98,7 @@ public class Transaksi {
     @Override
     public String toString() {
         String status = diterima ? "DITERIMA" : "MENUNGGU PERSETUJUAN";
-        return String.format("[%s] %s | Customer: %s | Metode: %s | Total: Rp %,.0f | Status: %s",
+        return String.format(INDONESIA, "[%s] %s | Customer: %s | Metode: %s | Total: Rp %,.0f | Status: %s",
                 idTransaksi,
                 tanggalTransaksi.format(FORMATTER),
                 akun.getNamaLengkap(),

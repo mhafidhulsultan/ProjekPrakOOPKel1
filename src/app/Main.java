@@ -1,3 +1,5 @@
+package app;
+
 import driver.AdminDriver;
 import driver.CustomerDriver;
 import driver.Driver;
@@ -6,6 +8,7 @@ import exception.DataNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Scanner;
 import model.Admin;
 import model.Akun;
@@ -16,6 +19,7 @@ import model.ListBarang;
 import model.Pembayaran;
 import model.Transaksi;
 import service.AuthService;
+import service.PembayaranFactory;
 
 /**
  * Titik masuk utama ({@code Main}) untuk backend sistem Firearms Marketplace.
@@ -103,7 +107,7 @@ public class Main {
     /**
      * Memproses autentikasi pengguna dan secara polimorfik membentuk {@link Driver}
      * yang sesuai dengan peran akun ({@link Admin} atau {@link Customer}).
-     * Method ini dapat dipanggil langsung dari layer GUI (Swing / FlatLaf).
+     * Method ini dipanggil oleh layer GUI JavaFX maupun CLI.
      *
      * @param username username pengguna
      * @param password password pengguna
@@ -157,6 +161,21 @@ public class Main {
                     System.out.println("Pilihan tidak valid.");
             }
         }
+    }
+
+    /**
+     * Mendaftarkan akun customer baru dari layer GUI maupun CLI.
+     *
+     * @param username     username unik pelanggan
+     * @param password     password minimal 4 karakter
+     * @param namaLengkap  nama lengkap pelanggan
+     * @param nomorLisensi nomor lisensi kepemilikan / pembelian
+     * @return objek {@link Customer} yang baru dibuat
+     * @throws AuthException jika username sudah terdaftar atau input tidak valid
+     */
+    public Customer registrasiCustomer(String username, String password, String namaLengkap, String nomorLisensi)
+            throws AuthException {
+        return authService.registrasiCustomer(username, password, namaLengkap, nomorLisensi);
     }
 
     /**
@@ -311,17 +330,19 @@ public class Main {
                             System.out.println("Keranjang belanja masih kosong.");
                         } else {
                             for (Barang item : isi) {
-                                System.out.printf("- [%s] %s x%d (Rp %,.0f)%n",
+                                System.out.printf(Locale.forLanguageTag("id-ID"),
+                                        "- [%s] %s x%d (Rp %,.0f)%n",
                                         item.getId(), item.getNama(), item.getStok(), item.getHarga() * item.getStok());
                             }
-                            System.out.printf("Total sementara: Rp %,.0f%n", customerDriver.getKeranjang().hitungTotal());
+                            System.out.printf(Locale.forLanguageTag("id-ID"),
+                                    "Total sementara: Rp %,.0f%n", customerDriver.getKeranjang().hitungTotal());
                         }
                         break;
                     case "4":
                         System.out.println("Pilih Metode Pembayaran: 1. QRIS | 2. Bank | 3. COD");
                         System.out.print("Pilihan: ");
                         String metode = scanner.nextLine().trim();
-                        Pembayaran pembayaran = buatPembayaranSementara(metode);
+                        Pembayaran pembayaran = buatPembayaran(metode);
                         Transaksi trx = customerDriver.checkout(pembayaran);
                         System.out.println("Checkout berhasil! Menunggu persetujuan admin.");
                         System.out.println(trx);
@@ -362,49 +383,39 @@ public class Main {
     }
 
     /**
-     * Factory sementara untuk metode pembayaran pada demo CLI sebelum kelas konkret
-     * {@code QRIS}, {@code Bank}, dan {@code COD} digabungkan oleh tim terkait.
+     * Membuat objek pembayaran konkret sesuai pilihan menu CLI.
+     * Pemilihan dilakukan secara polimorfik melalui referensi {@link Pembayaran}.
+     *
+     * @param pilihan kode metode pembayaran ({@code 1} QRIS, {@code 2} Bank, {@code 3} COD)
+     * @return implementasi {@link Pembayaran} yang sesuai
+     * @throws IllegalArgumentException jika pilihan tidak dikenal
      */
-    private Pembayaran buatPembayaranSementara(String pilihan) {
-        final String namaMetode;
-        final String prefix;
+    private Pembayaran buatPembayaran(String pilihan) {
         switch (pilihan) {
             case "1":
-                namaMetode = "QRIS";
-                prefix = "QRIS";
-                break;
+                return PembayaranFactory.buat("QRIS");
             case "2":
-                namaMetode = "Transfer Bank";
-                prefix = "BANK";
-                break;
+                return PembayaranFactory.buat("BANK", "BNI");
             case "3":
-                namaMetode = "COD";
-                prefix = "COD";
-                break;
+                return PembayaranFactory.buat("COD");
             default:
                 throw new IllegalArgumentException("Pilihan metode pembayaran tidak valid.");
         }
-        String idBayar = prefix + "-" + System.currentTimeMillis() % 100000;
-        return new Pembayaran(idBayar) {
-            @Override
-            public String getNamaMetode() {
-                return namaMetode;
-            }
-
-            @Override
-            public boolean prosesPembayaran(double jumlah) {
-                return jumlah > 0;
-            }
-        };
     }
 
     /**
-     * Entry point aplikasi Java.
+     * Entry point aplikasi. Secara default membuka antarmuka JavaFX.
+     * Gunakan argumen {@code --cli} untuk menjalankan demo berbasis konsol.
      *
      * @param args argumen baris perintah
      */
     public static void main(String[] args) {
-        Main app = new Main();
-        app.login();
+        for (String arg : args) {
+            if ("--cli".equalsIgnoreCase(arg)) {
+                new Main().login();
+                return;
+            }
+        }
+        gui.ArmoryApp.launchApp(args);
     }
 }

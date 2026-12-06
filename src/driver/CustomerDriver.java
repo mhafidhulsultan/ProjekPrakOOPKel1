@@ -133,10 +133,36 @@ public class CustomerDriver extends Driver {
             throw new IllegalArgumentException("Jumlah barang harus lebih dari 0.");
         }
         Barang itemKatalog = barang.cariById(idBarang);
-        if (jumlah > itemKatalog.getStok()) {
-            throw new IllegalArgumentException("Stok tidak mencukupi. Stok tersedia: " + itemKatalog.getStok());
+        int jumlahDiKeranjang = 0;
+        for (Barang item : akun.getKeranjang().getBarang()) {
+            if (item.getId().equalsIgnoreCase(idBarang)) {
+                jumlahDiKeranjang = item.getStok();
+                break;
+            }
+        }
+        if (jumlahDiKeranjang + jumlah > itemKatalog.getStok()) {
+            throw new IllegalArgumentException("Stok tidak mencukupi. Sisa stok: " + itemKatalog.getStok());
         }
         akun.getKeranjang().tambahBarang(itemKatalog, jumlah);
+    }
+
+    /**
+     * Mengubah jumlah item yang sudah ada di keranjang customer.
+     *
+     * @param idBarang kode barang yang jumlahnya diubah
+     * @param jumlah   jumlah baru
+     * @throws DataNotFoundException    jika barang tidak ada di katalog
+     * @throws IllegalArgumentException jika jumlah tidak valid atau melebihi stok
+     */
+    public void ubahJumlahKeranjang(String idBarang, int jumlah) throws DataNotFoundException {
+        if (jumlah <= 0) {
+            throw new IllegalArgumentException("Jumlah barang harus lebih dari 0.");
+        }
+        Barang itemKatalog = barang.cariById(idBarang);
+        if (jumlah > itemKatalog.getStok()) {
+            throw new IllegalArgumentException("Stok tidak mencukupi. Sisa stok: " + itemKatalog.getStok());
+        }
+        akun.getKeranjang().ubahJumlah(idBarang, jumlah);
     }
 
     /**
@@ -147,6 +173,13 @@ public class CustomerDriver extends Driver {
      */
     public boolean hapusDariKeranjang(String idBarang) {
         return akun.getKeranjang().hapusBarang(idBarang);
+    }
+
+    /**
+     * Mengosongkan seluruh isi keranjang customer.
+     */
+    public void kosongkanKeranjang() {
+        akun.getKeranjang().kosongkan();
     }
 
     /**
@@ -215,6 +248,22 @@ public class CustomerDriver extends Driver {
      */
     public List<Invoice> lihatHistoryBelanja() {
         return akun.getInvoiceSelesai();
+    }
+
+    /**
+     * Mengembalikan seluruh transaksi milik customer aktif, baik yang masih
+     * menunggu persetujuan maupun yang sudah diterima admin.
+     *
+     * @return daftar transaksi milik customer
+     */
+    public List<Transaksi> lihatTransaksiSaya() {
+        ArrayList<Transaksi> hasil = new ArrayList<>();
+        for (Transaksi trx : listTransaksiSistem) {
+            if (trx.getAkun().getId().equalsIgnoreCase(akun.getId())) {
+                hasil.add(trx);
+            }
+        }
+        return Collections.unmodifiableList(hasil);
     }
 
     private void simpanKatalogJikaTersedia() {

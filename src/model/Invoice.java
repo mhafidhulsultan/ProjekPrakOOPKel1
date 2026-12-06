@@ -2,6 +2,7 @@ package model;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 
 /**
  * Merepresentasikan bukti pembelian ({@code Invoice}) yang diterbitkan setelah
@@ -9,6 +10,7 @@ import java.time.format.DateTimeFormatter;
  */
 public class Invoice {
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+    private static final Locale INDONESIA = Locale.forLanguageTag("id-ID");
 
     private final String idInvoice;
     private final Transaksi transaksi;
@@ -69,18 +71,18 @@ public class Invoice {
         sb.append("----------------------------------------\n");
         for (Barang item : transaksi.getBarang()) {
             double subtotal = item.getHarga() * item.getStok();
-            sb.append(String.format("- %s x%d @ Rp %,.0f = Rp %,.0f%n",
+            sb.append(String.format(INDONESIA, "- %s x%d @ Rp %,.0f = Rp %,.0f%n",
                     item.getNama(), item.getStok(), item.getHarga(), subtotal));
         }
         sb.append("----------------------------------------\n");
-        sb.append(String.format("TOTAL BAYAR  : Rp %,.0f%n", transaksi.hitungTotal()));
+        sb.append(String.format(INDONESIA, "TOTAL BAYAR  : Rp %,.0f%n", transaksi.hitungTotal()));
         sb.append("========================================");
         return sb.toString();
     }
 
     @Override
     public String toString() {
-        return String.format("[%s] Transaksi %s | %s | Total: Rp %,.0f",
+        return String.format(INDONESIA, "[%s] Transaksi %s | %s | Total: Rp %,.0f",
                 idInvoice, transaksi.getIdTransaksi(), pembayaran.getNamaMetode(), transaksi.hitungTotal());
     }
 }

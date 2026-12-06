@@ -50,12 +50,12 @@ Soal UAS meminta sistem perbelanjaan online berbasis Java dengan GUI, autentikas
 - antarmuka CLI untuk demonstrasi alur,
 - katalog barang pada `data/barang.txt`.
 
-Namun, ada beberapa masalah yang harus diselesaikan sebelum pengumpulan:
+Temuan awal yang menjadi dasar rilis ini (status per 6 Desember 2026):
 
-1. **GUI belum ada.** Folder `src/gui` masih kosong, sedangkan soal mewajibkan GUI.
-2. **Kelas pembayaran tidak konsisten.** `QRIS`, `Bank`, dan `COD` masih ditulis sebagai implementasi interface, sedangkan `Pembayaran` adalah abstract class. Kelas-kelas tersebut belum dapat dikompilasi jika dirujuk langsung.
-3. **Belum ada build tool.** Proyek masih dikompilasi manual dengan `javac`, sehingga penambahan dependensi JavaFX akan menyulitkan.
-4. **Belum ada dokumen acuan.** Tanpa PRD dan SRS, prioritas pekerjaan, kriteria penerimaan, dan pembagian tugas berisiko tidak konsisten.
+1. **GUI belum ada.** Folder `src/gui` masih kosong, sedangkan soal mewajibkan GUI. **Status: selesai** — GUI JavaFX sudah tersedia di `src/gui`.
+2. **Kelas pembayaran tidak konsisten.** `QRIS`, `Bank`, dan `COD` masih ditulis sebagai implementasi interface, sedangkan `Pembayaran` adalah abstract class. **Status: selesai** — ketiganya kini `extends Pembayaran` dan dibuat melalui `PembayaranFactory`.
+3. **Belum ada build tool.** Proyek masih dikompilasi manual dengan `javac`. **Status: selesai sebagian** — `pom.xml` dan `run.sh` tersedia; Maven bersifat opsional.
+4. **Belum ada dokumen acuan.** Tanpa PRD dan SRS, prioritas pekerjaan berisiko tidak konsisten. **Status: selesai** — PRD dan SRS sudah dibuat.
 5. **Waktu terbatas.** Tenggat pengumpulan adalah 10 Desember 2026 pukul 11.00, sehingga lingkup harus dikunci dan fitur "nice to have" tidak boleh mengorbankan fitur wajib.
 
 PRD ini menetapkan **apa yang dibangun dan mengapa**, sedangkan rincian perilaku sistem ada di [`SRS.md`](SRS.md).
@@ -349,24 +349,25 @@ flowchart LR
 
 - **Gaya:** dark tactical, bersih, kontras tinggi.
 - **Palet:**
-  - Latar utama: `#121212`
-  - Permukaan/card: `#1E1E1E`
-  - Aksen: `#F2A900` (amber)
-  - Teks utama: `#F5F5F5`
-  - Teks sekunder: `#B0B0B0`
-  - Bahaya: `#D32F2F`
-  - Sukses: `#2E7D32`
-- **Tipografi:** font sistem (Segoe UI/Inter) 12–14 px untuk isi, 20–24 px untuk judul halaman.
+  - Latar utama: `#0D1117`
+  - Permukaan/card: `#151B24`
+  - Garis/border: `#2A3547`
+  - Aksen: `#D9A441` (amber)
+  - Teks utama: `#E6EDF3`
+  - Teks sekunder: `#8B98A9`
+  - Bahaya: `#F85149`
+  - Sukses: `#3FB950`
+- **Tipografi:** font sistem 12–14 px untuk isi, 20–24 px untuk judul halaman, dan 34 px untuk brand login.
 - **Komponen JavaFX:** `BorderPane` untuk layout utama, `TableView` untuk katalog/transaksi, `Dialog`/`Alert` untuk konfirmasi dan error, `ComboBox` untuk metode pembayaran, `Spinner` untuk jumlah barang.
-- **CSS:** satu file `app.css` yang dimuat oleh `Scene` agar gaya konsisten.
+- **CSS:** satu file `src/gui/style.css` yang dimuat oleh `Scene` dan dialog agar gaya konsisten.
 
 ### 9.4 Peran JavaFX dalam Arsitektur
 
-- `gui.App` extends `javafx.application.Application` sebagai entry point GUI.
+- `gui.ArmoryApp` extends `javafx.application.Application` sebagai entry point GUI.
 - `Main` tetap menjadi pemegang state aplikasi (`AuthService`, `ListBarang`, `List<Transaksi>`, sesi `Akun`, `Driver`).
-- Layar GUI memanggil method domain pada `Main`, `AdminDriver`, dan `CustomerDriver`; tidak menaruh logika bisnis di controller JavaFX.
+- Layar GUI memanggil method domain pada `Main`, `AdminDriver`, dan `CustomerDriver`; tidak menaruh logika bisnis di view JavaFX.
 - Setelah login, GUI melakukan routing berdasarkan tipe `Driver` yang dikembalikan (`AdminDriver` atau `CustomerDriver`).
-- CLI lama boleh dipertahankan sebagai mode demo/pengujian, tetapi bukan antarmuka utama.
+- CLI lama dipertahankan sebagai mode demo/pengujian melalui `--cli`, tetapi bukan antarmuka utama.
 
 ---
 
@@ -413,27 +414,27 @@ Legenda: ✅ selesai, 🟡 sebagian, 🔴 belum/rusak.
 | Area | Status | Bukti | Gap / Tindakan |
 | --- | --- | --- | --- |
 | Model domain | ✅ | `src/model/*` | Pastikan sesuai class diagram soal |
-| Autentikasi & akun | ✅ | `src/service/AuthService.java` | Masih in-memory; belum ada layar GUI |
-| Logika admin | ✅ | `src/driver/AdminDriver.java` | Belum ada GUI |
-| Logika customer | ✅ | `src/driver/CustomerDriver.java` | Belum ada GUI |
-| Katalog file | ✅ | `src/model/ListBarang.java`, `data/barang.txt` | Belum ada penulisan atomik/backup; baris rusak belum ditangani dengan baik |
-| CLI | ✅ | `src/Main.java` | Akan digantikan GUI sebagai antarmuka utama |
-| GUI JavaFX | 🔴 | `src/gui/.gitkeep` | Seluruh layar, styling, dan navigasi |
-| Kelas pembayaran konkret | 🔴 | `QRIS.java`, `Bank.java`, `COD.java` | Salah hierarki; harus `extends Pembayaran` |
-| Build tool | 🔴 | Belum ada `pom.xml` | Tambahkan Maven + JavaFX |
-| Pengujian | 🔴 | Belum ada | Uji penerimaan manual; unit test opsional |
-| Javadoc | 🟡 | Sebagian besar kelas publik | Lengkapi kelas pembayaran; generate HTML |
-| Dokumentasi | ✅ | `README.md`, `docs/PRD.md`, `docs/SRS.md` | Review dan sinkronkan dengan implementasi |
+| Autentikasi & akun | ✅ | `src/service/AuthService.java` | In-memory; layar login dan registrasi JavaFX tersedia |
+| Logika admin | ✅ | `src/driver/AdminDriver.java` | Panel admin JavaFX tersedia |
+| Logika customer | ✅ | `src/driver/CustomerDriver.java` | Panel customer JavaFX tersedia |
+| Katalog file | ✅ | `src/model/ListBarang.java`, `data/barang.txt` | Penulisan atomik dan validasi baris sudah ditambahkan; backup otomatis belum |
+| CLI | ✅ | `src/app/Main.java` | GUI menjadi default; CLI tersedia via `./run.sh --cli` |
+| GUI JavaFX | ✅ | `src/gui/*` | Login, registrasi, panel admin, panel customer, dialog pembayaran, dan invoice |
+| Kelas pembayaran konkret | ✅ | `QRIS.java`, `Bank.java`, `COD.java`, `PembayaranFactory.java` | Hierarki sudah benar dan dipakai GUI |
+| Build tool | ✅ | `pom.xml`, `run.sh` | Maven opsional; script memakai OpenJFX sistem |
+| Pengujian | 🟡 | Uji manual alur end-to-end | Unit test otomatis belum ada |
+| Javadoc | ✅ | Seluruh kelas publik dan GUI | Generate HTML sebelum submit |
+| Dokumentasi | ✅ | `README.md`, `docs/PRD.md`, `docs/SRS.md` | Sinkron dengan implementasi |
 
 ### 12.1 Temuan Teknis Penting
 
-1. **Hierarki pembayaran.** `Pembayaran` adalah abstract class dengan `getNamaMetode()` dan `prosesPembayaran(double): boolean`, sedangkan `QRIS`, `Bank`, dan `COD` masih memakai `implements Pembayaran` serta signature yang berbeda. Ketiganya tidak akan lolos kompilasi jika dirujuk. Perbaikan ini wajib sebelum GUI checkout.
-2. **Factory sementara.** `Main.buatPembayaranSementara()` membuat anonymous class `Pembayaran`. Ini perlu diganti dengan instansiasi `QRIS`, `Bank`, atau `COD` agar polymorphism dan inheritance terlihat jelas saat penilaian.
-3. **Kuantitas keranjang.** `Keranjang` menyimpan salinan `Barang` dan memakai atribut `stok` sebagai jumlah item. GUI harus memberi label "Jumlah", bukan "Stok", dan logika akumulasi perlu memvalidasi total terhadap stok katalog.
+1. **Hierarki pembayaran.** `Pembayaran` adalah abstract class dengan `getNamaMetode()` dan `prosesPembayaran(double): boolean`, sedangkan `QRIS`, `Bank`, dan `COD` dahulu memakai `implements Pembayaran` serta signature yang berbeda. **Sudah diperbaiki:** ketiganya kini `extends Pembayaran` dan dapat dirujuk secara polimorfik.
+2. **Factory sementara.** `Main.buatPembayaranSementara()` dahulu membuat anonymous class `Pembayaran`. **Sudah diperbaiki:** `PembayaranFactory` membuat `QRIS`, `Bank`, atau `COD` secara konkret.
+3. **Kuantitas keranjang.** `Keranjang` menyimpan salinan `Barang` dan memakai atribut `stok` sebagai jumlah item. **Sudah diperbaiki:** GUI memberi label "Jumlah" dan `CustomerDriver` memvalidasi akumulasi terhadap stok katalog.
 4. **Persistensi terbatas.** Hanya katalog yang tersimpan ke file. Akun, transaksi, dan invoice hilang saat aplikasi ditutup. Untuk demo UAS, alur dalam satu sesi masih dapat diterima; persistensi tambahan berstatus Should.
 5. **ID counter.** `TRX-####` dan `INV-####` menggunakan static counter yang reset setiap JVM. Untuk demo satu sesi aman, tetapi dapat menghasilkan ID duplikat setelah restart. Solusi: scan data yang ada atau gunakan timestamp/UUID sebagai fallback.
-6. **Kontrol akses.** `AuthService.memilikiAkses()` sudah ada tetapi belum dipakai. GUI dan driver harus memeriksa peran, bukan hanya menyembunyikan tombol.
-7. **Default package.** `Main` berada di default package sehingga tidak dapat diimpor oleh kelas GUI di package `gui`. Pindahkan `Main` ke package bernama, misalnya `app.Main`, sebelum integrasi GUI.
+6. **Kontrol akses.** `AuthService.memilikiAkses()` kini dipakai oleh panel admin/customer sebelum operasi CRUD, checkout, dan penerimaan transaksi.
+7. **Default package.** `Main` sudah dipindahkan ke package `app` (`src/app/Main.java`) sehingga dapat diimpor oleh `gui.ArmoryApp`.
 
 ---
 

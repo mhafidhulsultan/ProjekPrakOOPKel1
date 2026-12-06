@@ -73,7 +73,7 @@ Di luar lingkup: pembayaran nyata, pengiriman, database server, multi-user konku
 1. `finalexam.md` — Soal UAS Praktikum PBO: *Online Shopping with Java*.
 2. `Projek UAS PBO A (Praktikum)-1.pdf` — lampiran soal, termasuk class diagram pada halaman terakhir.
 3. `README.md` — deskripsi repositori dan akun default.
-4. Source code repositori: `src/model`, `src/driver`, `src/service`, `src/exception`, `src/Main.java`.
+4. Source code repositori: `src/model`, `src/driver`, `src/service`, `src/exception`, `src/gui`, `src/app/Main.java`.
 5. `data/barang.txt` — data katalog awal.
 6. `docs/PRD.md` — Product Requirements Document.
 
@@ -885,7 +885,7 @@ sequenceDiagram
 | Abstraction, polymorphism, inheritance, encapsulation | 10 | `Akun`, `Driver`, `Pembayaran` abstract; subclass; method override; field private | `src/model`, `src/driver` |
 | Abstraction/interface | 10 | Interface `Authenticatable`; abstract class | `src/model/Authenticatable.java`, `Akun.java`, `Pembayaran.java`, `Driver.java` |
 | Collection | 5 | `ArrayList`, `HashMap`, `List`, `Collections.unmodifiableList` | `AuthService`, `ListBarang`, `Keranjang`, `CustomerDriver` |
-| Exception | 5 | `AuthException`, `DataNotFoundException`, validasi `IllegalArgumentException`/`IllegalStateException`, penanganan GUI | `src/exception`, `src/Main.java`, GUI |
+| Exception | 5 | `AuthException`, `DataNotFoundException`, validasi `IllegalArgumentException`/`IllegalStateException`, penanganan GUI | `src/exception`, `src/app/Main.java`, GUI |
 | Dokumentasi Javadoc & kerapian | 10 | Javadoc seluruh API publik, penamaan konsisten, struktur package | `src/**/*.java`, `docs/` |
 
 ---
@@ -942,7 +942,9 @@ Pengujian dilakukan secara manual melalui GUI JavaFX pada lingkungan yang sudah 
 
 ### 9.1 Perbaikan Hierarki Pembayaran (Prioritas 1)
 
-**Masalah saat ini:** `Pembayaran` adalah abstract class, tetapi `QRIS`, `Bank`, dan `COD` masih menggunakan `implements Pembayaran` dan signature method yang berbeda. Kelas-kelas tersebut tidak dapat dikompilasi jika dirujuk.
+**Masalah awal:** `Pembayaran` adalah abstract class, tetapi `QRIS`, `Bank`, dan `COD` masih menggunakan `implements Pembayaran` dan signature method yang berbeda. Kelas-kelas tersebut tidak dapat dikompilasi jika dirujuk.
+
+**Status:** Selesai — ketiga kelas kini `extends Pembayaran`, dan `service.PembayaranFactory` menggantikan anonymous class pada `Main`.
 
 **Keputusan:** Ubah ketiga kelas menjadi subclass konkret `Pembayaran`, lalu hapus anonymous class pada `Main.buatPembayaranSementara()`.
 
@@ -1018,7 +1020,7 @@ Contoh potongan `pom.xml`:
 <properties>
   <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   <maven.compiler.release>17</maven.compiler.release>
-  <javafx.version>21.0.2</javafx.version>
+  <javafx.version>21.0.5</javafx.version>
 </properties>
 
 <dependencies>
@@ -1047,7 +1049,7 @@ Contoh potongan `pom.xml`:
       <artifactId>javafx-maven-plugin</artifactId>
       <version>0.0.8</version>
       <configuration>
-        <mainClass>gui.App</mainClass>
+        <mainClass>app.Main</mainClass>
       </configuration>
     </plugin>
   </plugins>
@@ -1056,48 +1058,37 @@ Contoh potongan `pom.xml`:
 
 **Catatan:**
 
-- `mainClass` mengarah ke `gui.App`, bukan `Main`, karena entry point GUI adalah JavaFX `Application`.
-- `Main.main()` boleh dipertahankan untuk mode CLI/pengujian, tetapi bukan entry point utama.
-- Jika FXML digunakan, tambahkan dependensi `javafx-fxml` dan `FXMLLoader`.
-- Jika Maven tidak tersedia di lab, siapkan JavaFX SDK manual dan dokumentasikan perintah `java --module-path ... --add-modules javafx.controls`.
+- `mainClass` mengarah ke `app.Main`; `Main.main()` meluncurkan `gui.ArmoryApp` secara default dan tetap mendukung mode CLI melalui argumen `--cli`.
+- Jika FXML digunakan, tambahkan dependensi `javafx-fxml` dan `FXMLLoader`. Implementasi saat ini membangun UI secara programatik, sehingga dependensi FXML belum diperlukan.
+- Jika Maven tidak tersedia di lab, gunakan `run.sh` yang memakai JavaFX SDK/jar sistem dengan `--module-path ... --add-modules javafx.controls`.
+- `pom.xml` pada repositori sudah memakai konfigurasi ini dan menyalin `src/gui/style.css` sebagai resource.
 
 ### 9.3 Struktur Package GUI
 
+Struktur aktual:
+
 ```text
 src/gui/
-├── App.java                    # extends javafx.application.Application
-├── view/
-│   ├── LoginView.java
-│   ├── RegisterView.java       # Should
-│   ├── AdminDashboardView.java
-│   ├── CustomerDashboardView.java
-│   ├── CatalogView.java
-│   ├── CartView.java
-│   ├── CheckoutView.java
-│   ├── TransactionView.java
-│   └── HistoryView.java
-├── controller/
-│   ├── LoginController.java
-│   ├── AdminCatalogController.java
-│   ├── AdminTransactionController.java
-│   ├── CustomerCatalogController.java
-│   ├── CartController.java
-│   └── CheckoutController.java
-├── util/
-│   ├── AlertUtil.java          # alert sukses/error/konfirmasi
-│   ├── CurrencyUtil.java       # format Rupiah
-│   └── Session.java            # state sesi GUI (opsional)
-└── resources/
-    └── css/
-        └── app.css
+├── ArmoryApp.java       # extends javafx.application.Application, navigasi layar
+├── LoginView.java       # layar login + akun demo
+├── RegisterView.java    # registrasi customer
+├── AdminView.java       # tab katalog & transaksi admin
+├── CustomerView.java    # tab katalog, keranjang, status, riwayat
+├── BarangDialog.java    # formulir tambah/edit barang
+├── PaymentDialog.java   # pemilihan QRIS / Bank / COD
+├── DialogUtil.java      # alert, konfirmasi, invoice, detail transaksi
+├── UiKit.java           # header, kartu statistik, kolom tabel, badge
+├── Formats.java         # format Rupiah dan tanggal Indonesia
+├── Css.java             # pemuat stylesheet
+└── style.css            # tema taktis gelap
 ```
 
 **Aturan:**
 
-- View tidak mengandung logika bisnis; view memanggil controller/driver.
-- Controller menangkap exception domain dan meneruskannya ke `AlertUtil`.
-- `CurrencyUtil` memusatkan format Rupiah agar konsisten.
-- CSS dimuat sekali pada `Scene` utama.
+- View tidak mengandung logika bisnis; view memanggil `AdminDriver`/`CustomerDriver` dan `AuthService`.
+- Exception domain (`AuthException`, `DataNotFoundException`, `IllegalArgumentException`, `IllegalStateException`) ditangkap di view dan diterjemahkan menjadi dialog berbahasa Indonesia.
+- `Formats` memusatkan format Rupiah dan tanggal agar konsisten.
+- CSS dimuat sekali pada `Scene` utama dan diterapkan juga pada dialog.
 
 ### 9.4 Routing & Sesi
 
@@ -1117,7 +1108,7 @@ try {
 }
 ```
 
-- **Penting:** `Main` saat ini berada di *default package*. Pindahkan ke package bernama, misalnya `app.Main`, agar dapat diimpor oleh `gui.App`; kelas di package bernama tidak dapat mengakses kelas dari default package. Perbarui perintah CLI menjadi `javac -d out -sourcepath src src/app/Main.java` dan `java -cp out app.Main`.
+- **Catatan implementasi:** `Main` sudah dipindahkan ke package `app` (`src/app/Main.java`), sehingga dapat diimpor oleh `gui.ArmoryApp`. Perintah CLI menjadi `javac -d out -sourcepath src src/app/Main.java` dan `java -cp out app.Main --cli`.
 - `Main` tetap menjadi pemegang state aplikasi: `AuthService`, `ListBarang`, `List<Transaksi>`, `Akun`, dan `Driver`.
 - Logout memanggil `app.logout()` lalu menampilkan `LoginView`.
 - Gunakan satu `Stage` utama dan ganti root/scene; hindari membuka banyak window admin/customer sekaligus.
@@ -1126,6 +1117,8 @@ try {
 ### 9.5 Perbaikan Validasi Keranjang
 
 **Masalah:** `CustomerDriver.tambahKeKeranjang()` memeriksa `jumlah > stok`, tetapi belum memperhitungkan jumlah barang yang sudah ada di keranjang. Akibatnya, penambahan berulang dapat melebihi stok sampai checkout.
+
+**Status:** Selesai — `Keranjang.ubahJumlah()` ditambahkan, `CustomerDriver.tambahKeKeranjang()` memvalidasi akumulasi, dan GUI memakai label **Jumlah**.
 
 **Keputusan:**
 
@@ -1168,7 +1161,7 @@ if (jumlahDiKeranjang + jumlah > itemKatalog.getStok()) {
 
 ### 9.8 Javadoc & Pengujian
 
-- Lengkapi Javadoc untuk `QRIS`, `Bank`, dan `COD` (saat ini belum ada).
+- Javadoc untuk `QRIS`, `Bank`, `COD`, `PembayaranFactory`, dan kelas GUI sudah dilengkapi.
 - Pastikan seluruh kelas dan method publik memiliki `@param`, `@return`, dan `@throws` yang relevan.
 - Jalankan `mvn javadoc:javadoc`; perbaiki warning/error sebelum freeze.
 - Unit test JUnit 5 direkomendasikan untuk:
@@ -1183,7 +1176,7 @@ if (jumlahDiKeranjang + jumlah > itemKatalog.getStok()) {
 | Urutan | Pekerjaan | Estimasi | Gate |
 | --- | --- | --- | --- |
 | 1 | Perbaiki hierarki `Pembayaran` dan hapus anonymous factory | 30 menit | `javac`/Maven compile sukses |
-| 2 | Tambahkan Maven, JavaFX, `gui.App`, layar login kosong | 2 jam | `mvn javafx:run` membuka jendela |
+| 2 | Tambahkan Maven, JavaFX, `gui.ArmoryApp`, layar login kosong | 2 jam | `mvn javafx:run` membuka jendela |
 | 3 | Login, routing peran, logout | 2 jam | AT-01..04 |
 | 4 | Dashboard admin + CRUD katalog | 3 jam | AT-05..08 |
 | 5 | Katalog customer + keranjang | 3 jam | AT-09..12 |
@@ -1287,8 +1280,9 @@ mvn clean test
 mvn javadoc:javadoc
 
 # 4. Verifikasi manual (opsional, tanpa Maven)
-javac -d out -sourcepath src src/Main.java
-java -cp out Main
+./run.sh
+# Mode CLI:
+./run.sh --cli
 ```
 
 **Verifikasi akhir sebelum submit:**
