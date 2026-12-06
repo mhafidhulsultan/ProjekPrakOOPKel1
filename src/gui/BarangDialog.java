@@ -61,8 +61,8 @@ final class BarangDialog extends Dialog<Barang> {
 
         GridPane grid = new GridPane();
         grid.setHgap(12);
-        grid.setVgap(10);
-        grid.setPadding(new Insets(4, 0, 0, 0));
+        grid.setVgap(12);
+        grid.setPadding(new Insets(8, 0, 0, 0));
         grid.setPrefWidth(460);
         ColumnConstraints labelColumn = new ColumnConstraints();
         labelColumn.setMinWidth(110);
@@ -78,7 +78,7 @@ final class BarangDialog extends Dialog<Barang> {
         tambahBaris(grid, row++, "Harga (Rp)", hargaField);
         tambahBaris(grid, row++, "Stok", stokField);
 
-        Label hint = new Label("Harga diisi angka tanpa titik, contoh 8500000.");
+        Label hint = new Label("Isi harga dengan angka tanpa titik, contoh 8500000");
         hint.getStyleClass().add("muted");
         hint.setWrapText(true);
         grid.add(hint, 0, row, 2, 1);

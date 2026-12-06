@@ -48,8 +48,8 @@ public class AdminView extends javafx.scene.layout.BorderPane {
     private final Label nilaiPendapatan = new Label("Rp 0");
     private final Button editButton = new Button("Edit");
     private final Button hapusButton = new Button("Hapus");
-    private final Button detailButton = new Button("Lihat Detail");
-    private final Button terimaButton = new Button("Terima Transaksi");
+    private final Button detailButton = new Button("Lihat detail");
+    private final Button terimaButton = new Button("Terima transaksi");
 
     /**
      * Membuat panel admin.
@@ -67,22 +67,26 @@ public class AdminView extends javafx.scene.layout.BorderPane {
         refreshSemua();
     }
 
-    private HBox buildStatsBar() {
-        HBox bar = new HBox(14,
-                UiKit.statCard("Barang di katalog", nilaiBarang, "stat-accent"),
-                UiKit.statCard("Total transaksi", nilaiTransaksi, "stat-info"),
-                UiKit.statCard("Menunggu persetujuan", nilaiPending, "stat-warning"),
-                UiKit.statCard("Pendapatan diterima", nilaiPendapatan, "stat-success"));
-        bar.getStyleClass().add("stats-bar");
-        bar.setPadding(new Insets(14, 28, 2, 28));
-        return bar;
+    private VBox buildStatsBar() {
+        HBox strip = new HBox(0,
+                UiKit.statCard("Barang di katalog", nilaiBarang, false),
+                UiKit.statDivider(),
+                UiKit.statCard("Total transaksi", nilaiTransaksi, false),
+                UiKit.statDivider(),
+                UiKit.statCard("Menunggu persetujuan", nilaiPending, false),
+                UiKit.statDivider(),
+                UiKit.statCard("Pendapatan diterima", nilaiPendapatan, true));
+        strip.getStyleClass().add("stats-strip");
+        VBox wrapper = new VBox(strip);
+        wrapper.setPadding(new Insets(16, 32, 8, 32));
+        return wrapper;
     }
 
     private TabPane buildTabs() {
         TabPane tabs = new TabPane();
         tabs.getStyleClass().add("armory-tabs");
         tabs.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
-        Tab tabKatalog = new Tab("Katalog Barang", buildKatalogTab());
+        Tab tabKatalog = new Tab("Katalog barang", buildKatalogTab());
         Tab tabTransaksi = new Tab("Transaksi", buildTransaksiTab());
         tabs.getTabs().addAll(tabKatalog, tabTransaksi);
         tabs.getSelectionModel().selectedItemProperty().addListener(
@@ -91,11 +95,11 @@ public class AdminView extends javafx.scene.layout.BorderPane {
     }
 
     private VBox buildKatalogTab() {
-        VBox root = new VBox(12);
-        root.setPadding(new Insets(18, 28, 22, 28));
+        VBox root = new VBox(16);
+        root.setPadding(new Insets(16, 32, 24, 32));
 
-        cariField.setPromptText("Cari nama atau kategori...");
-        cariField.setPrefWidth(250);
+        cariField.setPromptText("Cari barang");
+        cariField.setPrefWidth(240);
         cariField.textProperty().addListener((observable, oldValue, newValue) -> refreshKatalog());
 
         Button reset = UiKit.button("Reset", "ghost-button");
@@ -103,23 +107,23 @@ public class AdminView extends javafx.scene.layout.BorderPane {
             cariField.clear();
             refreshKatalog();
         });
-        Button tambah = UiKit.button("+ Tambah Barang", "primary-button");
+        Button tambah = UiKit.button("Tambah barang", "primary-button");
         tambah.setOnAction(event -> tambahBarang());
 
-        HBox toolbar = new HBox(10,
-                UiKit.titles("Manajemen Katalog", "Tambah, ubah, dan hapus barang yang dijual."),
+        HBox toolbar = new HBox(8,
+                UiKit.titles("Manajemen katalog", "Tambah, ubah, dan hapus barang yang dijual"),
                 UiKit.spacer(), cariField, reset, tambah);
         toolbar.setAlignment(Pos.CENTER_LEFT);
 
         tabelKatalog.getColumns().setAll(List.of(
-                UiKit.column("ID", Barang::getId, 105),
+                UiKit.codeColumn("ID", Barang::getId, 108),
                 UiKit.column("Nama", Barang::getNama, 240),
                 UiKit.column("Kategori", Barang::getKategori, 120),
                 UiKit.column("Kaliber", Barang::getKaliber, 120),
-                UiKit.column("Harga", barang -> Formats.rupiah(barang.getHarga()), 150, Pos.CENTER_RIGHT),
-                UiKit.column("Stok", barang -> String.valueOf(barang.getStok()), 80, Pos.CENTER_RIGHT)));
+                UiKit.column("Harga", barang -> Formats.rupiah(barang.getHarga()), 152, Pos.CENTER_RIGHT, true),
+                UiKit.column("Stok", barang -> String.valueOf(barang.getStok()), 80, Pos.CENTER_RIGHT, true)));
         tabelKatalog.setItems(dataKatalog);
-        UiKit.styleTable(tabelKatalog);
+        UiKit.styleTable(tabelKatalog, "Katalog tidak ditemukan");
         VBox.setVgrow(tabelKatalog, Priority.ALWAYS);
 
         editButton.getStyleClass().add("secondary-button");
@@ -144,7 +148,8 @@ public class AdminView extends javafx.scene.layout.BorderPane {
         });
 
         statusKatalog.getStyleClass().add("status-info");
-        HBox actions = new HBox(10, statusKatalog, UiKit.spacer(), editButton, hapusButton);
+        HBox actions = new HBox(12, statusKatalog, UiKit.spacer(), editButton, hapusButton);
+        actions.getStyleClass().add("action-bar");
         actions.setAlignment(Pos.CENTER_LEFT);
 
         root.getChildren().addAll(toolbar, tabelKatalog, actions);
@@ -152,36 +157,41 @@ public class AdminView extends javafx.scene.layout.BorderPane {
     }
 
     private VBox buildTransaksiTab() {
-        VBox root = new VBox(12);
-        root.setPadding(new Insets(18, 28, 22, 28));
+        VBox root = new VBox(16);
+        root.setPadding(new Insets(16, 32, 24, 32));
 
         filterStatus.setValue("Semua");
         filterStatus.setOnAction(event -> refreshTransaksi());
-        Button refresh = UiKit.button("Muat Ulang", "ghost-button");
+        Button refresh = UiKit.button("Muat ulang", "ghost-button");
         refresh.setOnAction(event -> refreshSemua());
 
-        HBox toolbar = new HBox(10,
-                UiKit.titles("Transaksi Masuk", "Tinjau dan setujui transaksi dari customer."),
+        HBox toolbar = new HBox(8,
+                UiKit.titles("Transaksi masuk", "Tinjau dan setujui transaksi dari customer"),
                 UiKit.spacer(), filterStatus, refresh);
         toolbar.setAlignment(Pos.CENTER_LEFT);
 
         tabelTransaksi.getColumns().setAll(List.of(
-                UiKit.column("ID", Transaksi::getIdTransaksi, 100),
-                UiKit.column("Tanggal", transaksi -> Formats.tanggal(transaksi.getTanggalTransaksi()), 155),
+                UiKit.codeColumn("ID", Transaksi::getIdTransaksi, 104),
+                UiKit.column("Tanggal", transaksi -> Formats.tanggal(transaksi.getTanggalTransaksi()),
+                        160, Pos.CENTER_LEFT, true),
                 UiKit.column("Customer", transaksi -> transaksi.getAkun().getNamaLengkap(), 180),
                 UiKit.column("Metode", transaksi -> transaksi.getPembayaran().getNamaMetode(), 120),
-                UiKit.column("Total", transaksi -> Formats.rupiah(transaksi.hitungTotal()), 140, Pos.CENTER_RIGHT),
-                UiKit.statusColumn("Status", Transaksi::isDiterima, 115)));
+                UiKit.column("Total", transaksi -> Formats.rupiah(transaksi.hitungTotal()),
+                        144, Pos.CENTER_RIGHT, true),
+                UiKit.statusColumn("Status", Transaksi::isDiterima, 120)));
         tabelTransaksi.setItems(dataTransaksi);
-        UiKit.styleTable(tabelTransaksi);
-        tabelTransaksi.setPrefHeight(300);
+        UiKit.styleTable(tabelTransaksi, "Belum ada transaksi");
+        tabelTransaksi.setPrefHeight(280);
         VBox.setVgrow(tabelTransaksi, Priority.ALWAYS);
 
+        Label detailTitle = new Label("Rincian transaksi");
+        detailTitle.getStyleClass().add("section-title");
         detailArea.setEditable(false);
         detailArea.setWrapText(false);
         detailArea.setPrefRowCount(5);
-        detailArea.setPromptText("Pilih transaksi untuk melihat rincian item.");
+        detailArea.setPromptText("Pilih transaksi untuk melihat rincian item");
         detailArea.getStyleClass().add("invoice-area");
+        VBox detailPanel = new VBox(8, detailTitle, detailArea);
 
         detailButton.getStyleClass().add("secondary-button");
         terimaButton.getStyleClass().add("primary-button");
@@ -206,10 +216,11 @@ public class AdminView extends javafx.scene.layout.BorderPane {
         });
 
         statusTransaksi.getStyleClass().add("status-info");
-        HBox actions = new HBox(10, statusTransaksi, UiKit.spacer(), detailButton, terimaButton);
+        HBox actions = new HBox(12, statusTransaksi, UiKit.spacer(), detailButton, terimaButton);
+        actions.getStyleClass().add("action-bar");
         actions.setAlignment(Pos.CENTER_LEFT);
 
-        root.getChildren().addAll(toolbar, tabelTransaksi, detailArea, actions);
+        root.getChildren().addAll(toolbar, tabelTransaksi, detailPanel, actions);
         return root;
     }
 

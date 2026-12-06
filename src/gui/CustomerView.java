@@ -49,7 +49,7 @@ public class CustomerView extends BorderPane {
 
     private final TextField cariField = new TextField();
     private final Spinner<Integer> jumlahSpinner = new Spinner<>(1, 1, 1);
-    private final Label infoPilihan = new Label("Pilih barang dari katalog.");
+    private final Label infoPilihan = new Label("Pilih barang dari katalog");
     private final Label statusKatalog = new Label();
     private final Label statusKeranjang = new Label();
     private final Label totalKeranjang = new Label("Rp 0");
@@ -57,9 +57,9 @@ public class CustomerView extends BorderPane {
     private final Label nilaiTotal = new Label("Rp 0");
     private final Label nilaiInvoice = new Label("0");
 
-    private final Button tambahButton = new Button("Tambah ke Keranjang");
-    private final Button ubahButton = new Button("Ubah Jumlah");
-    private final Button hapusButton = new Button("Hapus Item");
+    private final Button tambahButton = new Button("Tambah ke keranjang");
+    private final Button ubahButton = new Button("Ubah jumlah");
+    private final Button hapusButton = new Button("Hapus item");
     private final Button kosongkanButton = new Button("Kosongkan");
     private final Button checkoutButton = new Button("Checkout");
 
@@ -79,24 +79,27 @@ public class CustomerView extends BorderPane {
         refreshSemua();
     }
 
-    private HBox buildStatsBar() {
-        HBox bar = new HBox(14,
-                UiKit.statCard("Item di keranjang", nilaiKeranjang, "stat-accent"),
-                UiKit.statCard("Total keranjang", nilaiTotal, "stat-info"),
-                UiKit.statCard("Invoice selesai", nilaiInvoice, "stat-success"));
-        bar.getStyleClass().add("stats-bar");
-        bar.setPadding(new Insets(14, 28, 2, 28));
-        return bar;
+    private VBox buildStatsBar() {
+        HBox strip = new HBox(0,
+                UiKit.statCard("Item di keranjang", nilaiKeranjang, false),
+                UiKit.statDivider(),
+                UiKit.statCard("Total keranjang", nilaiTotal, true),
+                UiKit.statDivider(),
+                UiKit.statCard("Invoice selesai", nilaiInvoice, false));
+        strip.getStyleClass().add("stats-strip");
+        VBox wrapper = new VBox(strip);
+        wrapper.setPadding(new Insets(16, 32, 8, 32));
+        return wrapper;
     }
 
     private TabPane buildTabs() {
         TabPane tabs = new TabPane();
         tabs.getStyleClass().add("armory-tabs");
         tabs.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
-        Tab tabKatalog = new Tab("Katalog Barang", buildKatalogTab());
+        Tab tabKatalog = new Tab("Katalog barang", buildKatalogTab());
         Tab tabKeranjang = new Tab("Keranjang", buildKeranjangTab());
-        Tab tabStatus = new Tab("Status Transaksi", buildStatusTab());
-        Tab tabRiwayat = new Tab("Riwayat Belanja", buildRiwayatTab());
+        Tab tabStatus = new Tab("Status transaksi", buildStatusTab());
+        Tab tabRiwayat = new Tab("Riwayat belanja", buildRiwayatTab());
         tabs.getTabs().addAll(tabKatalog, tabKeranjang, tabStatus, tabRiwayat);
         tabs.getSelectionModel().selectedItemProperty().addListener((observable, oldTab, newTab) -> {
             if (newTab == tabKatalog) {
@@ -114,11 +117,11 @@ public class CustomerView extends BorderPane {
     }
 
     private VBox buildKatalogTab() {
-        VBox root = new VBox(12);
-        root.setPadding(new Insets(18, 28, 22, 28));
+        VBox root = new VBox(16);
+        root.setPadding(new Insets(16, 32, 24, 32));
 
-        cariField.setPromptText("Cari nama atau kategori...");
-        cariField.setPrefWidth(250);
+        cariField.setPromptText("Cari barang");
+        cariField.setPrefWidth(240);
         cariField.textProperty().addListener((observable, oldValue, newValue) -> refreshKatalog());
 
         Button reset = UiKit.button("Reset", "ghost-button");
@@ -127,36 +130,38 @@ public class CustomerView extends BorderPane {
             refreshKatalog();
         });
 
-        HBox toolbar = new HBox(10,
-                UiKit.titles("Katalog Barang", "Pilih perlengkapan taktis lalu tambahkan ke keranjang."),
+        HBox toolbar = new HBox(8,
+                UiKit.titles("Katalog barang", "Pilih perlengkapan taktis lalu tambahkan ke keranjang"),
                 UiKit.spacer(), cariField, reset);
         toolbar.setAlignment(Pos.CENTER_LEFT);
 
         tabelKatalog.getColumns().setAll(List.of(
-                UiKit.column("ID", Barang::getId, 105),
+                UiKit.codeColumn("ID", Barang::getId, 108),
                 UiKit.column("Nama", Barang::getNama, 250),
-                UiKit.column("Kategori", Barang::getKategori, 125),
-                UiKit.column("Kaliber", Barang::getKaliber, 125),
-                UiKit.column("Harga", barang -> Formats.rupiah(barang.getHarga()), 150, Pos.CENTER_RIGHT),
-                UiKit.column("Stok", barang -> String.valueOf(barang.getStok()), 80, Pos.CENTER_RIGHT)));
+                UiKit.column("Kategori", Barang::getKategori, 128),
+                UiKit.column("Kaliber", Barang::getKaliber, 128),
+                UiKit.column("Harga", barang -> Formats.rupiah(barang.getHarga()), 152, Pos.CENTER_RIGHT, true),
+                UiKit.column("Stok", barang -> String.valueOf(barang.getStok()), 80, Pos.CENTER_RIGHT, true)));
         tabelKatalog.setItems(dataKatalog);
-        UiKit.styleTable(tabelKatalog);
+        UiKit.styleTable(tabelKatalog, "Katalog tidak ditemukan");
         VBox.setVgrow(tabelKatalog, Priority.ALWAYS);
         tabelKatalog.getSelectionModel().selectedItemProperty().addListener(
                 (observable, oldValue, newValue) -> perbaruiPilihanKatalog());
 
         infoPilihan.getStyleClass().add("muted");
         infoPilihan.setMaxWidth(420);
-        Label jumlahLabel = new Label("Jumlah:");
-        jumlahSpinner.setPrefWidth(90);
+        Label jumlahLabel = new Label("Jumlah");
+        jumlahLabel.getStyleClass().add("field-label");
+        jumlahSpinner.setPrefWidth(88);
         jumlahSpinner.setEditable(false);
         tambahButton.getStyleClass().add("primary-button");
         tambahButton.setDisable(true);
         tambahButton.setOnAction(event -> tambahKeKeranjang());
 
         statusKatalog.getStyleClass().add("status-info");
-        HBox actions = new HBox(10, statusKatalog, UiKit.spacer(),
+        HBox actions = new HBox(12, statusKatalog, UiKit.spacer(),
                 infoPilihan, jumlahLabel, jumlahSpinner, tambahButton);
+        actions.getStyleClass().add("action-bar");
         actions.setAlignment(Pos.CENTER_LEFT);
 
         root.getChildren().addAll(toolbar, tabelKatalog, actions);
@@ -164,25 +169,25 @@ public class CustomerView extends BorderPane {
     }
 
     private VBox buildKeranjangTab() {
-        VBox root = new VBox(12);
-        root.setPadding(new Insets(18, 28, 22, 28));
+        VBox root = new VBox(16);
+        root.setPadding(new Insets(16, 32, 24, 32));
 
-        Button refresh = UiKit.button("Muat Ulang", "ghost-button");
+        Button refresh = UiKit.button("Muat ulang", "ghost-button");
         refresh.setOnAction(event -> refreshKeranjang());
-        HBox toolbar = new HBox(10,
-                UiKit.titles("Keranjang Belanja", "Periksa jumlah barang sebelum melakukan checkout."),
+        HBox toolbar = new HBox(8,
+                UiKit.titles("Keranjang belanja", "Periksa jumlah barang sebelum checkout"),
                 UiKit.spacer(), refresh);
         toolbar.setAlignment(Pos.CENTER_LEFT);
 
         tabelKeranjang.getColumns().setAll(List.of(
-                UiKit.column("ID", Barang::getId, 105),
+                UiKit.codeColumn("ID", Barang::getId, 108),
                 UiKit.column("Nama", Barang::getNama, 280),
-                UiKit.column("Harga", barang -> Formats.rupiah(barang.getHarga()), 150, Pos.CENTER_RIGHT),
-                UiKit.column("Jumlah", barang -> String.valueOf(barang.getStok()), 90, Pos.CENTER_RIGHT),
+                UiKit.column("Harga", barang -> Formats.rupiah(barang.getHarga()), 152, Pos.CENTER_RIGHT, true),
+                UiKit.column("Jumlah", barang -> String.valueOf(barang.getStok()), 88, Pos.CENTER_RIGHT, true),
                 UiKit.column("Subtotal", barang -> Formats.rupiah(barang.getHarga() * barang.getStok()),
-                        160, Pos.CENTER_RIGHT)));
+                        160, Pos.CENTER_RIGHT, true)));
         tabelKeranjang.setItems(dataKeranjang);
-        UiKit.styleTable(tabelKeranjang);
+        UiKit.styleTable(tabelKeranjang, "Keranjang masih kosong");
         VBox.setVgrow(tabelKeranjang, Priority.ALWAYS);
 
         ubahButton.getStyleClass().add("secondary-button");
@@ -201,15 +206,16 @@ public class CustomerView extends BorderPane {
         kosongkanButton.setOnAction(event -> kosongkanKeranjang());
         checkoutButton.setOnAction(event -> checkout());
 
-        Label totalCaption = new Label("TOTAL BELANJA");
+        Label totalCaption = new Label("Total belanja");
         totalCaption.getStyleClass().add("total-caption");
         totalKeranjang.getStyleClass().add("total-label");
-        VBox totalBox = new VBox(0, totalCaption, totalKeranjang);
+        VBox totalBox = new VBox(4, totalCaption, totalKeranjang);
         totalBox.setAlignment(Pos.CENTER_RIGHT);
 
         statusKeranjang.getStyleClass().add("status-info");
-        HBox actions = new HBox(10, statusKeranjang, UiKit.spacer(),
+        HBox actions = new HBox(12, statusKeranjang, UiKit.spacer(),
                 totalBox, ubahButton, hapusButton, kosongkanButton, checkoutButton);
+        actions.getStyleClass().add("action-bar");
         actions.setAlignment(Pos.CENTER_LEFT);
 
         root.getChildren().addAll(toolbar, tabelKeranjang, actions);
@@ -217,28 +223,30 @@ public class CustomerView extends BorderPane {
     }
 
     private VBox buildStatusTab() {
-        VBox root = new VBox(12);
-        root.setPadding(new Insets(18, 28, 22, 28));
+        VBox root = new VBox(16);
+        root.setPadding(new Insets(16, 32, 24, 32));
 
-        Button refresh = UiKit.button("Muat Ulang", "ghost-button");
+        Button refresh = UiKit.button("Muat ulang", "ghost-button");
         refresh.setOnAction(event -> refreshStatus());
-        HBox toolbar = new HBox(10,
-                UiKit.titles("Status Transaksi", "Pantau transaksi yang menunggu persetujuan admin."),
+        HBox toolbar = new HBox(8,
+                UiKit.titles("Status transaksi", "Pantau transaksi yang menunggu persetujuan admin"),
                 UiKit.spacer(), refresh);
         toolbar.setAlignment(Pos.CENTER_LEFT);
 
         tabelStatus.getColumns().setAll(List.of(
-                UiKit.column("ID", Transaksi::getIdTransaksi, 100),
-                UiKit.column("Tanggal", transaksi -> Formats.tanggal(transaksi.getTanggalTransaksi()), 155),
-                UiKit.column("Metode", transaksi -> transaksi.getPembayaran().getNamaMetode(), 130),
-                UiKit.column("Total", transaksi -> Formats.rupiah(transaksi.hitungTotal()), 150, Pos.CENTER_RIGHT),
+                UiKit.codeColumn("ID", Transaksi::getIdTransaksi, 104),
+                UiKit.column("Tanggal", transaksi -> Formats.tanggal(transaksi.getTanggalTransaksi()),
+                        160, Pos.CENTER_LEFT, true),
+                UiKit.column("Metode", transaksi -> transaksi.getPembayaran().getNamaMetode(), 132),
+                UiKit.column("Total", transaksi -> Formats.rupiah(transaksi.hitungTotal()),
+                        152, Pos.CENTER_RIGHT, true),
                 UiKit.statusColumn("Status", Transaksi::isDiterima, 120)));
         tabelStatus.setItems(dataStatus);
-        UiKit.styleTable(tabelStatus);
+        UiKit.styleTable(tabelStatus, "Belum ada transaksi");
         VBox.setVgrow(tabelStatus, Priority.ALWAYS);
 
-        Label info = new Label("Transaksi berstatus MENUNGGU akan berubah menjadi DITERIMA setelah admin menyetujui. "
-                + "Invoice tersedia pada tab Riwayat Belanja.");
+        Label info = new Label("Transaksi berstatus Menunggu berubah menjadi Diterima setelah disetujui admin. "
+                + "Invoice tersedia di tab Riwayat belanja.");
         info.getStyleClass().add("muted");
         info.setWrapText(true);
 
@@ -247,20 +255,20 @@ public class CustomerView extends BorderPane {
     }
 
     private VBox buildRiwayatTab() {
-        VBox root = new VBox(12);
-        root.setPadding(new Insets(18, 28, 22, 28));
+        VBox root = new VBox(16);
+        root.setPadding(new Insets(16, 32, 24, 32));
 
-        Button refresh = UiKit.button("Muat Ulang", "ghost-button");
+        Button refresh = UiKit.button("Muat ulang", "ghost-button");
         refresh.setOnAction(event -> refreshRiwayat());
-        HBox toolbar = new HBox(10,
-                UiKit.titles("Riwayat Belanja", "Invoice diterbitkan setelah admin menerima transaksi."),
+        HBox toolbar = new HBox(8,
+                UiKit.titles("Riwayat belanja", "Invoice diterbitkan setelah admin menerima transaksi"),
                 UiKit.spacer(), refresh);
         toolbar.setAlignment(Pos.CENTER_LEFT);
 
-        Label listTitle = new Label("Daftar Invoice");
+        Label listTitle = new Label("Daftar invoice");
         listTitle.getStyleClass().add("section-title");
         daftarInvoice.setItems(dataInvoice);
-        daftarInvoice.setPlaceholder(new Label("Belum ada transaksi selesai."));
+        daftarInvoice.setPlaceholder(new Label("Belum ada transaksi selesai"));
         daftarInvoice.setCellFactory(list -> new ListCell<>() {
             @Override
             protected void updateItem(Invoice item, boolean empty) {
@@ -271,11 +279,11 @@ public class CustomerView extends BorderPane {
                     return;
                 }
                 Label id = new Label(item.getIdInvoice());
-                id.getStyleClass().add("list-title");
-                Label meta = new Label(Formats.tanggal(item.getTanggalCetak()) + " - "
+                id.getStyleClass().addAll("list-title", "mono", "code-cell");
+                Label meta = new Label(Formats.tanggal(item.getTanggalCetak()) + " · "
                         + Formats.rupiah(item.getTransaksi().hitungTotal()));
-                meta.getStyleClass().add("muted");
-                setGraphic(new VBox(2, id, meta));
+                meta.getStyleClass().addAll("list-meta", "mono");
+                setGraphic(new VBox(4, id, meta));
                 setText(null);
             }
         });
@@ -284,12 +292,12 @@ public class CustomerView extends BorderPane {
         VBox.setVgrow(daftarInvoice, Priority.ALWAYS);
         VBox left = new VBox(8, listTitle, daftarInvoice);
 
-        Label detailTitle = new Label("Detail Invoice");
+        Label detailTitle = new Label("Detail invoice");
         detailTitle.getStyleClass().add("section-title");
         detailInvoice.setEditable(false);
         detailInvoice.setWrapText(false);
         detailInvoice.getStyleClass().add("invoice-area");
-        detailInvoice.setPromptText("Pilih invoice untuk melihat rinciannya.");
+        detailInvoice.setPromptText("Pilih invoice");
         VBox.setVgrow(detailInvoice, Priority.ALWAYS);
         VBox right = new VBox(8, detailTitle, detailInvoice);
 
@@ -363,16 +371,16 @@ public class CustomerView extends BorderPane {
     private void perbaruiPilihanKatalog() {
         Barang selected = tabelKatalog.getSelectionModel().getSelectedItem();
         if (selected == null) {
-            infoPilihan.setText("Pilih barang dari katalog.");
+            infoPilihan.setText("Pilih barang dari katalog");
             tambahButton.setDisable(true);
             jumlahSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 1, 1));
             return;
         }
         int diKeranjang = jumlahDiKeranjang(selected.getId());
         int sisa = selected.getStok() - diKeranjang;
-        String info = selected.getNama() + " - stok " + selected.getStok();
+        String info = selected.getNama() + " · stok " + selected.getStok();
         if (diKeranjang > 0) {
-            info += " - " + diKeranjang + " di keranjang";
+            info += " · " + diKeranjang + " di keranjang";
         }
         infoPilihan.setText(info);
         if (sisa <= 0) {
@@ -506,7 +514,7 @@ public class CustomerView extends BorderPane {
 
     private void tampilkanInvoice(Invoice invoice) {
         if (invoice == null) {
-            detailInvoice.setText("Pilih invoice untuk melihat rinciannya.");
+            detailInvoice.setText("Pilih invoice untuk melihat rinciannya");
         } else {
             detailInvoice.setText(invoice.formatInvoice());
         }
