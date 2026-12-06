@@ -3,7 +3,6 @@ package gui;
 import app.Main;
 import exception.AuthException;
 import javafx.application.Platform;
-import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Hyperlink;
@@ -11,7 +10,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import model.Customer;
@@ -28,7 +26,7 @@ public class RegisterView extends StackPane {
     private final PasswordField passwordField = new PasswordField();
     private final PasswordField konfirmasiField = new PasswordField();
     private final Label errorLabel = new Label();
-    private final Button daftarButton = new Button("DAFTAR");
+    private final Button daftarButton = new Button("Buat akun");
 
     /**
      * Membuat layar registrasi.
@@ -39,29 +37,30 @@ public class RegisterView extends StackPane {
     public RegisterView(ArmoryApp armory, Main app) {
         this.armory = armory;
         this.app = app;
-        getStyleClass().add("login-root");
-        setAlignment(Pos.CENTER);
-        setPadding(new Insets(28));
+        getStyleClass().add("auth-root");
 
-        VBox card = new VBox(12);
-        card.getStyleClass().add("login-card");
-        card.setMaxWidth(500);
-        card.setMaxHeight(Region.USE_PREF_SIZE);
-        card.setPadding(new Insets(30, 38, 28, 38));
+        VBox form = buildForm();
+        getChildren().add(new AuthLayout(app, form));
+        Platform.runLater(usernameField::requestFocus);
+    }
 
-        Label eyebrow = new Label("PENDAFTARAN CUSTOMER");
-        eyebrow.getStyleClass().add("eyebrow");
-        Label title = new Label("Buat Akun Baru");
-        title.getStyleClass().add("screen-title");
-        Label subtitle = new Label("Akun customer dapat melihat katalog, mengelola keranjang, dan checkout.");
+    private VBox buildForm() {
+        Label title = new Label("Buat akun customer");
+        title.getStyleClass().add("form-title");
+        Label subtitle = new Label("Akun baru dapat melihat katalog dan melakukan checkout");
         subtitle.getStyleClass().add("muted");
         subtitle.setWrapText(true);
 
         usernameField.setPromptText("Username unik");
+        usernameField.setPrefHeight(40);
         namaField.setPromptText("Nama lengkap");
+        namaField.setPrefHeight(40);
         lisensiField.setPromptText("Nomor lisensi (opsional)");
-        passwordField.setPromptText("Password minimal 4 karakter");
+        lisensiField.setPrefHeight(40);
+        passwordField.setPromptText("Minimal 4 karakter");
+        passwordField.setPrefHeight(40);
         konfirmasiField.setPromptText("Ulangi password");
+        konfirmasiField.setPrefHeight(40);
 
         errorLabel.getStyleClass().add("status-error");
         errorLabel.setWrapText(true);
@@ -70,35 +69,33 @@ public class RegisterView extends StackPane {
 
         daftarButton.getStyleClass().add("primary-button");
         daftarButton.setMaxWidth(Double.MAX_VALUE);
-        daftarButton.setPrefHeight(42);
+        daftarButton.setPrefHeight(44);
         daftarButton.setDefaultButton(true);
         daftarButton.setOnAction(event -> lakukanRegistrasi());
 
-        Hyperlink kembali = new Hyperlink("Kembali ke login");
+        Hyperlink kembali = new Hyperlink("Masuk");
         kembali.getStyleClass().add("link");
         kembali.setOnAction(event -> armory.tampilkanLogin());
-        HBox kembaliRow = new HBox(4, new Label("Sudah punya akun?"), kembali);
-        kembaliRow.setAlignment(Pos.CENTER);
+        Label kembaliText = new Label("Sudah punya akun?");
+        kembaliText.getStyleClass().add("muted");
+        HBox kembaliRow = new HBox(4, kembaliText, kembali);
+        kembaliRow.setAlignment(Pos.CENTER_LEFT);
 
-        Label footer = new Label("Data akun disimpan selama aplikasi berjalan (in-memory).");
+        Label footer = new Label("Data akun hanya tersimpan selama aplikasi berjalan");
         footer.getStyleClass().add("footer-note");
         footer.setWrapText(true);
 
-        card.getChildren().addAll(eyebrow, title, subtitle,
-                fieldLabel("Username"), usernameField,
-                fieldLabel("Nama Lengkap"), namaField,
-                fieldLabel("Nomor Lisensi"), lisensiField,
-                fieldLabel("Password"), passwordField,
-                fieldLabel("Konfirmasi Password"), konfirmasiField,
+        VBox form = new VBox(12, title, subtitle,
+                UiKit.field("Username", usernameField),
+                UiKit.field("Nama lengkap", namaField),
+                UiKit.field("Nomor lisensi", lisensiField),
+                UiKit.field("Password", passwordField),
+                UiKit.field("Konfirmasi password", konfirmasiField),
                 errorLabel, daftarButton, kembaliRow, footer);
-        getChildren().add(card);
-        Platform.runLater(usernameField::requestFocus);
-    }
-
-    private Label fieldLabel(String text) {
-        Label label = new Label(text);
-        label.getStyleClass().add("field-label");
-        return label;
+        form.getStyleClass().add("auth-form");
+        form.setMaxWidth(380);
+        form.setAlignment(Pos.TOP_LEFT);
+        return form;
     }
 
     private void lakukanRegistrasi() {
@@ -124,7 +121,7 @@ public class RegisterView extends StackPane {
         daftarButton.setDisable(true);
         try {
             Customer customer = app.registrasiCustomer(username, password, nama, lisensi);
-            DialogUtil.info(getScene().getWindow(), "Registrasi Berhasil",
+            DialogUtil.info(getScene().getWindow(), "Registrasi berhasil",
                     "Akun customer @" + customer.getUsername() + " berhasil dibuat.\n"
                             + "Silakan masuk menggunakan username dan password tersebut.");
             armory.tampilkanLogin();

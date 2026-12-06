@@ -12,7 +12,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
@@ -25,7 +24,7 @@ public class LoginView extends StackPane {
     private final TextField usernameField = new TextField();
     private final PasswordField passwordField = new PasswordField();
     private final Label errorLabel = new Label();
-    private final Button loginButton = new Button("MASUK");
+    private final Button loginButton = new Button("Masuk");
 
     /**
      * Membuat layar login.
@@ -36,39 +35,24 @@ public class LoginView extends StackPane {
     public LoginView(ArmoryApp armory, Main app) {
         this.armory = armory;
         this.app = app;
-        getStyleClass().add("login-root");
-        setAlignment(Pos.CENTER);
-        setPadding(new Insets(32));
+        getStyleClass().add("auth-root");
 
-        VBox card = new VBox(14);
-        card.getStyleClass().add("login-card");
-        card.setMaxWidth(460);
-        card.setMaxHeight(Region.USE_PREF_SIZE);
-        card.setPadding(new Insets(34, 38, 30, 38));
+        VBox form = buildForm();
+        getChildren().add(new AuthLayout(app, form));
+        Platform.runLater(usernameField::requestFocus);
+    }
 
-        Label eyebrow = new Label("SISTEM PERBELANJAAN TAKTIS");
-        eyebrow.getStyleClass().add("eyebrow");
+    private VBox buildForm() {
+        Label title = new Label("Masuk");
+        title.getStyleClass().add("form-title");
+        Label subtitle = new Label("Gunakan akun admin atau customer untuk melanjutkan");
+        subtitle.getStyleClass().add("muted");
+        subtitle.setWrapText(true);
 
-        Label brand = new Label("ARMORY");
-        brand.getStyleClass().add("login-brand");
-        Label brandAccent = new Label("MARKETPLACE");
-        brandAccent.getStyleClass().add("login-brand-accent");
-        VBox brandRow = new VBox(-4, brand, brandAccent);
-        brandRow.setAlignment(Pos.CENTER_LEFT);
-
-        Label tagline = new Label(
-                "Kelola katalog, belanja perlengkapan taktis, dan setujui transaksi dalam satu aplikasi desktop.");
-        tagline.getStyleClass().add("muted");
-        tagline.setWrapText(true);
-
-        Label formTitle = new Label("Masuk ke Akun");
-        formTitle.getStyleClass().add("section-title");
-        VBox.setMargin(formTitle, new Insets(6, 0, 0, 0));
-
-        usernameField.setPromptText("Username");
-        usernameField.setPrefHeight(42);
+        usernameField.setPromptText("admin");
+        usernameField.setPrefHeight(40);
         passwordField.setPromptText("Password");
-        passwordField.setPrefHeight(42);
+        passwordField.setPrefHeight(40);
         passwordField.setOnAction(event -> lakukanLogin());
 
         errorLabel.getStyleClass().add("status-error");
@@ -85,24 +69,32 @@ public class LoginView extends StackPane {
         Hyperlink registerLink = new Hyperlink("Daftar sebagai customer");
         registerLink.getStyleClass().add("link");
         registerLink.setOnAction(event -> armory.tampilkanRegistrasi());
-        HBox registerRow = new HBox(4, new Label("Belum punya akun?"), registerLink);
-        registerRow.setAlignment(Pos.CENTER);
+        Label registerText = new Label("Belum punya akun?");
+        registerText.getStyleClass().add("muted");
+        HBox registerRow = new HBox(4, registerText, registerLink);
+        registerRow.setAlignment(Pos.CENTER_LEFT);
 
-        VBox demo = new VBox(6);
+        VBox demo = new VBox(8);
         demo.getStyleClass().add("demo-box");
-        Label demoTitle = new Label("AKUN DEMO");
-        demoTitle.getStyleClass().add("eyebrow");
-        Button adminDemo = demoButton("Admin  -  admin / admin123", "admin", "admin123");
-        Button customerDemo = demoButton("Customer  -  customer / cust123", "customer", "cust123");
+        Label demoTitle = new Label("Akun demo");
+        demoTitle.getStyleClass().add("field-label");
+        Button adminDemo = demoButton("Admin  ·  admin / admin123", "admin", "admin123");
+        Button customerDemo = demoButton("Customer  ·  customer / cust123", "customer", "cust123");
         demo.getChildren().addAll(demoTitle, adminDemo, customerDemo);
+        VBox.setMargin(demo, new Insets(8, 0, 0, 0));
 
-        Label footer = new Label("UAS Praktikum PBO - Kelompok 1 - JavaFX");
+        Label footer = new Label("Data akun tersimpan selama aplikasi berjalan");
         footer.getStyleClass().add("footer-note");
+        footer.setWrapText(true);
 
-        card.getChildren().addAll(eyebrow, brandRow, tagline, formTitle, usernameField, passwordField,
+        VBox form = new VBox(16, title, subtitle,
+                UiKit.field("Username", usernameField),
+                UiKit.field("Password", passwordField),
                 errorLabel, loginButton, registerRow, demo, footer);
-        getChildren().add(card);
-        Platform.runLater(usernameField::requestFocus);
+        form.getStyleClass().add("auth-form");
+        form.setMaxWidth(380);
+        form.setAlignment(Pos.TOP_LEFT);
+        return form;
     }
 
     private Button demoButton(String text, String username, String password) {

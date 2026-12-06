@@ -58,7 +58,7 @@ final class Formats {
         sb.append("Metode       : ").append(transaksi.getPembayaran().getNamaMetode())
                 .append(" (").append(transaksi.getPembayaran().getId()).append(")\n");
         sb.append("Status       : ")
-                .append(transaksi.isDiterima() ? "DITERIMA" : "MENUNGGU PERSETUJUAN")
+                .append(transaksi.isDiterima() ? "Diterima" : "Menunggu persetujuan")
                 .append('\n');
         sb.append("--------------------------------------------------\n");
         for (Barang item : transaksi.getBarang()) {
@@ -67,7 +67,7 @@ final class Formats {
                     item.getNama(), item.getStok(), rupiah(item.getHarga()), rupiah(subtotal)));
         }
         sb.append("--------------------------------------------------\n");
-        sb.append("TOTAL        : ").append(rupiah(transaksi.hitungTotal())).append('\n');
+        sb.append("Total        : ").append(rupiah(transaksi.hitungTotal())).append('\n');
         return sb.toString();
     }
 }

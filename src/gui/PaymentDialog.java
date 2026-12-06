@@ -53,29 +53,29 @@ final class PaymentDialog extends Dialog<Pembayaran> {
         bank.selectedProperty().addListener((observable, oldValue, selected) ->
                 bankCombo.setDisable(!selected));
 
-        Label totalCaption = new Label("TOTAL PEMBAYARAN");
+        Label totalCaption = new Label("Total pembayaran");
         totalCaption.getStyleClass().add("total-caption");
         Label totalValue = new Label(Formats.rupiah(total));
         totalValue.getStyleClass().add("total-label");
-        VBox totalBox = new VBox(2, totalCaption, totalValue);
+        VBox totalBox = new VBox(4, totalCaption, totalValue);
         totalBox.getStyleClass().add("payment-total");
-        totalBox.setPadding(new Insets(14, 16, 14, 16));
+        totalBox.setPadding(new Insets(12, 16, 12, 16));
 
-        Label methodTitle = new Label("Metode Pembayaran");
+        Label methodTitle = new Label("Metode pembayaran");
         methodTitle.getStyleClass().add("section-title");
 
-        Label qrisDesc = description("Pindai kode QRIS melalui aplikasi pembayaran.");
-        Label bankDesc = description("Transfer ke rekening bank tujuan, lalu konfirmasi ke admin.");
-        Label codDesc = description("Bayar tunai saat barang diterima.");
+        Label qrisDesc = description("Pindai kode QRIS melalui aplikasi pembayaran");
+        Label bankDesc = description("Transfer ke rekening bank tujuan, lalu konfirmasi ke admin");
+        Label codDesc = description("Bayar tunai saat barang diterima");
 
-        HBox bankRow = new HBox(10, bank, bankCombo);
+        HBox bankRow = new HBox(12, bank, bankCombo);
         bankRow.setAlignment(Pos.CENTER_LEFT);
 
-        Label note = new Label("Simulasi pembayaran untuk tugas praktikum. Tidak terhubung ke payment gateway sungguhan.");
+        Label note = new Label("Simulasi pembayaran untuk tugas praktikum, tidak terhubung ke payment gateway");
         note.getStyleClass().add("muted");
         note.setWrapText(true);
 
-        VBox content = new VBox(10,
+        VBox content = new VBox(12,
                 totalBox,
                 new Separator(),
                 methodTitle,
@@ -84,7 +84,7 @@ final class PaymentDialog extends Dialog<Pembayaran> {
                 cod, codDesc,
                 new Separator(),
                 note);
-        content.setPadding(new Insets(4, 0, 0, 0));
+        content.setPadding(new Insets(8, 0, 0, 0));
         content.setPrefWidth(430);
 
         getDialogPane().setContent(content);

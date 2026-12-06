@@ -26,7 +26,7 @@ public class ArmoryApp extends Application {
     public void start(Stage primaryStage) {
         this.stage = primaryStage;
         this.app = new Main();
-        primaryStage.setTitle("Armory Marketplace - Marketplace Taktis");
+        primaryStage.setTitle("Armory Marketplace");
         primaryStage.setMinWidth(1040);
         primaryStage.setMinHeight(700);
         tampilkanLogin();
