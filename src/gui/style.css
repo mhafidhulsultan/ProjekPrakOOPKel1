@@ -1,0 +1,618 @@
+/* ============================================================
+   Armory Marketplace - tema taktis gelap untuk JavaFX
+   ============================================================ */
+
+.root {
+    -fx-font-size: 13px;
+    -fx-background-color: #0d1117;
+    -fx-text-fill: #e6edf3;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.app-root {
+    -fx-background-color: #0d1117;
+}
+
+/* ---------- Login & registrasi ---------- */
+
+.login-root {
+    -fx-background-color: linear-gradient(to bottom right, #172130 0%, #0b0f15 70%);
+}
+
+.login-card {
+    -fx-background-color: #151b24;
+    -fx-background-radius: 18;
+    -fx-border-color: #2a3547;
+    -fx-border-radius: 18;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 30, 0.2, 0, 12);
+}
+
+.eyebrow {
+    -fx-text-fill: #d9a441;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.login-brand {
+    -fx-text-fill: #f5f7fa;
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+}
+
+.login-brand-accent {
+    -fx-text-fill: #d9a441;
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+}
+
+.demo-box {
+    -fx-background-color: #0f141b;
+    -fx-background-radius: 10;
+    -fx-border-color: #232d3d;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 12 14 12 14;
+}
+
+.demo-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #9fb0c5;
+    -fx-alignment: center-left;
+    -fx-padding: 5 6 5 6;
+    -fx-cursor: hand;
+}
+
+.demo-button:hover {
+    -fx-text-fill: #f0bd5c;
+}
+
+.footer-note {
+    -fx-text-fill: #5c6a7d;
+    -fx-font-size: 10px;
+}
+
+/* ---------- Header aplikasi ---------- */
+
+.app-header {
+    -fx-background-color: #11161e;
+    -fx-border-color: transparent transparent #232d3d transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.brand {
+    -fx-text-fill: #f5f7fa;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.brand-accent {
+    -fx-text-fill: #d9a441;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.header-subtitle {
+    -fx-text-fill: #8b98a9;
+    -fx-font-size: 12px;
+}
+
+.user-name {
+    -fx-text-fill: #e6edf3;
+    -fx-font-weight: bold;
+}
+
+.user-meta {
+    -fx-text-fill: #7f8da1;
+    -fx-font-size: 11px;
+}
+
+.role-badge {
+    -fx-background-color: rgba(217, 164, 65, 0.15);
+    -fx-text-fill: #e3b55c;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 999;
+    -fx-padding: 4 10 4 10;
+}
+
+/* ---------- Kartu statistik ---------- */
+
+.stats-bar {
+    -fx-background-color: transparent;
+}
+
+.stat-card {
+    -fx-background-color: #151b24;
+    -fx-background-radius: 12;
+    -fx-border-color: #232d3d;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+}
+
+.stat-value {
+    -fx-text-fill: #f5f7fa;
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+}
+
+.stat-label {
+    -fx-text-fill: #8b98a9;
+    -fx-font-size: 11px;
+}
+
+.stat-accent {
+    -fx-text-fill: #e3b55c;
+}
+
+.stat-success {
+    -fx-text-fill: #56d364;
+}
+
+.stat-info {
+    -fx-text-fill: #79c0ff;
+}
+
+.stat-warning {
+    -fx-text-fill: #e3b341;
+}
+
+/* ---------- Tipografi ---------- */
+
+.screen-title {
+    -fx-text-fill: #f5f7fa;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.section-title {
+    -fx-text-fill: #e6edf3;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.muted {
+    -fx-text-fill: #8b98a9;
+}
+
+.field-label {
+    -fx-text-fill: #9fb0c5;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.status-success {
+    -fx-text-fill: #56d364;
+    -fx-font-size: 12px;
+}
+
+.status-error {
+    -fx-text-fill: #ff7b72;
+    -fx-font-size: 12px;
+}
+
+.status-info {
+    -fx-text-fill: #8b98a9;
+    -fx-font-size: 12px;
+}
+
+.total-caption {
+    -fx-text-fill: #8b98a9;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.total-label {
+    -fx-text-fill: #f5f7fa;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Tombol ---------- */
+
+.primary-button {
+    -fx-background-color: #d9a441;
+    -fx-text-fill: #11151b;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 9 18 9 18;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #f0bd5c;
+}
+
+.primary-button:disabled {
+    -fx-opacity: 0.45;
+}
+
+.secondary-button {
+    -fx-background-color: #232d3d;
+    -fx-text-fill: #e6edf3;
+    -fx-background-radius: 8;
+    -fx-padding: 9 16 9 16;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #2e3b50;
+}
+
+.secondary-button:disabled {
+    -fx-opacity: 0.45;
+}
+
+.danger-button {
+    -fx-background-color: transparent;
+    -fx-border-color: #f85149;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-text-fill: #ff7b72;
+    -fx-padding: 8 15 8 15;
+    -fx-cursor: hand;
+}
+
+.danger-button:hover {
+    -fx-background-color: rgba(248, 81, 73, 0.12);
+}
+
+.danger-button:disabled {
+    -fx-opacity: 0.4;
+}
+
+.ghost-button {
+    -fx-background-color: transparent;
+    -fx-border-color: #2a3547;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-text-fill: #c9d1d9;
+    -fx-padding: 8 15 8 15;
+    -fx-cursor: hand;
+}
+
+.ghost-button:hover {
+    -fx-background-color: #1c2430;
+}
+
+.ghost-button:disabled {
+    -fx-opacity: 0.4;
+}
+
+.hyperlink.link {
+    -fx-text-fill: #d9a441;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.hyperlink.link:hover {
+    -fx-underline: true;
+}
+
+/* ---------- Input ---------- */
+
+.text-field,
+.password-field {
+    -fx-background-color: #0f141b;
+    -fx-text-fill: #e6edf3;
+    -fx-prompt-text-fill: #6f7d8f;
+    -fx-background-radius: 8;
+    -fx-border-color: #2a3547;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-padding: 9 12 9 12;
+}
+
+.text-field:focused,
+.password-field:focused {
+    -fx-border-color: #d9a441;
+}
+
+.combo-box {
+    -fx-background-color: #0f141b;
+    -fx-background-radius: 8;
+    -fx-border-color: #2a3547;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-padding: 2 4 2 4;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #e6edf3;
+    -fx-background-color: transparent;
+    -fx-padding: 5 8 5 8;
+}
+
+.combo-box .arrow {
+    -fx-background-color: #8b98a9;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #151b24;
+    -fx-border-color: #2a3547;
+    -fx-border-width: 1;
+}
+
+.combo-box-popup .list-cell:filled:hover {
+    -fx-background-color: #232d3d;
+}
+
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: rgba(217, 164, 65, 0.18);
+    -fx-text-fill: #f0bd5c;
+}
+
+.spinner {
+    -fx-background-color: #0f141b;
+    -fx-background-radius: 8;
+    -fx-border-color: #2a3547;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+}
+
+.spinner .text-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 5 6 5 6;
+}
+
+.spinner .increment-arrow-button,
+.spinner .decrement-arrow-button {
+    -fx-background-color: #232d3d;
+}
+
+.spinner .increment-arrow,
+.spinner .decrement-arrow {
+    -fx-background-color: #c9d1d9;
+}
+
+/* ---------- Tab ---------- */
+
+.armory-tabs {
+    -fx-background-color: transparent;
+    -fx-tab-min-height: 34;
+}
+
+.armory-tabs .tab-header-area {
+    -fx-padding: 8 28 0 28;
+}
+
+.armory-tabs .tab-header-background {
+    -fx-background-color: transparent;
+}
+
+.armory-tabs .tab {
+    -fx-background-color: transparent;
+    -fx-padding: 8 18 8 18;
+}
+
+.armory-tabs .tab .tab-label {
+    -fx-text-fill: #8b98a9;
+    -fx-font-weight: bold;
+}
+
+.armory-tabs .tab:selected {
+    -fx-background-color: #1b2432;
+    -fx-background-radius: 8 8 0 0;
+}
+
+.armory-tabs .tab:selected .tab-label {
+    -fx-text-fill: #f0bd5c;
+}
+
+.armory-tabs .tab-content-area {
+    -fx-background-color: transparent;
+}
+
+/* ---------- Tabel ---------- */
+
+.armory-table {
+    -fx-background-color: #151b24;
+    -fx-background-radius: 12;
+    -fx-border-color: #232d3d;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 4;
+}
+
+.armory-table .column-header-background {
+    -fx-background-color: #11161e;
+    -fx-background-radius: 8 8 0 0;
+}
+
+.armory-table .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 38;
+}
+
+.armory-table .column-header .label {
+    -fx-text-fill: #8b98a9;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-alignment: center-left;
+}
+
+.armory-table .table-row-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #1c2430 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-cell-size: 38;
+}
+
+.armory-table .table-row-cell:hover {
+    -fx-background-color: #1a2230;
+}
+
+.armory-table .table-row-cell:selected {
+    -fx-background-color: rgba(217, 164, 65, 0.16);
+}
+
+.armory-table .table-cell {
+    -fx-text-fill: #d8e0ea;
+    -fx-border-color: transparent;
+    -fx-padding: 0 10 0 10;
+}
+
+.armory-table .table-row-cell:selected .table-cell {
+    -fx-text-fill: #ffffff;
+}
+
+.armory-table .placeholder .label {
+    -fx-text-fill: #6f7d8f;
+}
+
+/* ---------- Badge status ---------- */
+
+.badge {
+    -fx-background-radius: 999;
+    -fx-padding: 3 10 3 10;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.badge-pending {
+    -fx-background-color: rgba(210, 153, 34, 0.18);
+    -fx-text-fill: #e3b341;
+}
+
+.badge-accepted {
+    -fx-background-color: rgba(63, 185, 80, 0.16);
+    -fx-text-fill: #56d364;
+}
+
+/* ---------- Daftar invoice ---------- */
+
+.split-pane {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.split-pane > .split-pane-divider {
+    -fx-background-color: #232d3d;
+    -fx-padding: 0 1 0 1;
+}
+
+.list-view {
+    -fx-background-color: #151b24;
+    -fx-border-color: #232d3d;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-background-radius: 10;
+}
+
+.list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 10 12 10 12;
+    -fx-border-color: transparent transparent #1c2430 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.list-cell:filled:hover {
+    -fx-background-color: #1a2230;
+}
+
+.list-cell:filled:selected {
+    -fx-background-color: rgba(217, 164, 65, 0.16);
+}
+
+.list-title {
+    -fx-text-fill: #e6edf3;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Area teks ---------- */
+
+.text-area {
+    -fx-background-color: #0f141b;
+    -fx-text-fill: #d8e0ea;
+    -fx-border-color: #232d3d;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-background-radius: 8;
+}
+
+.text-area .content {
+    -fx-background-color: #0f141b;
+}
+
+.text-area:focused {
+    -fx-border-color: #d9a441;
+}
+
+.invoice-area {
+    -fx-font-family: "DejaVu Sans Mono";
+    -fx-font-size: 12px;
+}
+
+/* ---------- Dialog ---------- */
+
+.armory-dialog {
+    -fx-background-color: #151b24;
+}
+
+.armory-dialog .header-panel {
+    -fx-background-color: #11161e;
+}
+
+.armory-dialog .header-panel .label {
+    -fx-text-fill: #f5f7fa;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.armory-dialog .content.label {
+    -fx-text-fill: #d8e0ea;
+}
+
+.armory-dialog .button {
+    -fx-background-color: #232d3d;
+    -fx-text-fill: #e6edf3;
+    -fx-background-radius: 7;
+    -fx-padding: 8 16 8 16;
+    -fx-cursor: hand;
+}
+
+.armory-dialog .button:hover {
+    -fx-background-color: #2e3b50;
+}
+
+.armory-dialog .button:default {
+    -fx-background-color: #d9a441;
+    -fx-text-fill: #11151b;
+    -fx-font-weight: bold;
+}
+
+.payment-total {
+    -fx-background-color: #0f141b;
+    -fx-background-radius: 10;
+    -fx-border-color: #232d3d;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+}
+
+/* ---------- Lain-lain ---------- */
+
+.separator .line {
+    -fx-border-color: #232d3d;
+    -fx-border-width: 1 0 0 0;
+}
+
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #2e3b50;
+    -fx-background-radius: 999;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+}
+
+.tooltip {
+    -fx-background-color: #232d3d;
+    -fx-text-fill: #e6edf3;
+}

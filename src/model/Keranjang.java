@@ -48,6 +48,26 @@ public class Keranjang {
     }
 
     /**
+     * Mengubah jumlah item yang sudah ada di keranjang.
+     *
+     * @param idBarang kode barang yang jumlahnya diubah
+     * @param jumlah   jumlah baru, harus lebih dari 0
+     * @throws IllegalArgumentException jika jumlah tidak valid atau barang tidak ada di keranjang
+     */
+    public void ubahJumlah(String idBarang, int jumlah) {
+        if (jumlah <= 0) {
+            throw new IllegalArgumentException("Jumlah barang harus lebih dari 0.");
+        }
+        for (Barang item : barang) {
+            if (item.getId().equalsIgnoreCase(idBarang)) {
+                item.setStok(jumlah);
+                return;
+            }
+        }
+        throw new IllegalArgumentException("Barang dengan ID '" + idBarang + "' tidak ada di keranjang.");
+    }
+
+    /**
      * Menghapus barang dari keranjang berdasarkan ID.
      *
      * @param idBarang kode barang yang ingin dihapus

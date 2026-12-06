@@ -1,10 +1,14 @@
 package model;
 
+import java.util.Locale;
+
 /**
  * Merepresentasikan entitas barang (senjata api / perlengkapan taktis)
  * yang dijual pada sistem marketplace.
  */
 public class Barang {
+    private static final Locale INDONESIA = Locale.forLanguageTag("id-ID");
+
     private String id;
     private String nama;
     private String kategori;
@@ -128,7 +132,7 @@ public class Barang {
 
     @Override
     public String toString() {
-        return String.format("[%s] %s (%s | %s) - Rp %,.0f | Stok: %d",
+        return String.format(INDONESIA, "[%s] %s (%s | %s) - Rp %,.0f | Stok: %d",
                 id, nama, kategori, kaliber, harga, stok);
     }
 }

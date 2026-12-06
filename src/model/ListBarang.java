@@ -4,9 +4,10 @@ import exception.DataNotFoundException;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -112,8 +113,8 @@ public class ListBarang {
         if (!file.exists()) {
             return;
         }
-        barang.clear();
-        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+        ArrayList<Barang> hasil = new ArrayList<>();
+        try (BufferedReader reader = Files.newBufferedReader(file.toPath(), StandardCharsets.UTF_8)) {
             String line;
             while ((line = reader.readLine()) != null) {
                 line = line.trim();
@@ -121,17 +122,29 @@ public class ListBarang {
                     continue;
                 }
                 String[] parts = line.split("\\|");
-                if (parts.length == 6) {
-                    String id = parts[0].trim();
-                    String nama = parts[1].trim();
-                    String kategori = parts[2].trim();
-                    String kaliber = parts[3].trim();
+                if (parts.length != 6) {
+                    System.err.println("Peringatan: baris katalog tidak valid (jumlah kolom): " + line);
+                    continue;
+                }
+                String id = parts[0].trim();
+                String nama = parts[1].trim();
+                String kategori = parts[2].trim();
+                String kaliber = parts[3].trim();
+                if (id.isEmpty() || nama.isEmpty() || kategori.isEmpty() || kaliber.isEmpty()) {
+                    System.err.println("Peringatan: baris katalog tidak valid (field kosong): " + line);
+                    continue;
+                }
+                try {
                     double harga = Double.parseDouble(parts[4].trim());
                     int stok = Integer.parseInt(parts[5].trim());
-                    barang.add(new Barang(id, nama, kategori, kaliber, harga, stok));
+                    hasil.add(new Barang(id, nama, kategori, kaliber, harga, stok));
+                } catch (IllegalArgumentException e) {
+                    System.err.println("Peringatan: baris katalog tidak valid (nilai): " + line);
                 }
             }
         }
+        barang.clear();
+        barang.addAll(hasil);
     }
 
     /**
@@ -143,16 +156,23 @@ public class ListBarang {
     public void simpanKeFile(String filePath) throws IOException {
         File file = new File(filePath);
         File parent = file.getParentFile();
-        if (parent != null && !parent.exists()) {
-            parent.mkdirs();
+        if (parent != null) {
+            Files.createDirectories(parent.toPath());
         }
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(file))) {
+        File temp = new File(file.getAbsolutePath() + ".tmp");
+        try (BufferedWriter writer = Files.newBufferedWriter(temp.toPath(), StandardCharsets.UTF_8)) {
             writer.write("# ID|Nama|Kategori|Kaliber|Harga|Stok");
             writer.newLine();
             for (Barang item : barang) {
                 writer.write(item.toFileFormat());
                 writer.newLine();
             }
+        }
+        try {
+            Files.move(temp.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+            Files.deleteIfExists(temp.toPath());
+            throw e;
         }
     }
 }

@@ -16,7 +16,7 @@ import model.Customer;
  * registrasi akun pelanggan baru, serta penyimpanan koleksi {@link Akun}.
  *
  * <p>Dirancang agar dapat dipanggil langsung baik dari {@code Main} (CLI)
- * maupun dari antarmuka GUI (Java Swing / FlatLaf).</p>
+ * maupun dari antarmuka GUI JavaFX.</p>
  */
 public class AuthService {
     private final Map<String, Akun> akunByUsername;
