@@ -6,6 +6,7 @@ package exception;
  * atau akun tidak memiliki hak akses untuk aksi tertentu).
  */
 public class AuthException extends Exception {
+    private static final long serialVersionUID = 1L;
 
     /**
      * Membuat instance {@code AuthException} dengan pesan kesalahan.

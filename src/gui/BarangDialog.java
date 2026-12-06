@@ -124,7 +124,8 @@ final class BarangDialog extends Dialog<Barang> {
         if (kaliber.isEmpty()) {
             throw new IllegalArgumentException("Kaliber barang wajib diisi.");
         }
-        return new Barang(id, nama, kategori, kaliber, parseHarga(hargaField.getText()), parseStok(stokField.getText()));
+        return new Barang(
+                id, nama, kategori, kaliber, parseHarga(hargaField.getText()), parseStok(stokField.getText()));
     }
 
     private double parseHarga(String input) {

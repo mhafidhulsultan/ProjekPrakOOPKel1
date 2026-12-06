@@ -5,6 +5,7 @@ package exception;
  * transaksi, atau akun) tidak ditemukan dalam sistem.
  */
 public class DataNotFoundException extends Exception {
+    private static final long serialVersionUID = 1L;
 
     /**
      * Membuat instance {@code DataNotFoundException} dengan pesan kesalahan.

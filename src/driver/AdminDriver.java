@@ -209,7 +209,8 @@ public class AdminDriver extends Driver {
         try {
             listBarang.simpanKeFile(catalogFilePath);
         } catch (IOException e) {
-            System.err.println("Peringatan: gagal menyimpan katalog ke " + catalogFilePath + " (" + e.getMessage() + ")");
+            System.err.println(
+                    "Peringatan: gagal menyimpan katalog ke " + catalogFilePath + " (" + e.getMessage() + ")");
         }
     }
 }

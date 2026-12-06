@@ -22,6 +22,12 @@ public class ArmoryApp extends Application {
     private Stage stage;
     private Main app;
 
+    /**
+     * Membuat instance aplikasi JavaFX {@code ArmoryApp}.
+     */
+    public ArmoryApp() {
+    }
+
     @Override
     public void start(Stage primaryStage) {
         this.stage = primaryStage;

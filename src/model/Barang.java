@@ -51,42 +51,92 @@ public class Barang {
         this(sumber.id, sumber.nama, sumber.kategori, sumber.kaliber, sumber.harga, jumlah);
     }
 
+    /**
+     * Mengembalikan kode unik barang.
+     *
+     * @return ID barang
+     */
     public String getId() {
         return id;
     }
 
+    /**
+     * Mengubah kode unik barang.
+     *
+     * @param id ID barang baru
+     */
     public void setId(String id) {
         this.id = id;
     }
 
+    /**
+     * Mengembalikan nama barang.
+     *
+     * @return nama barang
+     */
     public String getNama() {
         return nama;
     }
 
+    /**
+     * Mengubah nama barang.
+     *
+     * @param nama nama barang baru
+     */
     public void setNama(String nama) {
         this.nama = nama;
     }
 
+    /**
+     * Mengembalikan kategori barang.
+     *
+     * @return kategori barang
+     */
     public String getKategori() {
         return kategori;
     }
 
+    /**
+     * Mengubah kategori barang.
+     *
+     * @param kategori kategori barang baru
+     */
     public void setKategori(String kategori) {
         this.kategori = kategori;
     }
 
+    /**
+     * Mengembalikan spesifikasi kaliber barang.
+     *
+     * @return kaliber barang
+     */
     public String getKaliber() {
         return kaliber;
     }
 
+    /**
+     * Mengubah spesifikasi kaliber barang.
+     *
+     * @param kaliber kaliber baru
+     */
     public void setKaliber(String kaliber) {
         this.kaliber = kaliber;
     }
 
+    /**
+     * Mengembalikan harga satuan barang dalam Rupiah.
+     *
+     * @return harga satuan
+     */
     public double getHarga() {
         return harga;
     }
 
+    /**
+     * Memperbarui harga satuan barang.
+     *
+     * @param harga harga baru (tidak boleh negatif)
+     */
     public void setHarga(double harga) {
         if (harga < 0) {
             throw new IllegalArgumentException("Harga barang tidak boleh negatif.");
@@ -94,10 +144,20 @@ public class Barang {
         this.harga = harga;
     }
 
+    /**
+     * Mengembalikan jumlah stok barang yang tersedia.
+     *
+     * @return jumlah stok
+     */
     public int getStok() {
         return stok;
     }
 
+    /**
+     * Memperbarui jumlah stok barang.
+     *
+     * @param stok jumlah stok baru (tidak boleh negatif)
+     */
     public void setStok(int stok) {
         if (stok < 0) {
             throw new IllegalArgumentException("Stok barang tidak boleh negatif.");

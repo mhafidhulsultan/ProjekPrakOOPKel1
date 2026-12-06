@@ -121,7 +121,8 @@ public class Main {
         if (authenticated instanceof Admin) {
             this.driverAkun = new AdminDriver((Admin) authenticated, listBarang, listTransaksi, DEFAULT_CATALOG_PATH);
         } else if (authenticated instanceof Customer) {
-            this.driverAkun = new CustomerDriver((Customer) authenticated, listBarang, listTransaksi, DEFAULT_CATALOG_PATH);
+            this.driverAkun = new CustomerDriver(
+                    (Customer) authenticated, listBarang, listTransaksi, DEFAULT_CATALOG_PATH);
         } else {
             throw new AuthException("Peran akun tidak dikenali: " + authenticated.getRole());
         }
