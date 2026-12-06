@@ -70,6 +70,24 @@ Generate Javadoc:
 mvn javadoc:javadoc
 ```
 
+### VS Code (opsional)
+
+Ekstensi Java di VS Code tidak otomatis mengetahui lokasi JavaFX jika proyek dibuka sebagai folder biasa. Jalankan:
+
+```bash
+./setup-vscode.sh
+```
+
+lalu buka Command Palette → **Developer: Reload Window**. Script menulis `.vscode/settings.json` dengan path JavaFX yang terdeteksi.
+
+Jika JavaFX tidak berada di `/usr/share/java/java-openjfx`:
+
+```bash
+JAVAFX_MODULE_PATH=/path/to/javafx-sdk/lib ./setup-vscode.sh
+```
+
+Alternatif: impor `pom.xml` sebagai proyek Maven agar dependensi JavaFX dikelola Maven.
+
 ## Akun Default
 
 | Role | Username | Password |
