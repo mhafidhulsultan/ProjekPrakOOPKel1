@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - "feat/**"
+      - "docs/**"
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-and-verify:
+    name: Build, Javadoc, dan Smoke Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repositori
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Kompilasi proyek dengan Maven
+        run: mvn -B clean compile
+
+      - name: Verifikasi aset stylesheet tersalin
+        run: test -f target/classes/gui/style.css
+
+      - name: Generate Javadoc via Maven
+        run: mvn -B javadoc:javadoc
+
+      - name: Cek Javadoc ketat (-Xdoclint:all -Werror)
+        run: |
+          mvn -B dependency:build-classpath -Dmdep.outputFile=target/cp.txt -DincludeScope=compile
+          javadoc -cp "$(cat target/cp.txt)" -d target/ci-javadoc -encoding UTF-8 -Xdoclint:all -Werror $(find src -name '*.java')
+
+      - name: Smoke test CLI (login admin dan muat katalog)
+        run: |
+          output=$(printf "1\nadmin\nadmin123\n1\n0\n0\n" | java -cp target/classes app.Main --cli)
+          echo "$output"
+          echo "$output" | grep -q "Login berhasil sebagai ADMIN"
+          echo "$output" | grep -q "WPN-001"
+          echo "$output" | grep -q "Logout berhasil"
+
+      - name: Cek kerapian format kode
+        run: |
+          python3 - <<'EOF'
+          import glob, sys
+          issues = 0
+          for path in sorted(glob.glob("src/**/*.java", recursive=True) + ["src/gui/style.css"]):
+              with open(path, encoding="utf-8") as f:
+                  text = f.read()
+              for i, line in enumerate(text.splitlines(), 1):
+                  if "\t" in line:
+                      print(f"Tab ditemukan: {path}:{i}")
+                      issues += 1
+                  if line != line.rstrip():
+                      print(f"Trailing whitespace: {path}:{i}")
+                      issues += 1
+                  if len(line) > 120:
+                      print(f"Baris > 120 karakter ({len(line)}): {path}:{i}")
+                      issues += 1
+              if not text.endswith("\n"):
+                  print(f"Tidak ada newline di akhir file: {path}")
+                  issues += 1
+          sys.exit(1 if issues else 0)
+          EOF
