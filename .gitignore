@@ -21,3 +21,11 @@ target/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Runtime persistence & logs (auto-created by app)
+data/akun.txt
+data/keranjang.txt
+data/transaksi.txt
+data/login_log.txt
+data/aktivitas_log.txt
+data/*.tmp

@@ -24,6 +24,7 @@ import javafx.scene.layout.VBox;
 import model.Barang;
 import model.Invoice;
 import model.Transaksi;
+import service.LogEntry;
 
 /**
  * Panel admin JavaFX untuk mengelola katalog dan menerima transaksi customer.
@@ -34,11 +35,15 @@ public class AdminView extends javafx.scene.layout.BorderPane {
 
     private final ObservableList<Barang> dataKatalog = FXCollections.observableArrayList();
     private final ObservableList<Transaksi> dataTransaksi = FXCollections.observableArrayList();
+    private final ObservableList<LogEntry> dataLog = FXCollections.observableArrayList();
     private final TableView<Barang> tabelKatalog = new TableView<>();
     private final TableView<Transaksi> tabelTransaksi = new TableView<>();
+    private final TableView<LogEntry> tabelLog = new TableView<>();
     private final TextField cariField = new TextField();
     private final ComboBox<String> filterStatus = new ComboBox<>(
             FXCollections.observableArrayList("Semua", "Menunggu", "Diterima"));
+    private final ComboBox<String> filterLog = new ComboBox<>(
+            FXCollections.observableArrayList("Semua", "Login & akun", "Katalog", "Keranjang", "Transaksi"));
     private final TextArea detailArea = new TextArea();
     private final Label statusKatalog = new Label();
     private final Label statusTransaksi = new Label();
@@ -88,7 +93,8 @@ public class AdminView extends javafx.scene.layout.BorderPane {
         tabs.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
         Tab tabKatalog = new Tab("Katalog barang", buildKatalogTab());
         Tab tabTransaksi = new Tab("Transaksi", buildTransaksiTab());
-        tabs.getTabs().addAll(tabKatalog, tabTransaksi);
+        Tab tabLog = new Tab("Log aktivitas", buildLogTab());
+        tabs.getTabs().addAll(tabKatalog, tabTransaksi, tabLog);
         tabs.getSelectionModel().selectedItemProperty().addListener(
                 (observable, oldTab, newTab) -> refreshSemua());
         return tabs;
@@ -224,9 +230,39 @@ public class AdminView extends javafx.scene.layout.BorderPane {
         return root;
     }
 
+    private VBox buildLogTab() {
+        VBox root = new VBox(16);
+        root.setPadding(new Insets(16, 32, 24, 32));
+
+        filterLog.setValue("Semua");
+        filterLog.setOnAction(event -> refreshLog());
+        Button refresh = UiKit.button("Muat ulang", "ghost-button");
+        refresh.setOnAction(event -> refreshLog());
+
+        HBox toolbar = new HBox(8,
+                UiKit.titles("Log aktivitas", "Riwayat login, pengelolaan katalog, keranjang, dan transaksi"),
+                UiKit.spacer(), filterLog, refresh);
+        toolbar.setAlignment(Pos.CENTER_LEFT);
+
+        tabelLog.getColumns().setAll(List.of(
+                UiKit.column("Waktu", entry -> Formats.tanggal(entry.getTimestamp()),
+                        156, Pos.CENTER_LEFT, true),
+                UiKit.column("Kategori", LogEntry::getCategory, 120),
+                UiKit.column("Pengguna", LogEntry::getActor, 120, Pos.CENTER_LEFT, true),
+                UiKit.codeColumn("Aksi", LogEntry::getAction, 168),
+                UiKit.column("Keterangan", LogEntry::getDetail, 340)));
+        tabelLog.setItems(dataLog);
+        UiKit.styleTable(tabelLog, "Belum ada catatan log");
+        VBox.setVgrow(tabelLog, Priority.ALWAYS);
+
+        root.getChildren().addAll(toolbar, tabelLog);
+        return root;
+    }
+
     private void refreshSemua() {
         refreshKatalog();
         refreshTransaksi();
+        refreshLog();
         updateStats();
     }
 
@@ -251,6 +287,18 @@ public class AdminView extends javafx.scene.layout.BorderPane {
             hasil.add(transaksi);
         }
         dataTransaksi.setAll(hasil);
+    }
+
+    private void refreshLog() {
+        String kategori = filterLog.getValue();
+        ArrayList<LogEntry> hasil = new ArrayList<>();
+        for (LogEntry entry : driver.getRiwayatLog()) {
+            if (kategori != null && !"Semua".equals(kategori) && !kategori.equals(entry.getCategory())) {
+                continue;
+            }
+            hasil.add(entry);
+        }
+        dataLog.setAll(hasil);
     }
 
     private void updateStats() {

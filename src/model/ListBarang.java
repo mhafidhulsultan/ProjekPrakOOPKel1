@@ -1,16 +1,11 @@
 package model;
 
 import exception.DataNotFoundException;
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.File;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import service.TextStorage;
 
 /**
  * Mengelola koleksi seluruh {@link Barang} yang tersedia di marketplace,
@@ -109,38 +104,31 @@ public class ListBarang {
      * @throws IOException jika gagal membaca file
      */
     public void muatDariFile(String filePath) throws IOException {
-        File file = new File(filePath);
-        if (!file.exists()) {
+        List<String> lines = TextStorage.readDataLines(filePath);
+        if (lines.isEmpty() && !java.nio.file.Files.exists(java.nio.file.Path.of(filePath))) {
             return;
         }
         ArrayList<Barang> hasil = new ArrayList<>();
-        try (BufferedReader reader = Files.newBufferedReader(file.toPath(), StandardCharsets.UTF_8)) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                line = line.trim();
-                if (line.isEmpty() || line.startsWith("#")) {
-                    continue;
-                }
-                String[] parts = line.split("\\|");
-                if (parts.length != 6) {
-                    System.err.println("Peringatan: baris katalog tidak valid (jumlah kolom): " + line);
-                    continue;
-                }
-                String id = parts[0].trim();
-                String nama = parts[1].trim();
-                String kategori = parts[2].trim();
-                String kaliber = parts[3].trim();
-                if (id.isEmpty() || nama.isEmpty() || kategori.isEmpty() || kaliber.isEmpty()) {
-                    System.err.println("Peringatan: baris katalog tidak valid (field kosong): " + line);
-                    continue;
-                }
-                try {
-                    double harga = Double.parseDouble(parts[4].trim());
-                    int stok = Integer.parseInt(parts[5].trim());
-                    hasil.add(new Barang(id, nama, kategori, kaliber, harga, stok));
-                } catch (IllegalArgumentException e) {
-                    System.err.println("Peringatan: baris katalog tidak valid (nilai): " + line);
-                }
+        for (String line : lines) {
+            List<String> parts = TextStorage.decodeFields(line);
+            if (parts.size() != 6) {
+                System.err.println("Peringatan: baris katalog tidak valid (jumlah kolom): " + line);
+                continue;
+            }
+            String id = parts.get(0).trim();
+            String nama = parts.get(1).trim();
+            String kategori = parts.get(2).trim();
+            String kaliber = parts.get(3).trim();
+            if (id.isEmpty() || nama.isEmpty() || kategori.isEmpty() || kaliber.isEmpty()) {
+                System.err.println("Peringatan: baris katalog tidak valid (field kosong): " + line);
+                continue;
+            }
+            try {
+                double harga = Double.parseDouble(parts.get(4).trim());
+                int stok = Integer.parseInt(parts.get(5).trim());
+                hasil.add(new Barang(id, nama, kategori, kaliber, harga, stok));
+            } catch (IllegalArgumentException e) {
+                System.err.println("Peringatan: baris katalog tidak valid (nilai): " + line);
             }
         }
         barang.clear();
@@ -154,25 +142,11 @@ public class ListBarang {
      * @throws IOException jika gagal menulis file
      */
     public void simpanKeFile(String filePath) throws IOException {
-        File file = new File(filePath);
-        File parent = file.getParentFile();
-        if (parent != null) {
-            Files.createDirectories(parent.toPath());
+        ArrayList<String> lines = new ArrayList<>();
+        lines.add("# ID|Nama|Kategori|Kaliber|Harga|Stok");
+        for (Barang item : barang) {
+            lines.add(item.toFileFormat());
         }
-        File temp = new File(file.getAbsolutePath() + ".tmp");
-        try (BufferedWriter writer = Files.newBufferedWriter(temp.toPath(), StandardCharsets.UTF_8)) {
-            writer.write("# ID|Nama|Kategori|Kaliber|Harga|Stok");
-            writer.newLine();
-            for (Barang item : barang) {
-                writer.write(item.toFileFormat());
-                writer.newLine();
-            }
-        }
-        try {
-            Files.move(temp.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING);
-        } catch (IOException e) {
-            Files.deleteIfExists(temp.toPath());
-            throw e;
-        }
+        TextStorage.writeLinesAtomic(filePath, lines);
     }
 }

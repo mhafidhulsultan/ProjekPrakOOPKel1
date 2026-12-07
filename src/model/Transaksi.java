@@ -31,6 +31,21 @@ public class Transaksi {
      * @param pembayaran  metode pembayaran yang dipilih
      */
     public Transaksi(String idTransaksi, Customer akun, ArrayList<Barang> barang, Pembayaran pembayaran) {
+        this(idTransaksi, akun, barang, pembayaran, LocalDateTime.now(), false);
+    }
+
+    /**
+     * Membuat instance {@code Transaksi} dengan waktu dan status tersimpan (untuk pemulihan dari berkas).
+     *
+     * @param idTransaksi      kode unik transaksi
+     * @param akun             pelanggan yang melakukan checkout
+     * @param barang           daftar barang yang dibeli
+     * @param pembayaran       metode pembayaran yang dipilih
+     * @param tanggalTransaksi waktu transaksi asli
+     * @param diterima         status persetujuan admin
+     */
+    public Transaksi(String idTransaksi, Customer akun, ArrayList<Barang> barang,
+                     Pembayaran pembayaran, LocalDateTime tanggalTransaksi, boolean diterima) {
         if (idTransaksi == null || idTransaksi.trim().isEmpty()) {
             throw new IllegalArgumentException("ID transaksi tidak boleh kosong.");
         }
@@ -47,8 +62,8 @@ public class Transaksi {
         this.akun = akun;
         this.barang = new ArrayList<>(barang);
         this.pembayaran = pembayaran;
-        this.tanggalTransaksi = LocalDateTime.now();
-        this.diterima = false;
+        this.tanggalTransaksi = tanggalTransaksi == null ? LocalDateTime.now() : tanggalTransaksi;
+        this.diterima = diterima;
     }
 
     /**
