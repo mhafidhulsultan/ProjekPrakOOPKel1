@@ -19,7 +19,10 @@ import model.ListBarang;
 import model.Pembayaran;
 import model.Transaksi;
 import service.AuthService;
+import service.KeranjangRepository;
+import service.LogService;
 import service.PembayaranFactory;
+import service.TransaksiRepository;
 
 /**
  * Titik masuk utama ({@code Main}) untuk backend sistem Firearms Marketplace.
@@ -30,22 +33,36 @@ import service.PembayaranFactory;
  */
 public class Main {
     private static final String DEFAULT_CATALOG_PATH = "data/barang.txt";
+    private static final String DEFAULT_ACCOUNTS_PATH = "data/akun.txt";
+    private static final String DEFAULT_CARTS_PATH = "data/keranjang.txt";
+    private static final String DEFAULT_TRANSACTIONS_PATH = "data/transaksi.txt";
+    private static final String DEFAULT_LOGIN_LOG_PATH = "data/login_log.txt";
+    private static final String DEFAULT_ACTIVITY_LOG_PATH = "data/aktivitas_log.txt";
 
+    private final LogService logService;
     private final AuthService authService;
     private final ListBarang listBarang;
+    private final KeranjangRepository keranjangRepo;
+    private final TransaksiRepository transaksiRepo;
     private final ArrayList<Transaksi> listTransaksi;
 
     private Akun akun;
     private Driver driverAkun;
 
     /**
-     * Membuat instance controller utama {@code Main} dan memuat katalog awal dari file teks.
+     * Membuat instance controller utama {@code Main} dan memuat seluruh data
+     * persisten (akun, katalog, keranjang, serta transaksi) dari direktori {@code data/}.
      */
     public Main() {
-        this.authService = new AuthService();
+        this.logService = new LogService(DEFAULT_LOGIN_LOG_PATH, DEFAULT_ACTIVITY_LOG_PATH);
+        this.authService = new AuthService(DEFAULT_ACCOUNTS_PATH);
         this.listBarang = new ListBarang();
+        this.keranjangRepo = new KeranjangRepository(DEFAULT_CARTS_PATH);
+        this.transaksiRepo = new TransaksiRepository(DEFAULT_TRANSACTIONS_PATH);
         this.listTransaksi = new ArrayList<>();
         muatKatalogAwal();
+        keranjangRepo.muat(authService, listBarang);
+        transaksiRepo.muat(authService, listTransaksi);
     }
 
     /**
@@ -66,6 +83,15 @@ public class Main {
      */
     public AuthService getAuthService() {
         return authService;
+    }
+
+    /**
+     * Mengembalikan layanan pencatatan log login dan aktivitas sistem.
+     *
+     * @return instance {@link LogService}
+     */
+    public LogService getLogService() {
+        return logService;
     }
 
     /**
@@ -115,13 +141,24 @@ public class Main {
      * @throws AuthException jika kredensial tidak valid
      */
     public Driver login(String username, String password) throws AuthException {
-        Akun authenticated = authService.login(username, password);
+        Akun authenticated;
+        try {
+            authenticated = authService.login(username, password);
+        } catch (AuthException e) {
+            logService.catatLogin(username, false, e.getMessage());
+            throw e;
+        }
         this.akun = authenticated;
+        logService.catatLogin(authenticated.getUsername(), true, "Login sebagai " + authenticated.getRole());
 
         if (authenticated instanceof Admin) {
-            this.driverAkun = new AdminDriver((Admin) authenticated, listBarang, listTransaksi, DEFAULT_CATALOG_PATH);
+            this.driverAkun = new AdminDriver(
+                    (Admin) authenticated, listBarang, listTransaksi,
+                    DEFAULT_CATALOG_PATH, transaksiRepo, logService);
         } else if (authenticated instanceof Customer) {
-            this.driverAkun = new CustomerDriver((Customer) authenticated, listBarang, listTransaksi, DEFAULT_CATALOG_PATH);
+            this.driverAkun = new CustomerDriver(
+                    (Customer) authenticated, listBarang, listTransaksi,
+                    DEFAULT_CATALOG_PATH, authService, keranjangRepo, transaksiRepo, logService);
         } else {
             throw new AuthException("Peran akun tidak dikenali: " + authenticated.getRole());
         }
@@ -175,13 +212,18 @@ public class Main {
      */
     public Customer registrasiCustomer(String username, String password, String namaLengkap, String nomorLisensi)
             throws AuthException {
-        return authService.registrasiCustomer(username, password, namaLengkap, nomorLisensi);
+        Customer customer = authService.registrasiCustomer(username, password, namaLengkap, nomorLisensi);
+        logService.catatRegistrasi(customer);
+        return customer;
     }
 
     /**
      * Mengakhiri sesi akun dan driver yang sedang aktif.
      */
     public void logout() {
+        if (this.akun != null) {
+            logService.catatLogout(this.akun);
+        }
         this.akun = null;
         this.driverAkun = null;
     }

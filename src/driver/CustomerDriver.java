@@ -14,6 +14,10 @@ import model.Keranjang;
 import model.ListBarang;
 import model.Pembayaran;
 import model.Transaksi;
+import service.AuthService;
+import service.KeranjangRepository;
+import service.LogService;
+import service.TransaksiRepository;
 
 /**
  * Penggerak operasi khusus {@link Customer}.
@@ -28,6 +32,10 @@ public class CustomerDriver extends Driver {
     private final ListBarang barang;
     private final ArrayList<Transaksi> listTransaksiSistem;
     private final String catalogFilePath;
+    private final AuthService authService;
+    private final KeranjangRepository keranjangRepo;
+    private final TransaksiRepository transaksiRepo;
+    private final LogService logService;
 
     /**
      * Membuat instance {@code CustomerDriver}.
@@ -39,6 +47,26 @@ public class CustomerDriver extends Driver {
      */
     public CustomerDriver(Customer akun, ListBarang barang,
                           ArrayList<Transaksi> listTransaksiSistem, String catalogFilePath) {
+        this(akun, barang, listTransaksiSistem, catalogFilePath, null, null, null, null);
+    }
+
+    /**
+     * Membuat instance {@code CustomerDriver} lengkap dengan persistensi keranjang,
+     * transaksi, dan log aktivitas.
+     *
+     * @param akun                akun {@link Customer} yang sedang login
+     * @param barang              katalog barang bersama
+     * @param listTransaksiSistem antrean transaksi bersama yang dipantau admin
+     * @param catalogFilePath     lokasi file teks katalog (opsional, boleh null)
+     * @param authService         layanan akun untuk sinkronisasi keranjang semua customer (opsional)
+     * @param keranjangRepo       repositori persistensi keranjang (opsional)
+     * @param transaksiRepo       repositori persistensi transaksi (opsional)
+     * @param logService          layanan pencatatan log aktivitas (opsional)
+     */
+    public CustomerDriver(Customer akun, ListBarang barang,
+                          ArrayList<Transaksi> listTransaksiSistem, String catalogFilePath,
+                          AuthService authService, KeranjangRepository keranjangRepo,
+                          TransaksiRepository transaksiRepo, LogService logService) {
         if (akun == null) {
             throw new IllegalArgumentException("Akun customer tidak boleh null.");
         }
@@ -49,6 +77,21 @@ public class CustomerDriver extends Driver {
         this.barang = barang;
         this.listTransaksiSistem = listTransaksiSistem;
         this.catalogFilePath = catalogFilePath;
+        this.authService = authService;
+        this.keranjangRepo = keranjangRepo;
+        this.transaksiRepo = transaksiRepo;
+        this.logService = logService;
+    }
+
+    /**
+     * Menyelaraskan counter ID transaksi agar tidak bertabrakan dengan data tersimpan.
+     *
+     * @param minNextValue nilai minimum counter berikutnya
+     */
+    public static void sinkronkanTransaksiCounter(int minNextValue) {
+        if (minNextValue > transaksiCounter) {
+            transaksiCounter = minNextValue;
+        }
     }
 
     /**
@@ -144,6 +187,8 @@ public class CustomerDriver extends Driver {
             throw new IllegalArgumentException("Stok tidak mencukupi. Sisa stok: " + itemKatalog.getStok());
         }
         akun.getKeranjang().tambahBarang(itemKatalog, jumlah);
+        simpanKeranjang();
+        catat("Keranjang", "KERANJANG_TAMBAH", itemKatalog.getId() + " x" + jumlah);
     }
 
     /**
@@ -163,6 +208,8 @@ public class CustomerDriver extends Driver {
             throw new IllegalArgumentException("Stok tidak mencukupi. Sisa stok: " + itemKatalog.getStok());
         }
         akun.getKeranjang().ubahJumlah(idBarang, jumlah);
+        simpanKeranjang();
+        catat("Keranjang", "KERANJANG_UBAH", itemKatalog.getId() + " -> x" + jumlah);
     }
 
     /**
@@ -172,14 +219,23 @@ public class CustomerDriver extends Driver {
      * @return {@code true} jika berhasil dihapus
      */
     public boolean hapusDariKeranjang(String idBarang) {
-        return akun.getKeranjang().hapusBarang(idBarang);
+        boolean terhapus = akun.getKeranjang().hapusBarang(idBarang);
+        if (terhapus) {
+            simpanKeranjang();
+            catat("Keranjang", "KERANJANG_HAPUS", idBarang);
+        }
+        return terhapus;
     }
 
     /**
      * Mengosongkan seluruh isi keranjang customer.
      */
     public void kosongkanKeranjang() {
-        akun.getKeranjang().kosongkan();
+        if (!akun.getKeranjang().isKosong()) {
+            akun.getKeranjang().kosongkan();
+            simpanKeranjang();
+            catat("Keranjang", "KERANJANG_KOSONG", "Seluruh item keranjang dihapus");
+        }
     }
 
     /**
@@ -237,6 +293,13 @@ public class CustomerDriver extends Driver {
         listTransaksiSistem.add(transaksiBaru);
         keranjang.kosongkan();
         simpanKatalogJikaTersedia();
+        simpanKeranjang();
+        if (transaksiRepo != null) {
+            transaksiRepo.simpanSemua(listTransaksiSistem);
+        }
+        catat("Transaksi", "CHECKOUT",
+                idTransaksi + " · " + metodePembayaran.getNamaMetode()
+                        + " · " + itemDibeli.size() + " jenis barang");
 
         return transaksiBaru;
     }
@@ -274,6 +337,18 @@ public class CustomerDriver extends Driver {
             barang.simpanKeFile(catalogFilePath);
         } catch (IOException e) {
             System.err.println("Peringatan: gagal menyimpan pembaruan stok ke " + catalogFilePath);
+        }
+    }
+
+    private void simpanKeranjang() {
+        if (keranjangRepo != null && authService != null) {
+            keranjangRepo.simpanSemua(authService);
+        }
+    }
+
+    private void catat(String kategori, String aksi, String keterangan) {
+        if (logService != null) {
+            logService.catatAktivitas(kategori, akun, aksi, keterangan);
         }
     }
 }

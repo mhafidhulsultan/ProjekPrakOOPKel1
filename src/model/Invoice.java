@@ -25,6 +25,18 @@ public class Invoice {
      * @param pembayaran metode pembayaran yang digunakan
      */
     public Invoice(String idInvoice, Transaksi transaksi, Pembayaran pembayaran) {
+        this(idInvoice, transaksi, pembayaran, LocalDateTime.now());
+    }
+
+    /**
+     * Membuat instance {@code Invoice} dengan waktu cetak tersimpan (untuk pemulihan dari berkas).
+     *
+     * @param idInvoice    kode unik invoice
+     * @param transaksi    transaksi terkait
+     * @param pembayaran   metode pembayaran yang digunakan
+     * @param tanggalCetak waktu penerbitan invoice asli
+     */
+    public Invoice(String idInvoice, Transaksi transaksi, Pembayaran pembayaran, LocalDateTime tanggalCetak) {
         if (idInvoice == null || idInvoice.trim().isEmpty()) {
             throw new IllegalArgumentException("ID invoice tidak boleh kosong.");
         }
@@ -34,7 +46,7 @@ public class Invoice {
         this.idInvoice = idInvoice;
         this.transaksi = transaksi;
         this.pembayaran = pembayaran;
-        this.tanggalCetak = LocalDateTime.now();
+        this.tanggalCetak = tanggalCetak == null ? LocalDateTime.now() : tanggalCetak;
     }
 
     public String getIdInvoice() {

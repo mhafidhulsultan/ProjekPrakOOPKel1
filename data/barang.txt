@@ -1,5 +1,5 @@
 # ID|Nama|Kategori|Kaliber|Harga|Stok
-WPN-001|Glock 19 Gen5|Pistol|9x19mm|8500000|12
+WPN-001|Glock 19 Gen5|Pistol|9x19mm|8500000|11
 WPN-002|SIG Sauer P320|Pistol|9x19mm|9750000|8
 WPN-003|Colt M4A1 Carbine|Rifle|5.56x45mm|24500000|5
 WPN-004|Remington 870 Tactical|Shotgun|12 Gauge|13200000|7

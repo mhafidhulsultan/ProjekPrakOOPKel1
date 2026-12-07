@@ -1,6 +1,7 @@
 package model;
 
 import java.util.Locale;
+import service.TextStorage;
 
 /**
  * Merepresentasikan entitas barang (senjata api / perlengkapan taktis)
@@ -127,7 +128,13 @@ public class Barang {
      * @return representasi string terpisah tanda pipa ({@code |})
      */
     public String toFileFormat() {
-        return String.format("%s|%s|%s|%s|%.0f|%d", id, nama, kategori, kaliber, harga, stok);
+        return TextStorage.encodeFields(
+                id,
+                nama,
+                kategori,
+                kaliber,
+                String.format(Locale.ROOT, "%.0f", harga),
+                String.valueOf(stok));
     }
 
     @Override
