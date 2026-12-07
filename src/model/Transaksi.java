@@ -66,32 +66,64 @@ public class Transaksi {
         this.diterima = diterima;
     }
 
+    /**
+     * Mengembalikan kode unik transaksi.
+     *
+     * @return ID transaksi
+     */
     public String getIdTransaksi() {
         return idTransaksi;
     }
 
+    /**
+     * Mengembalikan akun pelanggan pemilik transaksi.
+     *
+     * @return objek {@link Customer}
+     */
     public Customer getAkun() {
         return akun;
     }
 
+    /**
+     * Mengembalikan daftar barang yang dibeli sebagai list baca-saja.
+     *
+     * @return daftar barang transaksi
+     */
     public List<Barang> getBarang() {
         return Collections.unmodifiableList(barang);
     }
 
+    /**
+     * Mengembalikan metode pembayaran yang digunakan pada transaksi ini.
+     *
+     * @return objek {@link Pembayaran}
+     */
     public Pembayaran getPembayaran() {
         return pembayaran;
     }
 
+    /**
+     * Mengembalikan waktu pembuatan transaksi.
+     *
+     * @return tanggal dan waktu transaksi
+     */
     public LocalDateTime getTanggalTransaksi() {
         return tanggalTransaksi;
     }
 
+    /**
+     * Memeriksa apakah transaksi sudah diterima oleh admin.
+     *
+     * @return {@code true} jika transaksi sudah diterima
+     */
     public boolean isDiterima() {
         return diterima;
     }
 
     /**
-     * Menandai transaksi sebagai telah diterima oleh admin.
+     * Mengubah status persetujuan transaksi oleh admin.
+     *
+     * @param diterima {@code true} jika transaksi diterima
      */
     public void setDiterima(boolean diterima) {
         this.diterima = diterima;

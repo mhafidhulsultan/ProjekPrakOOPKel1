@@ -277,7 +277,8 @@ public class CustomerDriver extends Driver {
 
         double totalBayar = keranjang.hitungTotal();
         if (!metodePembayaran.prosesPembayaran(totalBayar)) {
-            throw new IllegalStateException("Pembayaran melalui " + metodePembayaran.getNamaMetode() + " gagal diproses.");
+            throw new IllegalStateException(
+                    "Pembayaran melalui " + metodePembayaran.getNamaMetode() + " gagal diproses.");
         }
 
         for (Barang item : itemKeranjang) {

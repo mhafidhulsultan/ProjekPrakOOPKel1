@@ -49,18 +49,38 @@ public class Invoice {
         this.tanggalCetak = tanggalCetak == null ? LocalDateTime.now() : tanggalCetak;
     }
 
+    /**
+     * Mengembalikan kode unik invoice.
+     *
+     * @return ID invoice
+     */
     public String getIdInvoice() {
         return idInvoice;
     }
 
+    /**
+     * Mengembalikan transaksi yang diterbitkan pada invoice ini.
+     *
+     * @return objek {@link Transaksi}
+     */
     public Transaksi getTransaksi() {
         return transaksi;
     }
 
+    /**
+     * Mengembalikan metode pembayaran yang dipakai pada transaksi ini.
+     *
+     * @return objek {@link Pembayaran}
+     */
     public Pembayaran getPembayaran() {
         return pembayaran;
     }
 
+    /**
+     * Mengembalikan waktu penerbitan invoice.
+     *
+     * @return tanggal dan waktu cetak invoice
+     */
     public LocalDateTime getTanggalCetak() {
         return tanggalCetak;
     }

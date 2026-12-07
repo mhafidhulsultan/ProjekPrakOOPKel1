@@ -13,6 +13,12 @@ import model.Akun;
 public abstract class Driver {
 
     /**
+     * Konstruktor dasar untuk subclass {@code Driver}.
+     */
+    protected Driver() {
+    }
+
+    /**
      * Mengembalikan akun yang sedang aktif pada sesi driver ini.
      *
      * @return objek {@link Akun} aktif
