@@ -1,7 +1,262 @@
 # ID|Nama|Kategori|Kaliber|Harga|Stok
-WPN-001|Glock 19 Gen5|Pistol|9x19mm|8500000|11
+WPN-001|Glock 19 Gen5|Pistol|9x19mm|8500000|12
 WPN-002|SIG Sauer P320|Pistol|9x19mm|9750000|8
 WPN-003|Colt M4A1 Carbine|Rifle|5.56x45mm|24500000|5
 WPN-004|Remington 870 Tactical|Shotgun|12 Gauge|13200000|7
 WPN-005|HK MP5A3|SMG|9x19mm|28000000|4
 WPN-006|Barrett M82A1|Sniper Rifle|.50 BMG|95000000|2
+WPN-007|Beretta 92X|Pistol|9x19mm|7800000|10
+WPN-008|CZ Shadow 2|Pistol|9x19mm|11500000|6
+WPN-009|FN Five-seveN|Pistol|5.7x28mm|14200000|5
+WPN-010|HK VP9|Pistol|9x19mm|8900000|9
+WPN-011|Walther PPQ M2|Pistol|9x19mm|7600000|11
+WPN-012|Steyr A2 MF|Pistol|9x19mm|7200000|8
+WPN-013|Canik TP9 SFx|Pistol|9x19mm|5800000|15
+WPN-014|Springfield XD-M 5.25|Pistol|9x19mm|7900000|7
+WPN-015|Glock 17 Gen5 MOS|Pistol|9x19mm|9200000|6
+WPN-016|SIG P226 MK25|Pistol|9x19mm|12800000|4
+WPN-017|HK USP Tactical|Pistol|.45 ACP|13500000|3
+WPN-018|FN FNX-45 Tactical|Pistol|.45 ACP|11800000|4
+WPN-019|CZ P-10 C|Pistol|9x19mm|6500000|12
+WPN-020|Glock 43X|Pistol|9x19mm|6800000|10
+WPN-021|SIG P365 XL|Pistol|9x19mm|7200000|9
+WPN-022|HK P30L|Pistol|9x19mm|9800000|5
+WPN-023|FN 509 Tactical|Pistol|9x19mm|10500000|6
+WPN-024|CZ 75 SP-01|Pistol|9x19mm|9500000|7
+WPN-025|Beretta APX Centurion|Pistol|9x19mm|6200000|11
+WPN-026|Springfield Hellcat|Pistol|9x19mm|7100000|13
+WPN-027|Ruger Security-9|Pistol|9x19mm|4800000|14
+WPN-028|Taurus G3C|Pistol|9x19mm|3900000|18
+WPN-029|SCCY CPX-2|Pistol|9x19mm|3200000|16
+WPN-030|HK P7M13|Pistol|9x19mm|28000000|2
+WPN-031|Colt 1911 Government|Pistol|.45 ACP|8900000|8
+WPN-032|Kimber Custom II|Pistol|.45 ACP|14500000|4
+WPN-033|Wilson Combat CQB|Pistol|.45 ACP|38000000|2
+WPN-034|Nighthawk Custom GRP|Pistol|.45 ACP|42000000|1
+WPN-035|Springfield TRP|Pistol|.45 ACP|16800000|3
+WPN-036|Remington R1|Pistol|.45 ACP|7500000|6
+WPN-037|Rock Island Armory 1911|Pistol|.45 ACP|5200000|9
+WPN-038|Taurus 1911|Pistol|.45 ACP|4800000|7
+WPN-039|SIG 1911 Emperor Scorpion|Pistol|.45 ACP|13200000|4
+WPN-040|Colt Gold Cup|Pistol|.45 ACP|15500000|3
+WPN-041|BCM RECCE-16 MCMR|Rifle|5.56x45mm|28500000|4
+WPN-042|Daniel Defense DDM4 V7|Rifle|5.56x45mm|32000000|3
+WPN-043|LMT MARS-L|Rifle|5.56x45mm|35000000|2
+WPN-044|KAC SR-15 E3|Rifle|5.56x45mm|42000000|2
+WPN-045|FN SCAR 16S|Rifle|5.56x45mm|38000000|3
+WPN-046|HK MR556A1|Rifle|5.56x45mm|45000000|2
+WPN-047|SIG MCX Virtus|Rifle|5.56x45mm|29500000|4
+WPN-048|CZ Bren 2 MS|Rifle|5.56x45mm|27000000|5
+WPN-049|IWI Tavor X95|Rifle|5.56x45mm|26500000|4
+WPN-050|Steyr AUG A3 M1|Rifle|5.56x45mm|28000000|3
+WPN-051|FN FS2000|Rifle|5.56x45mm|24000000|3
+WPN-052|Robinson Armament XCR|Rifle|5.56x45mm|22000000|4
+WPN-053|Adams Arms P2|Rifle|5.56x45mm|19500000|5
+WPN-054|POF Revolution|Rifle|7.62x51mm|38000000|2
+WPN-055|LMT MWS|Rifle|7.62x51mm|41000000|2
+WPN-056|KAC SR-25 E2|Rifle|7.62x51mm|55000000|1
+WPN-057|FN SCAR 17S|Rifle|7.62x51mm|43000000|2
+WPN-058|HK MR762A1|Rifle|7.62x51mm|48000000|1
+WPN-059|SIG 716i TREAD|Rifle|7.62x51mm|24500000|3
+WPN-060|Springfield M1A|Rifle|7.62x51mm|18500000|4
+WPN-061|DS Arms SA58|Rifle|7.62x51mm|16500000|5
+WPN-062|Century Arms C308|Rifle|7.62x51mm|9800000|6
+WPN-063|PTR 91|Rifle|7.62x51mm|14200000|4
+WPN-064|IWI Galil ACE|Rifle|7.62x39mm|15500000|5
+WPN-065|Zastava M70|Rifle|7.62x39mm|8500000|8
+WPN-066|Arsenal SAM7|Rifle|7.62x39mm|18500000|3
+WPN-067|WASR-10|Rifle|7.62x39mm|7200000|10
+WPN-068|AK-103|Rifle|7.62x39mm|12500000|4
+WPN-069|AK-12|Rifle|5.45x39mm|14500000|3
+WPN-070|AK-15|Rifle|7.62x39mm|14800000|3
+WPN-071|HK G36|Rifle|5.56x45mm|32000000|2
+WPN-072|SIG SG 550|Rifle|5.56x45mm|28500000|2
+WPN-073|FN F2000|Rifle|5.56x45mm|26000000|3
+WPN-074|B&T APC556|Rifle|5.56x45mm|24000000|3
+WPN-075|CZ Bren 2|Rifle|5.56x45mm|22500000|4
+WPN-076|Beretta ARX160|Rifle|5.56x45mm|21000000|4
+WPN-077|HS Produkt VHS-2|Rifle|5.56x45mm|19500000|5
+WPN-078|IWI Tavor 7|Rifle|7.62x51mm|29500000|3
+WPN-079|Desert Tech MDR|Rifle|7.62x51mm|35000000|2
+WPN-080|Kel-Tec RDB|Rifle|5.56x45mm|12500000|6
+WPN-081|Kel-Tec RFB|Rifle|7.62x51mm|14500000|4
+WPN-082|Franklin Armory Libertas|Rifle|5.56x45mm|16500000|5
+WPN-083|Remington 870 DM|Shotgun|12 Gauge|11800000|6
+WPN-084|Mossberg 590A1|Shotgun|12 Gauge|9800000|8
+WPN-085|Benelli M4|Shotgun|12 Gauge|28500000|3
+WPN-086|Benelli M3|Shotgun|12 Gauge|24000000|3
+WPN-087|Franchi SPAS-12|Shotgun|12 Gauge|19500000|2
+WPN-088|Kel-Tec KSG|Shotgun|12 Gauge|14500000|5
+WPN-089|UTAS UTS-15|Shotgun|12 Gauge|11800000|4
+WPN-090|Mossberg 940 Pro|Shotgun|12 Gauge|13500000|4
+WPN-091|Beretta 1301 Tactical|Shotgun|12 Gauge|18500000|3
+WPN-092|Benelli Vinci|Shotgun|12 Gauge|16500000|3
+WPN-093|Stoeger M3000|Shotgun|12 Gauge|6800000|7
+WPN-094|Retay PT25|Shotgun|12 Gauge|5500000|8
+WPN-095|HK MP5K|SMG|9x19mm|25000000|3
+WPN-096|HK MP7|SMG|4.6x30mm|32000000|2
+WPN-097|FN P90|SMG|5.7x28mm|28500000|3
+WPN-098|CZ Scorpion EVO 3|SMG|9x19mm|16500000|6
+WPN-099|SIG MPX|SMG|9x19mm|18500000|4
+WPN-100|B&T APC9|SMG|9x19mm|15800000|5
+WPN-101|HK UMP45|SMG|.45 ACP|22000000|3
+WPN-102|Kriss Vector|SMG|9x19mm|24000000|4
+WPN-103|MasterPiece MPA|SMG|9x19mm|11500000|6
+WPN-104|Taurus CTT40|SMG|.40 S&W|8500000|5
+WPN-105|Beretta PMX|SMG|9x19mm|14200000|4
+WPN-106|Barrett MRAD|Sniper Rifle|.338 Lapua|85000000|2
+WPN-107|Accuracy International AXMC|Sniper Rifle|.338 Lapua|92000000|1
+WPN-108|Sako TRG M10|Sniper Rifle|.338 Lapua|78000000|2
+WPN-109|Remington MSR|Sniper Rifle|.338 Lapua|65000000|2
+WPN-110|Desert Tech HTI|Sniper Rifle|.375 CheyTac|88000000|1
+WPN-111|McMillan TAC-50|Sniper Rifle|.50 BMG|72000000|2
+WPN-112|Accuracy International AX50|Sniper Rifle|.50 BMG|85000000|1
+WPN-113|Barrett M107A1|Sniper Rifle|.50 BMG|98000000|1
+WPN-114|Serbu BFG-50A|Sniper Rifle|.50 BMG|38000000|2
+WPN-115|Armalite AR-50|Sniper Rifle|.50 BMG|42000000|2
+WPN-116|Accuracy International AT|Sniper Rifle|.308 Win|45000000|3
+WPN-117|Sako TRG 22|Sniper Rifle|.308 Win|52000000|2
+WPN-118|Remington 700 PCR|Sniper Rifle|.308 Win|28500000|4
+WPN-119|Bergara B-14 HMR|Sniper Rifle|.308 Win|18500000|5
+WPN-120|Tikka T3x TAC A1|Sniper Rifle|.308 Win|22500000|4
+WPN-121|Ruger Precision Rifle|Sniper Rifle|.308 Win|16500000|6
+WPN-122|Savage 110 BA|Sniper Rifle|.308 Win|14500000|5
+WPN-123|Christensen Arms MPR|Sniper Rifle|.308 Win|24500000|3
+WPN-124|Seekins Precision HAVAK|Sniper Rifle|.308 Win|28500000|3
+WPN-125|Gunwerks ClymR|Sniper Rifle|.300 PRC|38500000|2
+WPN-126|M249 SAW|Machine Gun|5.56x45mm|125000000|1
+WPN-127|M240B|Machine Gun|7.62x51mm|145000000|1
+WPN-128|HK MG4|Machine Gun|5.56x45mm|85000000|1
+WPN-129|HK MG5|Machine Gun|7.62x51mm|95000000|1
+WPN-130|FN MAG|Machine Gun|7.62x51mm|88000000|1
+WPN-131|FN Minimi|Machine Gun|5.56x45mm|78000000|1
+WPN-132|HK21|Machine Gun|7.62x51mm|82000000|1
+WPN-133|PKM|Machine Gun|7.62x54mmR|45000000|2
+WPN-134|M2HB|Heavy Machine Gun|.50 BMG|185000000|1
+WPN-135|Mk 19|Grenade Machine Gun|40mm|285000000|1
+AMMO-001|9x19mm FMJ 115gr (50 rnd)|Ammunition|9x19mm|450000|200
+AMMO-002|9x19mm JHP 124gr (50 rnd)|Ammunition|9x19mm|680000|150
+AMMO-003|9x19mm +P+ 127gr (50 rnd)|Ammunition|9x19mm|850000|100
+AMMO-004|5.56x45mm M855 62gr (50 rnd)|Ammunition|5.56x45mm|650000|180
+AMMO-005|5.56x45mm M193 55gr (50 rnd)|Ammunition|5.56x45mm|580000|200
+AMMO-006|5.56x45mm MK262 77gr (50 rnd)|Ammunition|5.56x45mm|1250000|80
+AMMO-007|7.62x51mm M80 147gr (50 rnd)|Ammunition|7.62x51mm|850000|120
+AMMO-008|7.62x51mm M118LR 175gr (50 rnd)|Ammunition|7.62x51mm|1850000|60
+AMMO-009|.308 Win 168gr BTHP (50 rnd)|Ammunition|.308 Win|1650000|70
+AMMO-010|.338 Lapua 250gr BTHP (50 rnd)|Ammunition|.338 Lapua|4500000|30
+AMMO-011|.50 BMG 660gr Ball (50 rnd)|Ammunition|.50 BMG|6500000|20
+AMMO-012|.50 BMG 750gr AMAX (50 rnd)|Ammunition|.50 BMG|8500000|15
+AMMO-013|12 Gauge 00 Buck (25 rnd)|Ammunition|12 Gauge|380000|150
+AMMO-014|12 Gauge Slug (25 rnd)|Ammunition|12 Gauge|420000|120
+AMMO-015|5.7x28mm SS197SR 40gr (50 rnd)|Ammunition|5.7x28mm|780000|90
+AMMO-016|4.6x30mm DM11 40gr (50 rnd)|Ammunition|4.6x30mm|1250000|50
+AMMO-017|.45 ACP 230gr FMJ (50 rnd)|Ammunition|.45 ACP|580000|130
+AMMO-018|.45 ACP 230gr JHP (50 rnd)|Ammunition|.45 ACP|850000|80
+AMMO-019|.40 S&W 180gr FMJ (50 rnd)|Ammunition|.40 S&W|520000|100
+AMMO-020|.300 BLK 125gr (50 rnd)|Ammunition|.300 BLK|950000|70
+AMMO-021|.300 BLK 220gr Subsonic (50 rnd)|Ammunition|.300 BLK|1150000|50
+AMMO-022|7.62x39mm 123gr (50 rnd)|Ammunition|7.62x39mm|380000|200
+AMMO-023|5.45x39mm 7N6 53gr (50 rnd)|Ammunition|5.45x39mm|450000|150
+AMMO-024|.300 PRC 212gr ELD-X (50 rnd)|Ammunition|.300 PRC|3200000|40
+AMMO-025|.300 Win Mag 180gr (50 rnd)|Ammunition|.300 Win Mag|2800000|50
+ACC-001|Aimpoint CompM5 Red Dot|Optic|N/A|12500000|15
+ACC-002|EOTech EXPS3-0 Holographic|Optic|N/A|11800000|12
+ACC-003|Trijicon VCOG 1-6x24|Optic|N/A|18500000|8
+ACC-004|Nightforce ATACR 1-8x24|Optic|N/A|28500000|5
+ACC-005|Vortex Razor HD Gen II 1-6x|Optic|N/A|14500000|10
+ACC-006|Primary Arms SLx 1-6x24|Optic|N/A|4800000|20
+ACC-007|Holosun 507C-GR X2|Optic|N/A|3800000|25
+ACC-008|Sig Sauer Romeo5|Optic|N/A|2200000|30
+ACC-009|Trijicon RMR Type 2|Optic|N/A|6500000|18
+ACC-010|Leupold DeltaPoint Pro|Optic|N/A|5200000|15
+ACC-011|Magpul MBUS Pro Front/Rear|Sights|N/A|1850000|25
+ACC-012|Troy Industries HK Style Sights|Sights|N/A|1450000|20
+ACC-013|Daniel Defense Fixed Sights|Sights|N/A|1250000|25
+ACC-014|Scalarworks LEAP Mount|Mount|N/A|3200000|20
+ACC-015|Geissele Super Precision Mount|Mount|N/A|4500000|15
+ACC-016|ADM Recon Mount|Mount|N/A|2800000|18
+ACC-017|SureFire M600DF Scout Light|Light|N/A|3800000|20
+ACC-018|Modlite PLHv2 Head|Light|N/A|4200000|15
+ACC-019|Cloud Defensive OWL|Light|N/A|5500000|12
+ACC-020|Streamlight ProTac Rail Mount|Light|N/A|1850000|25
+ACC-021|Geissele SSA-E Trigger|Trigger|N/A|3800000|20
+ACC-022|TriggerTech AR Diamond|Trigger|N/A|4200000|15
+ACC-023|Hipertouch 24C Trigger|Trigger|N/A|3500000|18
+ACC-024|CMC Triggers AR-15|Trigger|N/A|2800000|22
+ACC-025|Magpul MOE SL-K Stock|Stock|N/A|1250000|30
+ACC-026|BCM Gunfighter Stock Mod 0|Stock|N/A|1450000|25
+ACC-027|LUTH-AR MBA-3 Stock|Stock|N/A|2200000|20
+ACC-028|Magpul CTR Stock|Stock|N/A|1150000|30
+ACC-029|Magpul MOE Grip|Grip|N/A|320000|50
+ACC-030|BCM Gunfighter Grip Mod 3|Grip|N/A|420000|40
+ACC-031|Geissele Maritime Grip|Grip|N/A|480000|30
+ACC-032|Radian Raptor Charging Handle|Charging Handle|N/A|1250000|25
+ACC-033|Geissele Airborne Charging Handle|Charging Handle|N/A|1450000|20
+ACC-034|BCM Gunfighter Charging Handle|Charging Handle|N/A|850000|30
+ACC-035|SilencerCo Omega 300|Suppressor|N/A|18500000|8
+ACC-036|Dead Air Sandman-S|Suppressor|N/A|16500000|10
+ACC-037|SureFire SOCOM556-RC2|Suppressor|N/A|22000000|6
+ACC-038|Griffin Armament Recce 5|Suppressor|N/A|14500000|12
+ACC-039|OSS Helix 5.56|Suppressor|N/A|18500000|8
+ACC-040|Dead Air Nomad-30|Suppressor|N/A|15500000|10
+ACC-041|Magpul PMAG 30 Gen M3|Magazine|N/A|320000|100
+ACC-042|Lancer L5AWM 30rd|Magazine|N/A|450000|80
+ACC-043|Hexmag 30rd|Magazine|N/A|280000|90
+ACC-044|BCM PMAG 30rd|Magazine|N/A|350000|85
+ACC-045|Magpul PMAG 40 Gen M3|Magazine|N/A|380000|60
+ACC-046|Magpul PMAG D-50|Magazine|N/A|650000|40
+ACC-047|Drum Magazine 50rd 9mm|Magazine|N/A|1250000|30
+ACC-048|Drum Magazine 60rd 5.56|Magazine|N/A|1850000|20
+ACC-049|HK MP5 30rd Magazine|Magazine|N/A|450000|25
+ACC-050|SIG MPX 30rd Magazine|Magazine|N/A|520000|20
+ACC-051|CZ Scorpion 30rd Magazine|Magazine|N/A|380000|30
+ACC-052|FN P90 50rd Magazine|Magazine|N/A|650000|15
+ACC-053|HK MP7 40rd Magazine|Magazine|N/A|850000|12
+ACC-054|AR-15 Bolt Carrier Group|BCG|N/A|2200000|25
+ACC-055|BCM BCG Full Auto|BCG|N/A|3800000|15
+ACC-056|Geissele Super 42 BCG|BCG|N/A|4500000|12
+ACC-057|LMT Enhanced BCG|BCG|N/A|4200000|10
+ACC-058|Faxon BCG|BCG|N/A|1850000|20
+ACC-059|Toolcraft BCG|BCG|N/A|1450000|30
+ACC-060|Ballistic Advantage 16" Barrel|Barrel|N/A|2800000|15
+ACC-061|Faxon 14.5" Pinned Barrel|Barrel|N/A|3200000|12
+ACC-062|Criterion 18" Match Barrel|Barrel|N/A|3800000|10
+ACC-063|Rosco 16" CHF Barrel|Barrel|N/A|2500000|15
+ACC-064|Geissele Super Duty 14.5"|Barrel|N/A|4500000|8
+ACC-065|SureFire WarComp Flash Hider|Muzzle Device|N/A|1850000|20
+ACC-066|Dead Air Keymo Flash Hider|Muzzle Device|N/A|1650000|18
+ACC-067|Griffin Armament Taper Mount|Muzzle Device|N/A|1450000|20
+ACC-068|SilencerCo ASR Flash Hider|Muzzle Device|N/A|1250000|22
+ACC-069|VSeven 2-Port Muzzle Brake|Muzzle Device|N/A|650000|30
+ACC-070|Precision Armament M4-72|Muzzle Brake|N/A|1250000|18
+ACC-071|Magpul MS4 Sling|Sling|N/A|650000|40
+ACC-072|Blue Force Gear Vickers Sling|Sling|N/A|850000|30
+ACC-073|Ferro Concepts Slingster|Sling|N/A|480000|35
+ACC-074|Haley Strategic Thorntail|Sling|N/A|1250000|20
+ACC-075|Spiritus Systems LV119|Plate Carrier|N/A|4500000|15
+ACC-076|Crye Precision JPC 2.0|Plate Carrier|N/A|6500000|10
+ACC-077|HSGI RAC Plate Carrier|Plate Carrier|N/A|2800000|20
+ACC-077|Condor MOPC|Plate Carrier|N/A|1250000|25
+ACC-078|Hesco 4401 Level IV Plate|Armor Plate|N/A|3800000|15
+ACC-079|RMA 1155 Level IV Plate|Armor Plate|N/A|2800000|20
+ACC-080|LTC 26605 Level III+ Plate|Armor Plate|N/A|2200000|25
+ACC-081|Hesco 4800 Level III Plate|Armor Plate|N/A|1850000|30
+ACC-082|Crye Precision G3 Combat Pants|Apparel|N/A|2800000|15
+ACC-083|Crye Precision G3 Combat Shirt|Apparel|N/A|2500000|15
+ACC-084|Vertx Phantom LT Pants|Apparel|N/A|1850000|20
+ACC-085|5.11 Tactical Apex Pants|Apparel|N/A|1250000|25
+ACC-086|Mechanix Wear M-Pact Gloves|Gloves|N/A|650000|30
+ACC-087|Oakley SI Ballistic M Frame|Eyewear|N/A|1850000|20
+ACC-088|ESS Crossbow Suppressor|Eyewear|N/A|1250000|25
+ACC-089|Revision Military Stingerhawk|Eyewear|N/A|1450000|18
+ACC-090|SureFire EP4 Ear Pro|Hearing Protection|N/A|450000|30
+ACC-091|3M Peltor ComTac VI|Hearing Protection|N/A|3800000|15
+ACC-092|Ops-Core AMP Headset|Hearing Protection|N/A|4500000|12
+ACC-093|Walker's Razor Slim|Hearing Protection|N/A|650000|25
+ACC-094|Garmin Tactix 7|GPS Watch|N/A|18500000|8
+ACC-095|Garmin Instinct 2X Tactical|GPS Watch|N/A|8500000|15
+ACC-096|Kestrel 5700 Ballistics|Weather Meter|N/A|6500000|10
+ACC-097|Applied Ballistics Kestrel Link|Software|N/A|1250000|20
+ACC-098|Hornady 4DOF Solver|Software|N/A|850000|25
+ACC-099|Strelok Pro Ballistic Calculator|Software|N/A|185000|30
+ACC-100|Range Finder Sig Kilo 2400|Rangefinder|N/A|7800000|12
