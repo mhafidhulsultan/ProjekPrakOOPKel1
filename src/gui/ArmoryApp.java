@@ -63,7 +63,9 @@ public class ArmoryApp extends Application {
                 if ("print-invoice".equals(event.getData())) {
                     PrinterJob job = PrinterJob.createPrinterJob();
                     if (job == null) {
-                        Alert alert = new Alert(Alert.AlertType.INFORMATION, "Printer tidak tersedia pada perangkat ini.");
+                        Alert alert = new Alert(
+                                Alert.AlertType.INFORMATION,
+                                "Printer tidak tersedia pada perangkat ini.");
                         alert.initOwner(primaryStage);
                         alert.setTitle("Mamat Gunshop");
                         alert.setHeaderText("Cetak invoice");
