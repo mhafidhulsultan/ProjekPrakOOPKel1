@@ -475,7 +475,7 @@ public class Main {
         try {
             Class.forName("gui.ArmoryApp").getMethod("launchApp", String[].class).invoke(null, (Object) args);
         } catch (ReflectiveOperationException | LinkageError e) {
-            throw new IllegalStateException("JavaFX gagal dibuka. Gunakan Buka-Web.bat atau ./run.sh --web.", e);
+            throw new IllegalStateException("JavaFX gagal dibuka. Gunakan run.bat atau ./run.sh --web.", e);
         }
     }
 }
