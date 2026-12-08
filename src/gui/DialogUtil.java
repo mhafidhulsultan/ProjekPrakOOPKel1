@@ -50,7 +50,7 @@ final class DialogUtil {
     static boolean confirm(Window owner, String header, String content) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.initOwner(owner);
-        alert.setTitle("Armory Marketplace");
+        alert.setTitle("Mamat Gunshop");
         alert.setHeaderText(header);
         alert.setContentText(content);
         Css.apply(alert.getDialogPane());
@@ -96,7 +96,7 @@ final class DialogUtil {
     private static void tampilkan(Window owner, Alert.AlertType type, String header, String content) {
         Alert alert = new Alert(type);
         alert.initOwner(owner);
-        alert.setTitle("Armory Marketplace");
+        alert.setTitle("Mamat Gunshop");
         alert.setHeaderText(header);
         alert.setContentText(content);
         Css.apply(alert.getDialogPane());

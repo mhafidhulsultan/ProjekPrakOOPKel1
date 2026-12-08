@@ -98,7 +98,7 @@ public class ListBarang {
     }
 
     /**
-     * Memuat daftar barang dari file teks dengan format {@code ID|Nama|Kategori|Kaliber|Harga|Stok}.
+     * Memuat daftar barang dari file teks dengan format {@code ID|Nama|Kategori|Varian|Harga|Stok}.
      *
      * @param filePath lokasi file katalog (misalnya {@code data/barang.txt})
      * @throws IOException jika gagal membaca file
@@ -143,7 +143,7 @@ public class ListBarang {
      */
     public void simpanKeFile(String filePath) throws IOException {
         ArrayList<String> lines = new ArrayList<>();
-        lines.add("# ID|Nama|Kategori|Kaliber|Harga|Stok");
+        lines.add("# ID|Nama|Kategori|Varian|Harga|Stok");
         for (Barang item : barang) {
             lines.add(item.toFileFormat());
         }

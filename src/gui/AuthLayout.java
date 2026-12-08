@@ -36,16 +36,16 @@ final class AuthLayout extends HBox {
     private VBox buildLeft(Main app) {
         Region mark = new Region();
         mark.getStyleClass().add("brand-mark");
-        Label brand = new Label("ARMORY");
+        Label brand = new Label("MAMAT");
         brand.getStyleClass().add("auth-brand");
-        Label brandMuted = new Label("MARKETPLACE");
+        Label brandMuted = new Label("GUNSHOP");
         brandMuted.getStyleClass().add("auth-brand-muted");
         HBox brandRow = new HBox(8, mark, brand, brandMuted);
         brandRow.setAlignment(Pos.CENTER_LEFT);
 
         Label overline = new Label("Katalog dan transaksi");
         overline.getStyleClass().add("auth-overline");
-        Label headline = new Label("Meja kerja untuk katalog perlengkapan taktis");
+        Label headline = new Label("Katalog inventaris");
         headline.getStyleClass().add("auth-headline");
         headline.setWrapText(true);
         headline.setMaxWidth(440);

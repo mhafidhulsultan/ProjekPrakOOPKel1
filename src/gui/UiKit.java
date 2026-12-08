@@ -36,9 +36,9 @@ final class UiKit {
     static HBox header(String panelTitle, Akun akun, Runnable onLogout) {
         Region mark = new Region();
         mark.getStyleClass().add("brand-mark");
-        Label brand = new Label("ARMORY");
+        Label brand = new Label("MAMAT");
         brand.getStyleClass().add("brand");
-        Label brandMuted = new Label("MARKETPLACE");
+        Label brandMuted = new Label("GUNSHOP");
         brandMuted.getStyleClass().add("brand-muted");
         HBox brandRow = new HBox(8, mark, brand, brandMuted);
         brandRow.setAlignment(Pos.CENTER_LEFT);

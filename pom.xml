@@ -22,6 +22,11 @@
             <artifactId>javafx-controls</artifactId>
             <version>${javafx.version}</version>
         </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-web</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
     </dependencies>
 
     <build>
@@ -30,6 +35,7 @@
             <resource>
                 <directory>src</directory>
                 <includes>
+                    <include>web/ui/**</include>
                     <include>**/*.css</include>
                     <include>**/*.fxml</include>
                 </includes>

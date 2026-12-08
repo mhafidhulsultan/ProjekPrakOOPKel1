@@ -42,10 +42,10 @@ final class BarangDialog extends Dialog<Barang> {
                 ? "Tambahkan barang baru ke katalog"
                 : "Perbarui data " + existing.getNama());
 
-        idField.setPromptText("Contoh: WPN-007");
-        namaField.setPromptText("Nama barang");
-        kategoriField.setPromptText("Contoh: Pistol, Rifle, Shotgun");
-        kaliberField.setPromptText("Contoh: 9x19mm");
+        idField.setPromptText("ID-007");
+        namaField.setPromptText("Nama item");
+        kategoriField.setPromptText("Kategori");
+        kaliberField.setPromptText("Kaliber");
         hargaField.setPromptText("Contoh: 8500000");
         stokField.setPromptText("Contoh: 12");
 
@@ -102,6 +102,7 @@ final class BarangDialog extends Dialog<Barang> {
 
     private void tambahBaris(GridPane grid, int row, String labelText, TextField field) {
         Label label = new Label(labelText);
+        label.setLabelFor(field);
         label.getStyleClass().add("field-label");
         grid.add(label, 0, row);
         grid.add(field, 1, row);
@@ -122,7 +123,7 @@ final class BarangDialog extends Dialog<Barang> {
             throw new IllegalArgumentException("Kategori barang wajib diisi.");
         }
         if (kaliber.isEmpty()) {
-            throw new IllegalArgumentException("Kaliber barang wajib diisi.");
+            throw new IllegalArgumentException("Kaliber wajib diisi.");
         }
         return new Barang(
                 id, nama, kategori, kaliber, parseHarga(hargaField.getText()), parseStok(stokField.getText()));

@@ -74,7 +74,7 @@ public class CustomerView extends BorderPane {
         this.app = app;
         this.driver = driver;
         getStyleClass().add("app-root");
-        setTop(new VBox(UiKit.header("Panel Customer", driver.getAkun(), armory::logout), buildStatsBar()));
+        setTop(new VBox(UiKit.header("Panel pelanggan", driver.getAkun(), armory::logout), buildStatsBar()));
         setCenter(buildTabs());
         refreshSemua();
     }
@@ -131,7 +131,7 @@ public class CustomerView extends BorderPane {
         });
 
         HBox toolbar = new HBox(8,
-                UiKit.titles("Katalog barang", "Pilih perlengkapan taktis lalu tambahkan ke keranjang"),
+                UiKit.titles("Katalog barang", "Lihat kategori, harga, dan stok item"),
                 UiKit.spacer(), cariField, reset);
         toolbar.setAlignment(Pos.CENTER_LEFT);
 

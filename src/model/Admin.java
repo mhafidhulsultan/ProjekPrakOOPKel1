@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Merepresentasikan akun Administrator pada marketplace senjata api.
+ * Merepresentasikan akun Administrator pada katalog smartphone.
  * Mewarisi {@link Akun} dengan hak akses pengelolaan katalog barang
  * (tambah, edit, hapus) dan persetujuan transaksi pelanggan.
  */
@@ -19,7 +19,7 @@ public class Admin extends Akun {
      * @param username      username login admin
      * @param password      password login admin
      * @param namaLengkap   nama lengkap admin
-     * @param kodeOtorisasi kode otorisasi internal pengelola gudang senjata
+     * @param kodeOtorisasi kode otorisasi internal pengelola gudang
      */
     public Admin(String id, String username, String password, String namaLengkap, String kodeOtorisasi) {
         super(id, username, password, namaLengkap);

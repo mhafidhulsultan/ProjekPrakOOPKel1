@@ -45,21 +45,21 @@ public class RegisterView extends StackPane {
     }
 
     private VBox buildForm() {
-        Label title = new Label("Buat akun customer");
+        Label title = new Label("Buat akun pelanggan");
         title.getStyleClass().add("form-title");
-        Label subtitle = new Label("Akun baru dapat melihat katalog dan melakukan checkout");
+        Label subtitle = new Label("Daftar untuk mengakses katalog inventaris.");
         subtitle.getStyleClass().add("muted");
         subtitle.setWrapText(true);
 
-        usernameField.setPromptText("Username unik");
+        usernameField.setPromptText("Pilih nama pengguna");
         usernameField.setPrefHeight(40);
         namaField.setPromptText("Nama lengkap");
         namaField.setPrefHeight(40);
-        lisensiField.setPromptText("Nomor lisensi (opsional)");
+        lisensiField.setPromptText("Nomor anggota (opsional)");
         lisensiField.setPrefHeight(40);
         passwordField.setPromptText("Minimal 4 karakter");
         passwordField.setPrefHeight(40);
-        konfirmasiField.setPromptText("Ulangi password");
+        konfirmasiField.setPromptText("Ulangi kata sandi");
         konfirmasiField.setPrefHeight(40);
 
         errorLabel.getStyleClass().add("status-error");
@@ -81,16 +81,16 @@ public class RegisterView extends StackPane {
         HBox kembaliRow = new HBox(4, kembaliText, kembali);
         kembaliRow.setAlignment(Pos.CENTER_LEFT);
 
-        Label footer = new Label("Data akun hanya tersimpan selama aplikasi berjalan");
+        Label footer = new Label("Akun tersimpan di perangkat ini.");
         footer.getStyleClass().add("footer-note");
         footer.setWrapText(true);
 
         VBox form = new VBox(12, title, subtitle,
-                UiKit.field("Username", usernameField),
+                UiKit.field("Nama pengguna", usernameField),
                 UiKit.field("Nama lengkap", namaField),
-                UiKit.field("Nomor lisensi", lisensiField),
-                UiKit.field("Password", passwordField),
-                UiKit.field("Konfirmasi password", konfirmasiField),
+                UiKit.field("Nomor anggota", lisensiField),
+                UiKit.field("Kata sandi", passwordField),
+                UiKit.field("Ulangi kata sandi", konfirmasiField),
                 errorLabel, daftarButton, kembaliRow, footer);
         form.getStyleClass().add("auth-form");
         form.setMaxWidth(380);
@@ -106,15 +106,15 @@ public class RegisterView extends StackPane {
         String konfirmasi = konfirmasiField.getText() == null ? "" : konfirmasiField.getText();
 
         if (username.isEmpty() || nama.isEmpty() || password.isEmpty() || konfirmasi.isEmpty()) {
-            tampilkanError("Username, nama lengkap, dan password wajib diisi.");
+            tampilkanError("Isi nama pengguna, nama lengkap, dan kata sandi.");
             return;
         }
         if (password.length() < 4) {
-            tampilkanError("Password minimal terdiri dari 4 karakter.");
+            tampilkanError("Kata sandi minimal 4 karakter.");
             return;
         }
         if (!password.equals(konfirmasi)) {
-            tampilkanError("Konfirmasi password tidak sama.");
+            tampilkanError("Kedua kata sandi belum sama.");
             return;
         }
 
@@ -122,8 +122,8 @@ public class RegisterView extends StackPane {
         try {
             Customer customer = app.registrasiCustomer(username, password, nama, lisensi);
             DialogUtil.info(getScene().getWindow(), "Registrasi berhasil",
-                    "Akun customer @" + customer.getUsername() + " berhasil dibuat.\n"
-                            + "Silakan masuk menggunakan username dan password tersebut.");
+                    "Akun pelanggan @" + customer.getUsername() + " berhasil dibuat.\n"
+                            + "Silakan masuk dengan nama pengguna dan kata sandi tersebut.");
             armory.tampilkanLogin();
         } catch (AuthException e) {
             tampilkanError(e.getMessage());

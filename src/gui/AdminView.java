@@ -172,7 +172,7 @@ public class AdminView extends javafx.scene.layout.BorderPane {
         refresh.setOnAction(event -> refreshSemua());
 
         HBox toolbar = new HBox(8,
-                UiKit.titles("Transaksi masuk", "Tinjau dan setujui transaksi dari customer"),
+                UiKit.titles("Transaksi masuk", "Tinjau dan setujui transaksi dari pelanggan"),
                 UiKit.spacer(), filterStatus, refresh);
         toolbar.setAlignment(Pos.CENTER_LEFT);
 
@@ -180,7 +180,7 @@ public class AdminView extends javafx.scene.layout.BorderPane {
                 UiKit.codeColumn("ID", Transaksi::getIdTransaksi, 104),
                 UiKit.column("Tanggal", transaksi -> Formats.tanggal(transaksi.getTanggalTransaksi()),
                         160, Pos.CENTER_LEFT, true),
-                UiKit.column("Customer", transaksi -> transaksi.getAkun().getNamaLengkap(), 180),
+                UiKit.column("Pelanggan", transaksi -> transaksi.getAkun().getNamaLengkap(), 180),
                 UiKit.column("Metode", transaksi -> transaksi.getPembayaran().getNamaMetode(), 120),
                 UiKit.column("Total", transaksi -> Formats.rupiah(transaksi.hitungTotal()),
                         144, Pos.CENTER_RIGHT, true),
@@ -395,7 +395,7 @@ public class AdminView extends javafx.scene.layout.BorderPane {
                 "Terima transaksi " + selected.getIdTransaksi() + " dari "
                         + selected.getAkun().getNamaLengkap() + "?\n"
                         + "Total: " + Formats.rupiah(selected.hitungTotal()) + "\n\n"
-                        + "Invoice akan diterbitkan dan masuk ke riwayat belanja customer.");
+                        + "Invoice akan diterbitkan dan masuk ke riwayat belanja pelanggan.");
         if (!yakin) {
             return;
         }

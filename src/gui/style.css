@@ -1,66 +1,81 @@
-/* ============================================================
-   Armory Marketplace - tema "armory ledger"
-   Netral grafit hangat, aksen kuningan, angka mono.
-   ============================================================ */
+/* Tema inventaris JavaFX */
 
 .root {
-    -fx-font-family: "Google Sans";
+    ui-background: #0D0D0D;
+    ui-surface: #171717;
+    ui-card: #202020;
+    ui-accent: #D4AF37;
+    ui-hover: #E8C547;
+    ui-active: #B8962E;
+    ui-text: #F5F5F5;
+    ui-muted: #A3A3A3;
+    ui-border: #333333;
+    ui-control-border: derive(ui-muted, -32%);
+    -fx-base: ui-card;
+    -fx-background: ui-background;
+    -fx-control-inner-background: ui-surface;
+    -fx-accent: ui-accent;
+    -fx-text-base-color: ui-text;
+    -fx-text-background-color: ui-text;
+    -fx-highlight-fill: ui-accent;
+    -fx-highlight-text-fill: ui-background;
+    -fx-font-family: "System";
     -fx-font-size: 13px;
-    -fx-background-color: #12110F;
-    -fx-text-fill: #EFE9DE;
-    -fx-focus-color: transparent;
+    -fx-background-color: ui-background;
+    -fx-text-fill: ui-text;
+    -fx-focus-color: ui-accent;
     -fx-faint-focus-color: transparent;
 }
 
 .app-root {
-    -fx-background-color: #12110F;
+    -fx-background-color: ui-background;
 }
 
 /* ---------- Login & registrasi ---------- */
 
 .auth-root {
-    -fx-background-color: #12110F;
+    -fx-background-color: ui-background;
 }
 
 .auth-left {
-    -fx-background-color: #12110F;
+    -fx-background-color: ui-background;
 }
 
 .auth-right {
-    -fx-background-color: #161513;
-    -fx-border-color: transparent transparent transparent rgba(239, 233, 222, 0.08);
+    -fx-background-color: ui-surface;
+    -fx-border-color: transparent transparent transparent ui-border;
     -fx-border-width: 0 0 0 1;
 }
 
 .auth-overline {
-    -fx-text-fill: #8A847A;
+    -fx-text-fill: ui-muted;
     -fx-font-size: 12px;
 }
 
 .auth-headline {
-    -fx-text-fill: #EFE9DE;
+    -fx-text-fill: ui-text;
     -fx-font-size: 30px;
-    -fx-font-weight: 500;
+    -fx-font-weight: bold;
 }
 
 .auth-tagline {
-    -fx-text-fill: #AAA398;
+    -fx-text-fill: ui-muted;
     -fx-font-size: 14px;
 }
 
 .auth-brand {
-    -fx-text-fill: #EFE9DE;
+    -fx-text-fill: ui-text;
     -fx-font-size: 18px;
     -fx-font-weight: 600;
 }
 
 .auth-brand-muted {
-    -fx-text-fill: #8A847A;
+    -fx-text-fill: ui-muted;
     -fx-font-size: 18px;
 }
 
 .brand-mark {
-    -fx-background-color: #D6A84A;
+    -fx-background-color: ui-accent;
     -fx-background-radius: 1;
     -fx-min-width: 4;
     -fx-max-width: 4;
@@ -69,22 +84,22 @@
 }
 
 .ledger {
-    -fx-background-color: #1C1A18;
+    -fx-background-color: ui-card;
     -fx-background-radius: 12;
-    -fx-border-color: rgba(239, 233, 222, 0.08);
+    -fx-border-color: ui-border;
     -fx-border-radius: 12;
     -fx-border-width: 1;
 }
 
 .ledger-header {
-    -fx-background-color: #191715;
+    -fx-background-color: ui-surface;
     -fx-background-radius: 11 11 0 0;
 }
 
 .ledger-title {
-    -fx-text-fill: #EFE9DE;
+    -fx-text-fill: ui-text;
     -fx-font-size: 12px;
-    -fx-font-weight: 500;
+    -fx-font-weight: bold;
 }
 
 .ledger-row {
@@ -92,22 +107,22 @@
 }
 
 .ledger-id {
-    -fx-text-fill: #D6A84A;
+    -fx-text-fill: ui-accent;
     -fx-font-size: 12px;
 }
 
 .ledger-name {
-    -fx-text-fill: #EFE9DE;
+    -fx-text-fill: ui-text;
     -fx-font-size: 13px;
 }
 
 .ledger-meta {
-    -fx-text-fill: #8A847A;
+    -fx-text-fill: ui-muted;
     -fx-font-size: 12px;
 }
 
 .ledger-price {
-    -fx-text-fill: #EFE9DE;
+    -fx-text-fill: ui-text;
     -fx-font-size: 12px;
 }
 
@@ -116,19 +131,19 @@
 }
 
 .hairline {
-    -fx-background-color: rgba(239, 233, 222, 0.08);
+    -fx-background-color: ui-border;
     -fx-min-height: 1;
     -fx-max-height: 1;
 }
 
 .mono {
-    -fx-font-family: "JetBrainsMono Nerd Font";
+    -fx-font-family: "Monospaced";
 }
 
 .demo-box {
-    -fx-background-color: #1C1A18;
+    -fx-background-color: ui-card;
     -fx-background-radius: 8;
-    -fx-border-color: rgba(239, 233, 222, 0.08);
+    -fx-border-color: ui-border;
     -fx-border-radius: 8;
     -fx-border-width: 1;
     -fx-padding: 12 16 12 16;
@@ -136,7 +151,7 @@
 
 .demo-button {
     -fx-background-color: transparent;
-    -fx-text-fill: #AAA398;
+    -fx-text-fill: ui-muted;
     -fx-alignment: center-left;
     -fx-padding: 4 0 4 0;
     -fx-cursor: hand;
@@ -144,56 +159,56 @@
 }
 
 .demo-button:hover {
-    -fx-text-fill: #EFE9DE;
+    -fx-text-fill: ui-hover;
 }
 
 .footer-note {
-    -fx-text-fill: #8A847A;
+    -fx-text-fill: ui-muted;
     -fx-font-size: 12px;
 }
 
 /* ---------- Header aplikasi ---------- */
 
 .app-header {
-    -fx-background-color: #161513;
-    -fx-border-color: transparent transparent rgba(239, 233, 222, 0.08) transparent;
+    -fx-background-color: ui-surface;
+    -fx-border-color: transparent transparent ui-border transparent;
     -fx-border-width: 0 0 1 0;
 }
 
 .brand {
-    -fx-text-fill: #EFE9DE;
+    -fx-text-fill: ui-text;
     -fx-font-size: 18px;
     -fx-font-weight: 600;
 }
 
 .brand-muted {
-    -fx-text-fill: #8A847A;
+    -fx-text-fill: ui-muted;
     -fx-font-size: 18px;
 }
 
 .header-subtitle {
-    -fx-text-fill: #8A847A;
+    -fx-text-fill: ui-muted;
     -fx-font-size: 12px;
 }
 
 .user-name {
-    -fx-text-fill: #EFE9DE;
+    -fx-text-fill: ui-text;
     -fx-font-size: 13px;
-    -fx-font-weight: 500;
+    -fx-font-weight: bold;
 }
 
 .user-meta {
-    -fx-text-fill: #8A847A;
+    -fx-text-fill: ui-muted;
     -fx-font-size: 12px;
 }
 
 .role-label {
-    -fx-text-fill: #AAA398;
+    -fx-text-fill: ui-muted;
     -fx-font-size: 12px;
 }
 
 .header-divider {
-    -fx-background-color: rgba(239, 233, 222, 0.08);
+    -fx-background-color: ui-border;
     -fx-min-width: 1;
     -fx-max-width: 1;
     -fx-min-height: 24;
@@ -203,9 +218,9 @@
 /* ---------- Strip statistik ---------- */
 
 .stats-strip {
-    -fx-background-color: #1C1A18;
+    -fx-background-color: ui-card;
     -fx-background-radius: 12;
-    -fx-border-color: rgba(239, 233, 222, 0.08);
+    -fx-border-color: ui-border;
     -fx-border-radius: 12;
     -fx-border-width: 1;
 }
@@ -216,23 +231,23 @@
 }
 
 .stat-value {
-    -fx-text-fill: #EFE9DE;
-    -fx-font-family: "JetBrainsMono Nerd Font";
+    -fx-text-fill: ui-text;
+    -fx-font-family: "Monospaced";
     -fx-font-size: 24px;
-    -fx-font-weight: 500;
+    -fx-font-weight: bold;
 }
 
 .stat-accent {
-    -fx-text-fill: #D6A84A;
+    -fx-text-fill: ui-accent;
 }
 
 .stat-label {
-    -fx-text-fill: #8A847A;
+    -fx-text-fill: ui-muted;
     -fx-font-size: 12px;
 }
 
 .stat-divider {
-    -fx-background-color: rgba(239, 233, 222, 0.08);
+    -fx-background-color: ui-border;
     -fx-min-width: 1;
     -fx-max-width: 1;
     -fx-min-height: 48;
@@ -242,66 +257,66 @@
 /* ---------- Tipografi ---------- */
 
 .screen-title {
-    -fx-text-fill: #EFE9DE;
+    -fx-text-fill: ui-text;
     -fx-font-size: 24px;
-    -fx-font-weight: 500;
+    -fx-font-weight: bold;
 }
 
 .section-title {
-    -fx-text-fill: #EFE9DE;
+    -fx-text-fill: ui-text;
     -fx-font-size: 14px;
-    -fx-font-weight: 500;
+    -fx-font-weight: bold;
 }
 
 .form-title {
-    -fx-text-fill: #EFE9DE;
+    -fx-text-fill: ui-text;
     -fx-font-size: 24px;
-    -fx-font-weight: 500;
+    -fx-font-weight: bold;
 }
 
 .muted {
-    -fx-text-fill: #AAA398;
+    -fx-text-fill: ui-muted;
     -fx-font-size: 13px;
 }
 
 .field-label {
-    -fx-text-fill: #AAA398;
+    -fx-text-fill: ui-muted;
     -fx-font-size: 12px;
 }
 
 .status-success {
-    -fx-text-fill: #4CC38A;
+    -fx-text-fill: ui-muted;
     -fx-font-size: 12px;
 }
 
 .status-error {
-    -fx-text-fill: #E5484D;
+    -fx-text-fill: ui-accent;
     -fx-font-size: 12px;
 }
 
 .status-info {
-    -fx-text-fill: #8A847A;
+    -fx-text-fill: ui-muted;
     -fx-font-size: 12px;
 }
 
 .total-caption {
-    -fx-text-fill: #8A847A;
+    -fx-text-fill: ui-muted;
     -fx-font-size: 12px;
 }
 
 .total-label {
-    -fx-text-fill: #D6A84A;
-    -fx-font-family: "JetBrainsMono Nerd Font";
+    -fx-text-fill: ui-accent;
+    -fx-font-family: "Monospaced";
     -fx-font-size: 24px;
-    -fx-font-weight: 500;
+    -fx-font-weight: bold;
 }
 
 /* ---------- Tombol ---------- */
 
 .primary-button {
-    -fx-background-color: #D6A84A;
-    -fx-text-fill: #12110F;
-    -fx-font-weight: 500;
+    -fx-background-color: ui-accent;
+    -fx-text-fill: ui-background;
+    -fx-font-weight: bold;
     -fx-background-radius: 8;
     -fx-border-color: transparent;
     -fx-border-radius: 8;
@@ -310,12 +325,18 @@
     -fx-cursor: hand;
 }
 
-.primary-button:hover {
-    -fx-background-color: #E2B65E;
+.primary-button:hover,
+.armory-dialog .button:default:hover {
+    -fx-background-color: ui-hover;
+}
+
+.primary-button:pressed,
+.armory-dialog .button:default:pressed {
+    -fx-background-color: ui-active;
 }
 
 .primary-button:focused {
-    -fx-border-color: #EFE9DE;
+    -fx-border-color: ui-text;
 }
 
 .primary-button:disabled {
@@ -323,10 +344,10 @@
 }
 
 .secondary-button {
-    -fx-background-color: #262421;
-    -fx-text-fill: #EFE9DE;
+    -fx-background-color: ui-surface;
+    -fx-text-fill: ui-text;
     -fx-background-radius: 8;
-    -fx-border-color: rgba(239, 233, 222, 0.08);
+    -fx-border-color: ui-border;
     -fx-border-radius: 8;
     -fx-border-width: 1;
     -fx-padding: 8 16 8 16;
@@ -334,11 +355,11 @@
 }
 
 .secondary-button:hover {
-    -fx-background-color: #302C28;
+    -fx-background-color: ui-border;
 }
 
 .secondary-button:focused {
-    -fx-border-color: #D6A84A;
+    -fx-border-color: ui-accent;
 }
 
 .secondary-button:disabled {
@@ -347,20 +368,20 @@
 
 .danger-button {
     -fx-background-color: transparent;
-    -fx-border-color: rgba(229, 72, 77, 0.35);
+    -fx-border-color: ui-accent;
     -fx-border-radius: 8;
     -fx-border-width: 1;
-    -fx-text-fill: #E5484D;
+    -fx-text-fill: ui-accent;
     -fx-padding: 8 16 8 16;
     -fx-cursor: hand;
 }
 
 .danger-button:hover {
-    -fx-background-color: rgba(229, 72, 77, 0.10);
+    -fx-background-color: derive(ui-border, 12%);
 }
 
 .danger-button:focused {
-    -fx-border-color: #E5484D;
+    -fx-border-color: ui-accent;
 }
 
 .danger-button:disabled {
@@ -369,21 +390,21 @@
 
 .ghost-button {
     -fx-background-color: transparent;
-    -fx-border-color: rgba(239, 233, 222, 0.12);
+    -fx-border-color: ui-border;
     -fx-border-radius: 8;
     -fx-border-width: 1;
-    -fx-text-fill: #AAA398;
+    -fx-text-fill: ui-muted;
     -fx-padding: 8 16 8 16;
     -fx-cursor: hand;
 }
 
 .ghost-button:hover {
-    -fx-background-color: #1C1A18;
-    -fx-text-fill: #EFE9DE;
+    -fx-background-color: ui-card;
+    -fx-text-fill: ui-text;
 }
 
 .ghost-button:focused {
-    -fx-border-color: #D6A84A;
+    -fx-border-color: ui-accent;
 }
 
 .ghost-button:disabled {
@@ -391,13 +412,19 @@
 }
 
 .hyperlink.link {
-    -fx-text-fill: #D6A84A;
+    -fx-text-fill: ui-accent;
     -fx-border-color: transparent;
     -fx-padding: 0;
     -fx-font-size: 13px;
 }
 
+.demo-button:focused,
+.hyperlink.link:focused {
+    -fx-border-color: ui-accent;
+}
+
 .hyperlink.link:hover {
+    -fx-text-fill: ui-hover;
     -fx-underline: true;
 }
 
@@ -405,11 +432,11 @@
 
 .text-field,
 .password-field {
-    -fx-background-color: #1C1A18;
-    -fx-text-fill: #EFE9DE;
-    -fx-prompt-text-fill: #8A847A;
+    -fx-background-color: ui-surface;
+    -fx-text-fill: ui-text;
+    -fx-prompt-text-fill: ui-muted;
     -fx-background-radius: 8;
-    -fx-border-color: rgba(239, 233, 222, 0.10);
+    -fx-border-color: ui-control-border;
     -fx-border-radius: 8;
     -fx-border-width: 1;
     -fx-padding: 8 12 8 12;
@@ -418,57 +445,58 @@
 
 .text-field:focused,
 .password-field:focused {
-    -fx-border-color: #D6A84A;
+    -fx-border-color: ui-accent;
 }
 
 .combo-box {
-    -fx-background-color: #1C1A18;
+    -fx-background-color: ui-surface;
     -fx-background-radius: 8;
-    -fx-border-color: rgba(239, 233, 222, 0.10);
+    -fx-border-color: ui-control-border;
     -fx-border-radius: 8;
     -fx-border-width: 1;
     -fx-padding: 4 4 4 4;
 }
 
 .combo-box:focused {
-    -fx-border-color: #D6A84A;
+    -fx-border-color: ui-accent;
 }
 
+.combo-box-popup .list-cell,
 .combo-box .list-cell {
-    -fx-text-fill: #EFE9DE;
+    -fx-text-fill: ui-text;
     -fx-background-color: transparent;
     -fx-padding: 4 8 4 8;
 }
 
 .combo-box .arrow {
-    -fx-background-color: #8A847A;
+    -fx-background-color: ui-muted;
 }
 
 .combo-box-popup .list-view {
-    -fx-background-color: #1C1A18;
-    -fx-border-color: rgba(239, 233, 222, 0.10);
+    -fx-background-color: ui-card;
+    -fx-border-color: ui-border;
     -fx-border-width: 1;
 }
 
 .combo-box-popup .list-cell:filled:hover {
-    -fx-background-color: #262421;
+    -fx-background-color: ui-surface;
 }
 
 .combo-box-popup .list-cell:filled:selected {
-    -fx-background-color: rgba(214, 168, 74, 0.12);
-    -fx-text-fill: #D6A84A;
+    -fx-background-color: derive(ui-border, 12%);
+    -fx-text-fill: ui-accent;
 }
 
 .spinner {
-    -fx-background-color: #1C1A18;
+    -fx-background-color: ui-surface;
     -fx-background-radius: 8;
-    -fx-border-color: rgba(239, 233, 222, 0.10);
+    -fx-border-color: ui-control-border;
     -fx-border-radius: 8;
     -fx-border-width: 1;
 }
 
 .spinner:focused {
-    -fx-border-color: #D6A84A;
+    -fx-border-color: ui-accent;
 }
 
 .spinner .text-field {
@@ -479,12 +507,12 @@
 
 .spinner .increment-arrow-button,
 .spinner .decrement-arrow-button {
-    -fx-background-color: #262421;
+    -fx-background-color: ui-surface;
 }
 
 .spinner .increment-arrow,
 .spinner .decrement-arrow {
-    -fx-background-color: #AAA398;
+    -fx-background-color: ui-muted;
 }
 
 /* ---------- Tab ---------- */
@@ -513,18 +541,22 @@
 }
 
 .armory-tabs .tab .tab-label {
-    -fx-text-fill: #8A847A;
+    -fx-text-fill: ui-muted;
     -fx-font-size: 13px;
+}
+
+.armory-tabs .tab:hover .tab-label {
+    -fx-text-fill: ui-hover;
 }
 
 .armory-tabs .tab:selected {
     -fx-background-color: transparent;
-    -fx-border-color: transparent transparent #D6A84A transparent;
+    -fx-border-color: transparent transparent ui-accent transparent;
     -fx-border-width: 0 0 2 0;
 }
 
 .armory-tabs .tab:selected .tab-label {
-    -fx-text-fill: #EFE9DE;
+    -fx-text-fill: ui-text;
 }
 
 .armory-tabs .tab-content-area {
@@ -534,51 +566,52 @@
 /* ---------- Tabel ---------- */
 
 .armory-table {
-    -fx-background-color: #1C1A18;
+    -fx-background-color: ui-card;
     -fx-background-radius: 12;
-    -fx-border-color: rgba(239, 233, 222, 0.08);
+    -fx-border-color: ui-border;
     -fx-border-radius: 12;
     -fx-border-width: 1;
     -fx-padding: 0;
 }
 
 .armory-table:focused {
-    -fx-border-color: rgba(239, 233, 222, 0.20);
+    -fx-border-color: ui-accent;
 }
 
 .armory-table .column-header-background {
-    -fx-background-color: #191715;
+    -fx-background-color: ui-surface;
     -fx-background-radius: 11 11 0 0;
 }
 
+.armory-table .filler,
 .armory-table .column-header {
     -fx-background-color: transparent;
     -fx-size: 40;
 }
 
 .armory-table .column-header .label {
-    -fx-text-fill: #8A847A;
+    -fx-text-fill: ui-muted;
     -fx-font-size: 12px;
     -fx-alignment: center-left;
 }
 
 .armory-table .table-row-cell {
     -fx-background-color: transparent;
-    -fx-border-color: transparent transparent rgba(239, 233, 222, 0.06) transparent;
+    -fx-border-color: transparent transparent ui-border transparent;
     -fx-border-width: 0 0 1 0;
     -fx-cell-size: 40;
 }
 
 .armory-table .table-row-cell:hover {
-    -fx-background-color: #23211E;
+    -fx-background-color: ui-border;
 }
 
 .armory-table .table-row-cell:selected {
-    -fx-background-color: rgba(214, 168, 74, 0.10);
+    -fx-background-color: derive(ui-border, 12%);
 }
 
 .armory-table .table-cell {
-    -fx-text-fill: #EFE9DE;
+    -fx-text-fill: ui-text;
     -fx-border-color: transparent;
     -fx-padding: 0 12 0 12;
     -fx-font-size: 13px;
@@ -586,19 +619,19 @@
 
 .armory-table .table-cell.code-cell,
 .code-cell {
-    -fx-text-fill: #D6A84A;
+    -fx-text-fill: ui-accent;
 }
 
 .armory-table .table-row-cell:selected .table-cell {
-    -fx-text-fill: #EFE9DE;
+    -fx-text-fill: ui-text;
 }
 
 .armory-table .table-row-cell:selected .table-cell.code-cell {
-    -fx-text-fill: #D6A84A;
+    -fx-text-fill: ui-accent;
 }
 
 .armory-table .placeholder .label {
-    -fx-text-fill: #8A847A;
+    -fx-text-fill: ui-muted;
 }
 
 /* ---------- Status ---------- */
@@ -612,24 +645,24 @@
 }
 
 .dot-accepted {
-    -fx-background-color: #4CC38A;
+    -fx-background-color: ui-muted;
 }
 
 .dot-pending {
-    -fx-background-color: #D6A84A;
+    -fx-background-color: ui-accent;
 }
 
 .status-text {
-    -fx-text-fill: #AAA398;
+    -fx-text-fill: ui-muted;
     -fx-font-size: 12px;
 }
 
 /* ---------- Bar aksi ---------- */
 
 .action-bar {
-    -fx-background-color: #1C1A18;
+    -fx-background-color: ui-card;
     -fx-background-radius: 12;
-    -fx-border-color: rgba(239, 233, 222, 0.08);
+    -fx-border-color: ui-border;
     -fx-border-radius: 12;
     -fx-border-width: 1;
     -fx-padding: 12 16 12 16;
@@ -643,102 +676,102 @@
 }
 
 .split-pane > .split-pane-divider {
-    -fx-background-color: rgba(239, 233, 222, 0.08);
+    -fx-background-color: ui-border;
     -fx-padding: 0 1 0 1;
 }
 
 .list-view {
-    -fx-background-color: #1C1A18;
-    -fx-border-color: rgba(239, 233, 222, 0.08);
+    -fx-background-color: ui-card;
+    -fx-border-color: ui-border;
     -fx-border-radius: 12;
     -fx-border-width: 1;
     -fx-background-radius: 12;
 }
 
 .list-view:focused {
-    -fx-border-color: rgba(239, 233, 222, 0.20);
+    -fx-border-color: ui-accent;
 }
 
 .list-cell {
     -fx-background-color: transparent;
     -fx-padding: 12 16 12 16;
-    -fx-border-color: transparent transparent rgba(239, 233, 222, 0.06) transparent;
+    -fx-border-color: transparent transparent ui-border transparent;
     -fx-border-width: 0 0 1 0;
 }
 
 .list-cell:filled:hover {
-    -fx-background-color: #23211E;
+    -fx-background-color: ui-border;
 }
 
 .list-cell:filled:selected {
-    -fx-background-color: rgba(214, 168, 74, 0.10);
+    -fx-background-color: derive(ui-border, 12%);
 }
 
 .list-title {
-    -fx-text-fill: #EFE9DE;
+    -fx-text-fill: ui-text;
     -fx-font-size: 13px;
-    -fx-font-weight: 500;
+    -fx-font-weight: bold;
 }
 
 .list-meta {
-    -fx-text-fill: #8A847A;
+    -fx-text-fill: ui-muted;
     -fx-font-size: 12px;
 }
 
 /* ---------- Area teks ---------- */
 
 .text-area {
-    -fx-background-color: #1C1A18;
-    -fx-text-fill: #EFE9DE;
-    -fx-border-color: rgba(239, 233, 222, 0.08);
+    -fx-background-color: ui-card;
+    -fx-text-fill: ui-text;
+    -fx-border-color: ui-border;
     -fx-border-radius: 12;
     -fx-border-width: 1;
     -fx-background-radius: 12;
 }
 
 .text-area .content {
-    -fx-background-color: #1C1A18;
+    -fx-background-color: ui-card;
     -fx-padding: 8 12 8 12;
 }
 
 .text-area:focused {
-    -fx-border-color: #D6A84A;
+    -fx-border-color: ui-accent;
 }
 
 .invoice-area {
-    -fx-font-family: "JetBrainsMono Nerd Font";
+    -fx-font-family: "Monospaced";
     -fx-font-size: 12px;
-    -fx-text-fill: #EFE9DE;
+    -fx-text-fill: ui-text;
 }
 
 /* ---------- Dialog ---------- */
 
 .armory-dialog {
-    -fx-background-color: #1C1A18;
+    -fx-background-color: ui-card;
 }
 
 .armory-dialog .header-panel {
-    -fx-background-color: #191715;
-    -fx-border-color: transparent transparent rgba(239, 233, 222, 0.08) transparent;
+    -fx-background-color: ui-surface;
+    -fx-border-color: transparent transparent ui-border transparent;
     -fx-border-width: 0 0 1 0;
 }
 
 .armory-dialog .header-panel .label {
-    -fx-text-fill: #EFE9DE;
+    -fx-text-fill: ui-text;
     -fx-font-size: 16px;
-    -fx-font-weight: 500;
+    -fx-font-weight: bold;
 }
 
 .armory-dialog .content.label {
-    -fx-text-fill: #AAA398;
+    -fx-text-fill: ui-muted;
     -fx-font-size: 13px;
 }
 
 .armory-dialog .button {
-    -fx-background-color: #262421;
-    -fx-text-fill: #EFE9DE;
+    -fx-background-color: ui-surface;
+    -fx-text-fill: ui-text;
     -fx-background-radius: 8;
-    -fx-border-color: rgba(239, 233, 222, 0.08);
+    -fx-border-color: ui-border;
     -fx-border-radius: 8;
     -fx-border-width: 1;
     -fx-padding: 8 16 8 16;
@@ -746,56 +779,64 @@
 }
 
 .armory-dialog .button:hover {
-    -fx-background-color: #302C28;
+    -fx-background-color: ui-border;
 }
 
 .armory-dialog .button:focused {
-    -fx-border-color: #D6A84A;
+    -fx-border-color: ui-accent;
 }
 
 .armory-dialog .button:default {
-    -fx-background-color: #D6A84A;
-    -fx-text-fill: #12110F;
-    -fx-font-weight: 500;
+    -fx-background-color: ui-accent;
+    -fx-text-fill: ui-background;
+    -fx-font-weight: bold;
     -fx-border-color: transparent;
 }
 
 .armory-dialog .button:default:focused {
-    -fx-border-color: #EFE9DE;
+    -fx-border-color: ui-text;
 }
 
 .payment-total {
-    -fx-background-color: #161513;
+    -fx-background-color: ui-surface;
     -fx-background-radius: 8;
-    -fx-border-color: rgba(239, 233, 222, 0.08);
+    -fx-border-color: ui-border;
     -fx-border-radius: 8;
     -fx-border-width: 1;
 }
 
 .radio-button {
-    -fx-text-fill: #EFE9DE;
+    -fx-text-fill: ui-text;
     -fx-font-size: 13px;
 }
 
 .radio-button .radio {
-    -fx-background-color: #1C1A18;
-    -fx-border-color: rgba(239, 233, 222, 0.20);
+    -fx-background-color: ui-card;
+    -fx-border-color: ui-control-border;
     -fx-border-radius: 999;
     -fx-background-radius: 999;
 }
 
+.radio-button:focused .radio,
 .radio-button:selected .radio {
-    -fx-border-color: #D6A84A;
+    -fx-border-color: ui-accent;
 }
 
 .radio-button:selected .dot {
-    -fx-background-color: #D6A84A;
+    -fx-background-color: ui-accent;
+}
+
+.secondary-button:pressed,
+.ghost-button:pressed,
+.danger-button:pressed,
+.armory-dialog .button:pressed {
+    -fx-border-color: ui-active;
 }
 
 /* ---------- Lain-lain ---------- */
 
 .separator .line {
-    -fx-border-color: rgba(239, 233, 222, 0.08);
+    -fx-border-color: ui-border;
     -fx-border-width: 1 0 0 0;
 }
 
@@ -804,7 +845,7 @@
 }
 
 .scroll-bar .thumb {
-    -fx-background-color: #302C28;
+    -fx-background-color: ui-border;
     -fx-background-radius: 999;
 }
 
@@ -814,7 +855,7 @@
 }
 
 .tooltip {
-    -fx-background-color: #262421;
-    -fx-text-fill: #EFE9DE;
+    -fx-background-color: ui-surface;
+    -fx-text-fill: ui-text;
     -fx-font-size: 12px;
 }

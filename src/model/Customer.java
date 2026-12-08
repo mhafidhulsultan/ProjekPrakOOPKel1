@@ -6,7 +6,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Merepresentasikan akun Pelanggan ({@code Customer}) pada marketplace senjata api.
+ * Merepresentasikan akun Pelanggan ({@code Customer}) pada katalog smartphone.
  * Mewarisi {@link Akun} serta memiliki {@link Keranjang} belanja dan riwayat
  * {@link Invoice} yang telah selesai ({@code invoiceSelesai}).
  */
@@ -22,7 +22,7 @@ public class Customer extends Akun {
      * @param username     username login pelanggan
      * @param password     password login pelanggan
      * @param namaLengkap  nama lengkap pelanggan
-     * @param nomorLisensi nomor lisensi kepemilikan / izin pembelian
+     * @param nomorLisensi nomor anggota pelanggan
      */
     public Customer(String id, String username, String password, String namaLengkap, String nomorLisensi) {
         super(id, username, password, namaLengkap);
@@ -34,7 +34,7 @@ public class Customer extends Akun {
     }
 
     /**
-     * Konstruktor overloaded {@code Customer} tanpa nomor lisensi kustom.
+     * Konstruktor overloaded {@code Customer} tanpa nomor anggota kustom.
      *
      * @param id          kode unik pelanggan
      * @param username    username login pelanggan
@@ -78,22 +78,22 @@ public class Customer extends Akun {
     }
 
     /**
-     * Mengembalikan nomor lisensi pelanggan.
+     * Mengembalikan nomor anggota pelanggan.
      *
-     * @return nomor lisensi
+     * @return nomor anggota
      */
     public String getNomorLisensi() {
         return nomorLisensi;
     }
 
     /**
-     * Memperbarui nomor lisensi pelanggan.
+     * Memperbarui nomor anggota pelanggan.
      *
-     * @param nomorLisensi nomor lisensi baru
+     * @param nomorLisensi nomor anggota baru
      */
     public void setNomorLisensi(String nomorLisensi) {
         if (nomorLisensi == null || nomorLisensi.trim().isEmpty()) {
-            throw new IllegalArgumentException("Nomor lisensi tidak boleh kosong.");
+            throw new IllegalArgumentException("Nomor anggota tidak boleh kosong.");
         }
         this.nomorLisensi = nomorLisensi.trim();
     }
@@ -115,7 +115,7 @@ public class Customer extends Akun {
 
     @Override
     public String tampilkanProfil() {
-        return String.format("Customer [%s] %s (@%s) | Lisensi: %s | Transaksi Selesai: %d",
+        return String.format("Customer [%s] %s (@%s) | Nomor anggota: %s | Transaksi Selesai: %d",
                 getId(), getNamaLengkap(), getUsername(), nomorLisensi, invoiceSelesai.size());
     }
 }

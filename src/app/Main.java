@@ -25,7 +25,7 @@ import service.PembayaranFactory;
 import service.TransaksiRepository;
 
 /**
- * Titik masuk utama ({@code Main}) untuk backend sistem Firearms Marketplace.
+ * Titik masuk utama ({@code Main}) untuk backend sistem Mamat Gunshop.
  *
  * <p>Mengelola sesi aktif ({@link Akun} dan {@link Driver}) secara polimorfik:
  * saat pengguna melakukan {@link #login(String, String)}, sistem secara otomatis
@@ -141,28 +141,37 @@ public class Main {
      * @throws AuthException jika kredensial tidak valid
      */
     public Driver login(String username, String password) throws AuthException {
-        Akun authenticated;
+        Driver aktif = bukaSesi(username, password);
+        this.driverAkun = aktif;
+        this.akun = aktif.getAkun();
+        return aktif;
+    }
+
+    /**
+     * Membuka sesi independen dengan katalog dan repositori bersama untuk satu klien.
+     *
+     * @param username nama pengguna
+     * @param password kata sandi
+     * @return driver yang hanya mewakili akun klien ini
+     * @throws AuthException jika kredensial atau peran tidak valid
+     */
+    public Driver bukaSesi(String username, String password) throws AuthException {
+        Akun pengguna;
         try {
-            authenticated = authService.login(username, password);
+            pengguna = authService.login(username, password);
         } catch (AuthException e) {
             logService.catatLogin(username, false, e.getMessage());
             throw e;
         }
-        this.akun = authenticated;
-        logService.catatLogin(authenticated.getUsername(), true, "Login sebagai " + authenticated.getRole());
-
-        if (authenticated instanceof Admin) {
-            this.driverAkun = new AdminDriver(
-                    (Admin) authenticated, listBarang, listTransaksi,
-                    DEFAULT_CATALOG_PATH, transaksiRepo, logService);
-        } else if (authenticated instanceof Customer) {
-            this.driverAkun = new CustomerDriver(
-                    (Customer) authenticated, listBarang, listTransaksi,
-                    DEFAULT_CATALOG_PATH, authService, keranjangRepo, transaksiRepo, logService);
-        } else {
-            throw new AuthException("Peran akun tidak dikenali: " + authenticated.getRole());
+        logService.catatLogin(pengguna.getUsername(), true, "Login sebagai " + pengguna.getRole());
+        if (pengguna instanceof Admin admin) {
+            return new AdminDriver(admin, listBarang, listTransaksi, DEFAULT_CATALOG_PATH, transaksiRepo, logService);
         }
-        return this.driverAkun;
+        if (pengguna instanceof Customer customer) {
+            return new CustomerDriver(customer, listBarang, listTransaksi, DEFAULT_CATALOG_PATH,
+                    authService, keranjangRepo, transaksiRepo, logService);
+        }
+        throw new AuthException("Peran akun tidak dikenali.");
     }
 
     /**
@@ -173,7 +182,7 @@ public class Main {
         boolean berjalan = true;
 
         System.out.println("============================================");
-        System.out.println("   ARMORY MARKETPLACE - BACKEND CLI DEMO    ");
+        System.out.println("   MAMAT GUNSHOP - BACKEND CLI DEMO    ");
         System.out.println("============================================");
 
         while (berjalan) {
@@ -192,7 +201,7 @@ public class Main {
                     break;
                 case "0":
                     berjalan = false;
-                    System.out.println("Terima kasih telah menggunakan Armory Marketplace.");
+                    System.out.println("Terima kasih telah menggunakan Mamat Gunshop.");
                     break;
                 default:
                     System.out.println("Pilihan tidak valid.");
@@ -206,7 +215,7 @@ public class Main {
      * @param username     username unik pelanggan
      * @param password     password minimal 4 karakter
      * @param namaLengkap  nama lengkap pelanggan
-     * @param nomorLisensi nomor lisensi kepemilikan / pembelian
+     * @param nomorLisensi nomor anggota pelanggan
      * @return objek {@link Customer} yang baru dibuat
      * @throws AuthException jika username sudah terdaftar atau input tidak valid
      */
@@ -254,7 +263,7 @@ public class Main {
         String password = scanner.nextLine();
         System.out.print("Nama lengkap   : ");
         String nama = scanner.nextLine();
-        System.out.print("Nomor lisensi  : ");
+        System.out.print("Nomor anggota  : ");
         String lisensi = scanner.nextLine();
 
         try {
@@ -278,13 +287,13 @@ public class Main {
                         tampilkanDaftarBarang(adminDriver.getListBarang().getBarang());
                         break;
                     case "2":
-                        System.out.print("ID Barang (cth WPN-007): ");
+                        System.out.print("ID Barang (cth PHN-007): ");
                         String id = scanner.nextLine().trim();
                         System.out.print("Nama Barang: ");
                         String nama = scanner.nextLine().trim();
                         System.out.print("Kategori: ");
                         String kategori = scanner.nextLine().trim();
-                        System.out.print("Kaliber: ");
+                        System.out.print("Varian: ");
                         String kaliber = scanner.nextLine().trim();
                         System.out.print("Harga: ");
                         double harga = Double.parseDouble(scanner.nextLine().trim());
@@ -300,7 +309,7 @@ public class Main {
                         String namaBaru = scanner.nextLine().trim();
                         System.out.print("Kategori Baru: ");
                         String katBaru = scanner.nextLine().trim();
-                        System.out.print("Kaliber Baru: ");
+                        System.out.print("Varian Baru: ");
                         String kalBaru = scanner.nextLine().trim();
                         System.out.print("Harga Baru: ");
                         double hargaBaru = Double.parseDouble(scanner.nextLine().trim());
@@ -418,7 +427,7 @@ public class Main {
             System.out.println("Katalog barang kosong.");
             return;
         }
-        System.out.println("\n--- Katalog Armory Marketplace ---");
+        System.out.println("\n--- Katalog Mamat Gunshop ---");
         for (Barang item : daftar) {
             System.out.println(item);
         }
@@ -458,6 +467,15 @@ public class Main {
                 return;
             }
         }
-        gui.ArmoryApp.launchApp(args);
+        if (java.util.Arrays.asList(args).contains("--web")) {
+            web.StoreServer.main(args);
+            return;
+        }
+        // JavaFX hanya diperlukan pada peluncuran desktop. Mode web cukup menggunakan JDK.
+        try {
+            Class.forName("gui.ArmoryApp").getMethod("launchApp", String[].class).invoke(null, (Object) args);
+        } catch (ReflectiveOperationException | LinkageError e) {
+            throw new IllegalStateException("JavaFX gagal dibuka. Gunakan Buka-Web.bat atau ./run.sh --web.", e);
+        }
     }
 }

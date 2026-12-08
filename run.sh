@@ -1,36 +1,30 @@
 #!/usr/bin/env bash
-# Menjalankan Armory Marketplace (JavaFX) atau mode CLI dengan --cli.
+# Jalankan dari folder proyek agar data/ dapat dipakai oleh semua mode.
 set -euo pipefail
-
 cd "$(dirname "$0")"
 
-MODULE_PATH="${JAVAFX_MODULE_PATH:-/usr/share/java/java-openjfx}"
-NATIVE_PATH="${JAVAFX_LIB_PATH:-/usr/lib/java-openjfx}"
+if [[ " $* " == *" --web "* || " $* " == *" --cli "* ]]; then
+    mkdir -p out/web-mode
+    find src -name '*.java' ! -path 'src/gui/*' | sort > out/web-mode/sources.txt
+    javac -encoding UTF-8 --release 17 -d out/web-mode @out/web-mode/sources.txt
+    exec java -cp "out/web-mode:src" app.Main "$@"
+fi
 
-if [ ! -f "$MODULE_PATH/javafx.controls.jar" ]; then
-    echo "JavaFX tidak ditemukan di '$MODULE_PATH'." >&2
-    echo "Set JAVAFX_MODULE_PATH ke folder yang berisi javafx.controls.jar." >&2
-    echo "Contoh: JAVAFX_MODULE_PATH=/path/to/javafx-sdk/lib ./run.sh" >&2
+module_path="${JAVAFX_MODULE_PATH:-/usr/share/java/java-openjfx}"
+native_path="${JAVAFX_LIB_PATH:-/usr/lib/java-openjfx}"
+if [[ ! -f "$module_path/javafx.web.jar" && -f /usr/share/openjfx/lib/javafx.web.jar && -z "${JAVAFX_MODULE_PATH:-}" ]]; then
+    module_path=/usr/share/openjfx/lib
+fi
+if [[ ! -f "$module_path/javafx.web.jar" ]]; then
+    echo "Gunakan mvn clean javafx:run, atau atur JAVAFX_MODULE_PATH ke SDK JavaFX lengkap." >&2
+    echo "Versi browser dapat dibuka dengan ./run.sh --web." >&2
     exit 1
 fi
 
-echo "[1/3] Mengompilasi sumber Java..."
-mkdir -p out
-find src -name '*.java' -print0 | xargs -0 javac \
-    --module-path "$MODULE_PATH" \
-    --add-modules javafx.controls \
-    -d out
-
-echo "[2/3] Menyalin stylesheet..."
-mkdir -p out/gui
-cp src/gui/style.css out/gui/style.css
-
-echo "[3/3] Menjalankan Armory Marketplace..."
-JAVA_ARGS=(--module-path "$MODULE_PATH" --add-modules javafx.controls -cp out)
-if java --enable-native-access=javafx.graphics -version >/dev/null 2>&1; then
-    JAVA_ARGS+=(--enable-native-access=javafx.graphics)
-fi
-if [ -d "$NATIVE_PATH" ]; then
-    JAVA_ARGS+=("-Djava.library.path=$NATIVE_PATH")
-fi
-exec java "${JAVA_ARGS[@]}" app.Main "$@"
+mkdir -p out/desktop
+find src -name '*.java' | sort > out/desktop/sources.txt
+javac -encoding UTF-8 --release 17 --module-path "$module_path" --add-modules javafx.controls,javafx.web \
+    -d out/desktop @out/desktop/sources.txt
+options=(--module-path "$module_path" --add-modules javafx.controls,javafx.web -cp "out/desktop:src")
+if [[ -d "$native_path" ]]; then options+=("-Djava.library.path=$native_path"); fi
+exec java "${options[@]}" app.Main "$@"

@@ -4,7 +4,7 @@ import java.util.Locale;
 import service.TextStorage;
 
 /**
- * Merepresentasikan entitas barang (senjata api / perlengkapan taktis)
+ * Merepresentasikan entitas barang katalog
  * yang dijual pada sistem marketplace.
  */
 public class Barang {
@@ -20,16 +20,16 @@ public class Barang {
     /**
      * Membuat instance {@code Barang} baru.
      *
-     * @param id       kode unik barang (misalnya {@code WPN-001})
-     * @param nama     nama senjata atau produk
-     * @param kategori kategori produk (misalnya Pistol, Rifle, Shotgun)
-     * @param kaliber  spesifikasi kaliber senjata
+     * @param id       kode unik barang (misalnya {@code PHN-001})
+     * @param nama     nama produk
+     * @param kategori kategori produk (misalnya Flagship, Foldable, Compact)
+     * @param kaliber  varian dalam kolom keempat katalog
      * @param harga    harga satuan barang dalam Rupiah
      * @param stok     jumlah stok tersedia
      */
     public Barang(String id, String nama, String kategori, String kaliber, double harga, int stok) {
-        if (harga < 0) {
-            throw new IllegalArgumentException("Harga barang tidak boleh negatif.");
+        if (!Double.isFinite(harga) || harga < 0) {
+            throw new IllegalArgumentException("Harga barang harus berupa angka nol atau lebih.");
         }
         if (stok < 0) {
             throw new IllegalArgumentException("Stok barang tidak boleh negatif.");
@@ -116,6 +116,14 @@ public class Barang {
     }
 
     /**
+     * Mengembalikan varian produk pada kolom keempat katalog.
+     * @return keterangan varian
+     */
+    public String getVarian() {
+        return getKaliber();
+    }
+
+    /**
      * Mengubah spesifikasi kaliber barang.
      *
      * @param kaliber kaliber baru
@@ -139,8 +147,8 @@ public class Barang {
      * @param harga harga baru (tidak boleh negatif)
      */
     public void setHarga(double harga) {
-        if (harga < 0) {
-            throw new IllegalArgumentException("Harga barang tidak boleh negatif.");
+        if (!Double.isFinite(harga) || harga < 0) {
+            throw new IllegalArgumentException("Harga barang harus berupa angka nol atau lebih.");
         }
         this.harga = harga;
     }

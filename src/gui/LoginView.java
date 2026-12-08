@@ -45,13 +45,13 @@ public class LoginView extends StackPane {
     private VBox buildForm() {
         Label title = new Label("Masuk");
         title.getStyleClass().add("form-title");
-        Label subtitle = new Label("Gunakan akun admin atau customer untuk melanjutkan");
+        Label subtitle = new Label("Masuk dengan akun admin atau pelanggan.");
         subtitle.getStyleClass().add("muted");
         subtitle.setWrapText(true);
 
-        usernameField.setPromptText("admin");
+        usernameField.setPromptText("Nama pengguna");
         usernameField.setPrefHeight(40);
-        passwordField.setPromptText("Password");
+        passwordField.setPromptText("Kata sandi");
         passwordField.setPrefHeight(40);
         passwordField.setOnAction(event -> lakukanLogin());
 
@@ -66,7 +66,7 @@ public class LoginView extends StackPane {
         loginButton.setDefaultButton(true);
         loginButton.setOnAction(event -> lakukanLogin());
 
-        Hyperlink registerLink = new Hyperlink("Daftar sebagai customer");
+        Hyperlink registerLink = new Hyperlink("Buat akun pelanggan");
         registerLink.getStyleClass().add("link");
         registerLink.setOnAction(event -> armory.tampilkanRegistrasi());
         Label registerText = new Label("Belum punya akun?");
@@ -79,17 +79,17 @@ public class LoginView extends StackPane {
         Label demoTitle = new Label("Akun demo");
         demoTitle.getStyleClass().add("field-label");
         Button adminDemo = demoButton("Admin  ·  admin / admin123", "admin", "admin123");
-        Button customerDemo = demoButton("Customer  ·  customer / cust123", "customer", "cust123");
+        Button customerDemo = demoButton("Pelanggan  ·  customer / cust123", "customer", "cust123");
         demo.getChildren().addAll(demoTitle, adminDemo, customerDemo);
         VBox.setMargin(demo, new Insets(8, 0, 0, 0));
 
-        Label footer = new Label("Data akun tersimpan selama aplikasi berjalan");
+        Label footer = new Label("Akun demo tersedia untuk presentasi.");
         footer.getStyleClass().add("footer-note");
         footer.setWrapText(true);
 
         VBox form = new VBox(16, title, subtitle,
-                UiKit.field("Username", usernameField),
-                UiKit.field("Password", passwordField),
+                UiKit.field("Nama pengguna", usernameField),
+                UiKit.field("Kata sandi", passwordField),
                 errorLabel, loginButton, registerRow, demo, footer);
         form.getStyleClass().add("auth-form");
         form.setMaxWidth(380);
@@ -115,7 +115,7 @@ public class LoginView extends StackPane {
         String username = usernameField.getText();
         String password = passwordField.getText();
         if (username == null || username.isBlank() || password == null || password.isEmpty()) {
-            tampilkanError("Username dan password wajib diisi.");
+            tampilkanError("Isi nama pengguna dan kata sandi.");
             return;
         }
         loginButton.setDisable(true);
