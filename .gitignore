@@ -29,3 +29,4 @@ data/transaksi.txt
 data/login_log.txt
 data/aktivitas_log.txt
 data/*.tmp
+data/.web.lock
