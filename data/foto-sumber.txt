@@ -1,0 +1,260 @@
+# Sumber foto produk — Wikimedia Commons
+# ID|Nama|Metode|Berkas|Lisensi|Kreator|Halaman
+# Catatan: WPN-001..006 memakai aset gambar bawaan proyek (tidak diubah).
+# Catatan: ACC-077 muncul dua kali di katalog (HSGI RAC & Condor MOPC)
+#          dan memakai satu foto plate carrier yang sama.
+WPN-007|Beretta 92X|fallback beretta|File:Beretta 92 Compact L PDRM edit.jpg|CC BY-SA 3.0|Rizuan (talk) - Original Uploader Jdcollins13 (talk) - Retouch|https://commons.wikimedia.org/wiki/File:Beretta_92_Compact_L_PDRM_edit.jpg
+WPN-008|CZ Shadow 2|persis|File:CZ Shadow 2.png|CC BY-SA 4.0|Kolomaznik|https://commons.wikimedia.org/wiki/File:CZ_Shadow_2.png
+WPN-009|FN Five-seveN|persis|File:FN Five Seven.jpg|Public domain|U.S. Bureau of Alcohol, Tobacco, Firearms and Explosives|https://commons.wikimedia.org/wiki/File:FN_Five_Seven.jpg
+WPN-010|HK VP9|persis|File:Heckler & Koch VP9-L.jpg|CC BY-SA 4.0|Dmoore5556|https://commons.wikimedia.org/wiki/File:Heckler_%26_Koch_VP9-L.jpg
+WPN-011|Walther PPQ M2|persis|File:Umarex Walther PPQ M2 Q5 Match.jpg|CC BY-SA 4.0|William Musselwhite|https://commons.wikimedia.org/wiki/File:Umarex_Walther_PPQ_M2_Q5_Match.jpg
+WPN-012|Steyr A2 MF|persis|File:Steyr L9-A2 MF right.jpg|CC BY 2.0|Steyr Mannlicher|https://commons.wikimedia.org/wiki/File:Steyr_L9-A2_MF_right.jpg
+WPN-013|Canik TP9 SFx|persis|File:Canik-TP9-SFx.jpg|CC BY-SA 4.0|Picanox|https://commons.wikimedia.org/wiki/File:Canik-TP9-SFx.jpg
+WPN-014|Springfield XD-M 5.25|fallback springfield|File:Springfield XD-m-45ACP.jpg|CC BY-SA 4.0|Picanox|https://commons.wikimedia.org/wiki/File:Springfield_XD-m-45ACP.jpg
+WPN-015|Glock 17 Gen5 MOS|persis|File:Glock 17 (6825676904).jpg|CC BY 2.0|Askild Antonsen|https://commons.wikimedia.org/wiki/File:Glock_17_(6825676904).jpg
+WPN-016|SIG P226 MK25|persis|File:Sig Sauer P226 Mk 25.jpeg|CC BY-SA 3.0|Torbs|https://commons.wikimedia.org/wiki/File:Sig_Sauer_P226_Mk_25.jpeg
+WPN-017|HK USP Tactical|persis|File:HK USP Tactical 9mmSD RMP PGK.jpg|CC BY-SA 3.0|Rizuan|https://commons.wikimedia.org/wiki/File:HK_USP_Tactical_9mmSD_RMP_PGK.jpg
+WPN-018|FN FNX-45 Tactical|fallback fn|File:FNX-40 left safe.jpg|CC0|Bradford44|https://commons.wikimedia.org/wiki/File:FNX-40_left_safe.jpg
+WPN-019|CZ P-10 C|persis|File:CZ P-10 C.jpg|CC BY-SA 4.0|PopularOutcast|https://commons.wikimedia.org/wiki/File:CZ_P-10_C.jpg
+WPN-020|Glock 43X|persis|File:Glock G43X.png|CC BY 4.0|Kolomaznik|https://commons.wikimedia.org/wiki/File:Glock_G43X.png
+WPN-021|SIG P365 XL|persis|File:SIG Sauer P365 XL.jpg|CC BY-SA 4.0|Dmoore5556|https://commons.wikimedia.org/wiki/File:SIG_Sauer_P365_XL.jpg
+WPN-022|HK P30L|fallback hk|File:Heckler & Koch USP Expert .45 "Variant 1".jpg|CC BY-SA 3.0|Williamthewolf|https://commons.wikimedia.org/wiki/File:Heckler_%26_Koch_USP_Expert_.45_%22Variant_1%22.jpg
+WPN-023|FN 509 Tactical|persis|File:FN 509.jpg|CC BY-SA 4.0|The RedBurn|https://commons.wikimedia.org/wiki/File:FN_509.jpg
+WPN-024|CZ 75 SP-01|persis|File:CZ 75 SP-01.jpg|CC BY-SA 3.0|Twiek|https://commons.wikimedia.org/wiki/File:CZ_75_SP-01.jpg
+WPN-025|Beretta APX Centurion|persis|File:Beretta APX standard W.png|CC BY-SA 4.0|Shistorybuff|https://commons.wikimedia.org/wiki/File:Beretta_APX_standard_W.png
+WPN-026|Springfield Hellcat|persis|File:Springfield Armory Hellcat Desert FDE left side.jpg|CC BY-SA 4.0|Somers-all-the-time|https://commons.wikimedia.org/wiki/File:Springfield_Armory_Hellcat_Desert_FDE_left_side.jpg
+WPN-027|Ruger Security-9|persis|File:Ruger Security-9 Left View (cropped and rotated).jpg|CC BY-SA 4.0|Somers-all-the-time|https://commons.wikimedia.org/wiki/File:Ruger_Security-9_Left_View_(cropped_and_rotated).jpg
+WPN-028|Taurus G3C|fallback taurus|File:Taurus G2C 9mm Sn 1C014003 R DSC0275.jpg|CC BY-SA 4.0|Self Loader|https://commons.wikimedia.org/wiki/File:Taurus_G2C_9mm_Sn_1C014003_R_DSC0275.jpg
+WPN-029|SCCY CPX-2|fallback pistol|File:Glock 17 (transparent background).jpg|Public domain|U.S. Bureau of Alcohol, Tobacco, Firearms and Explosives|https://commons.wikimedia.org/wiki/File:Glock_17_(transparent_background).jpg
+WPN-030|HK P7M13|persis|File:HK P7M13.jpg|CC BY 2.5|Samuli Silvennoinen, akaHecklerfan at en.wikipedia|https://commons.wikimedia.org/wiki/File:HK_P7M13.jpg
+WPN-031|Colt 1911 Government|persis|File:JGSDF M1911 Colt Government 20120422.jpg|CC BY 3.0|Crescent moon at Japanese Wikipedia|https://commons.wikimedia.org/wiki/File:JGSDF_M1911_Colt_Government_20120422.jpg
+WPN-032|Kimber Custom II|persis|File:Kimber Custom TLE II (Slide locked).JPG|Public domain|User:Parsecboy|https://commons.wikimedia.org/wiki/File:Kimber_Custom_TLE_II_(Slide_locked).JPG
+WPN-033|Wilson Combat CQB|fallback m1911|File:460Rowland M1911.jpg|Public domain|AndyFCraig|https://commons.wikimedia.org/wiki/File:460Rowland_M1911.jpg
+WPN-034|Nighthawk Custom GRP|fallback m1911|File:460Rowland M1911.jpg|Public domain|AndyFCraig|https://commons.wikimedia.org/wiki/File:460Rowland_M1911.jpg
+WPN-035|Springfield TRP|fallback m1911|File:460Rowland M1911.jpg|Public domain|AndyFCraig|https://commons.wikimedia.org/wiki/File:460Rowland_M1911.jpg
+WPN-036|Remington R1|persis|File:Remington R1 1911.jpg|CC BY-SA 4.0|PJM|https://commons.wikimedia.org/wiki/File:Remington_R1_1911.jpg
+WPN-037|Rock Island Armory 1911|fallback m1911|File:460Rowland M1911.jpg|Public domain|AndyFCraig|https://commons.wikimedia.org/wiki/File:460Rowland_M1911.jpg
+WPN-038|Taurus 1911|fallback m1911|File:460Rowland M1911.jpg|Public domain|AndyFCraig|https://commons.wikimedia.org/wiki/File:460Rowland_M1911.jpg
+WPN-039|SIG 1911 Emperor Scorpion|persis|File:Sig Sauer 1911 22.jpg|CC BY-SA 3.0|Posotivoli|https://commons.wikimedia.org/wiki/File:Sig_Sauer_1911_22.jpg
+WPN-040|Colt Gold Cup|persis|File:Colt gold cup.jpg|Public domain|U.S. Bureau of Alcohol, Tobacco, Firearms and Explosives|https://commons.wikimedia.org/wiki/File:Colt_gold_cup.jpg
+WPN-041|BCM RECCE-16 MCMR|fallback ar15|File:AR-15 ex.jpg|CC BY-SA 2.0|Mitch Barrie|https://commons.wikimedia.org/wiki/File:AR-15_ex.jpg
+WPN-042|Daniel Defense DDM4 V7|fallback ar15|File:AR-15 ex.jpg|CC BY-SA 2.0|Mitch Barrie|https://commons.wikimedia.org/wiki/File:AR-15_ex.jpg
+WPN-043|LMT MARS-L|fallback ar15|File:AR-15 ex.jpg|CC BY-SA 2.0|Mitch Barrie|https://commons.wikimedia.org/wiki/File:AR-15_ex.jpg
+WPN-044|KAC SR-15 E3|fallback ar15|File:AR-15 ex.jpg|CC BY-SA 2.0|Mitch Barrie|https://commons.wikimedia.org/wiki/File:AR-15_ex.jpg
+WPN-045|FN SCAR 16S|persis|File:Daisy with FN SCAR 16s.jpg|CC BY-SA 2.0|Mitch Barrie|https://commons.wikimedia.org/wiki/File:Daisy_with_FN_SCAR_16s.jpg
+WPN-046|HK MR556A1|fallback hk416|File:HK416.jpg|CC BY-SA 2.0|Dybdal.|https://commons.wikimedia.org/wiki/File:HK416.jpg
+WPN-047|SIG MCX Virtus|persis|File:Sig MCX Virtus.jpg|Licence Ouverte|French Army|https://commons.wikimedia.org/wiki/File:Sig_MCX_Virtus.jpg
+WPN-048|CZ Bren 2 MS|persis|File:CZ BREN 2.jpg|CC BY-SA 4.0|A209|https://commons.wikimedia.org/wiki/File:CZ_BREN_2.jpg
+WPN-049|IWI Tavor X95|persis|File:MicroTavorX95MARS.jpg|Public domain|משתמש:TheStriker|https://commons.wikimedia.org/wiki/File:MicroTavorX95MARS.jpg
+WPN-050|Steyr AUG A3 M1|persis|File:Steyr AUG A1 and AG-C.jpg|Public domain|MoserB|https://commons.wikimedia.org/wiki/File:Steyr_AUG_A1_and_AG-C.jpg
+WPN-051|FN FS2000|persis|File:FN F2000 S.jpg|Public domain|AndrejS.K|https://commons.wikimedia.org/wiki/File:FN_F2000_S.jpg
+WPN-052|Robinson Armament XCR|persis|File:Robinson Arms XCR O313.jpg|Public domain|en:User:O313|https://commons.wikimedia.org/wiki/File:Robinson_Arms_XCR_O313.jpg
+WPN-053|Adams Arms P2|fallback ar15|File:AR-15 ex.jpg|CC BY-SA 2.0|Mitch Barrie|https://commons.wikimedia.org/wiki/File:AR-15_ex.jpg
+WPN-054|POF Revolution|fallback ar15|File:AR-15 ex.jpg|CC BY-SA 2.0|Mitch Barrie|https://commons.wikimedia.org/wiki/File:AR-15_ex.jpg
+WPN-055|LMT MWS|fallback ar15|File:AR-15 ex.jpg|CC BY-SA 2.0|Mitch Barrie|https://commons.wikimedia.org/wiki/File:AR-15_ex.jpg
+WPN-056|KAC SR-25 E2|fallback ar15|File:AR-15 ex.jpg|CC BY-SA 2.0|Mitch Barrie|https://commons.wikimedia.org/wiki/File:AR-15_ex.jpg
+WPN-057|FN SCAR 17S|persis|File:Testing the Reyes adapter with the FN SCAR 17s.jpg|CC BY-SA 2.0|Mitch Barrie|https://commons.wikimedia.org/wiki/File:Testing_the_Reyes_adapter_with_the_FN_SCAR_17s.jpg
+WPN-058|HK MR762A1|fallback hk417|File:Heckler & Koch HK417 Sniper Rifle of PASKAL.JPG|CC BY-SA 4.0|Rizuan|https://commons.wikimedia.org/wiki/File:Heckler_%26_Koch_HK417_Sniper_Rifle_of_PASKAL.JPG
+WPN-059|SIG 716i TREAD|persis|File:SIG716i.png|Public domain|Sgt. Xavier Legarreta|https://commons.wikimedia.org/wiki/File:SIG716i.png
+WPN-060|Springfield M1A|fallback m14|File:M14 rifle - USA - 7,62x51mm - Armémuseum.jpg|Public domain|Armémuseum (The Swedish Army Museum)|https://commons.wikimedia.org/wiki/File:M14_rifle_-_USA_-_7,62x51mm_-_Arm%C3%A9museum.jpg
+WPN-061|DS Arms SA58|fallback fal|File:FN FAL Standard Model Left Side.jpg|CC BY-SA 2.0|FN Herstal|https://commons.wikimedia.org/wiki/File:FN_FAL_Standard_Model_Left_Side.jpg
+WPN-062|Century Arms C308|fallback g3|File:Heckler & Koch G3 Swedish trial specimen 006-1.jpg|CC BY 4.0|Armémuseum (Swedish Army Museum)|https://commons.wikimedia.org/wiki/File:Heckler_%26_Koch_G3_Swedish_trial_specimen_006-1.jpg
+WPN-063|PTR 91|persis|File:PTR-91.jpg|CC BY-SA 4.0|Nathan W|https://commons.wikimedia.org/wiki/File:PTR-91.jpg
+WPN-064|IWI Galil ACE|persis|File:IWI Galil ACE 22NC Ejército de Chile.jpg|CC BY-SA 4.0|Nikhoxz|https://commons.wikimedia.org/wiki/File:IWI_Galil_ACE_22NC_Ej%C3%A9rcito_de_Chile.jpg
+WPN-065|Zastava M70|fallback ak|File:AK-47 assault rifle.jpg|Public domain|Ickybicky at en.wikipedia|https://commons.wikimedia.org/wiki/File:AK-47_assault_rifle.jpg
+WPN-066|Arsenal SAM7|fallback ak|File:AK-47 assault rifle.jpg|Public domain|Ickybicky at en.wikipedia|https://commons.wikimedia.org/wiki/File:AK-47_assault_rifle.jpg
+WPN-067|WASR-10|persis|File:Century Arms WASR-10.jpg|Public domain|Ashinn11|https://commons.wikimedia.org/wiki/File:Century_Arms_WASR-10.jpg
+WPN-068|AK-103|persis|File:AK-103 2.png|CC0|RussianTrooper|https://commons.wikimedia.org/wiki/File:AK-103_2.png
+WPN-069|AK-12|persis|File:AK-12.jpg|CC BY-SA 3.0|Homoatrox|https://commons.wikimedia.org/wiki/File:AK-12.jpg
+WPN-070|AK-15|fallback ak|File:AK-47 assault rifle.jpg|Public domain|Ickybicky at en.wikipedia|https://commons.wikimedia.org/wiki/File:AK-47_assault_rifle.jpg
+WPN-071|HK G36|persis|File:HK G36 4.jpg|CC BY-SA 3.0|Pistoufinaire|https://commons.wikimedia.org/wiki/File:HK_G36_4.jpg
+WPN-072|SIG SG 550|persis|File:SIG 550 IMG 3272.jpg|CC BY-SA 2.0 fr|Rama|https://commons.wikimedia.org/wiki/File:SIG_550_IMG_3272.jpg
+WPN-073|FN F2000|persis|File:FN F2000 S.jpg|Public domain|AndrejS.K|https://commons.wikimedia.org/wiki/File:FN_F2000_S.jpg
+WPN-074|B&T APC556|fallback bt|File:B&T APC 9 K side profile.jpg|Public domain|PEO Soldier|https://commons.wikimedia.org/wiki/File:B%26T_APC_9_K_side_profile.jpg
+WPN-075|CZ Bren 2|persis|File:CZ BREN 2.jpg|CC BY-SA 4.0|A209|https://commons.wikimedia.org/wiki/File:CZ_BREN_2.jpg
+WPN-076|Beretta ARX160|persis|File:Beretta ARX-160, Interpolitex 2012.jpg|CC BY-SA 4.0|Vitaly V. Kuzmin|https://commons.wikimedia.org/wiki/File:Beretta_ARX-160,_Interpolitex_2012.jpg
+WPN-077|HS Produkt VHS-2|fallback ar15|File:AR-15 ex.jpg|CC BY-SA 2.0|Mitch Barrie|https://commons.wikimedia.org/wiki/File:AR-15_ex.jpg
+WPN-078|IWI Tavor 7|fallback tavor|File:Micro-Tavor-X95L-pic-114.jpg|CC BY-SA 4.0|MathKnight|https://commons.wikimedia.org/wiki/File:Micro-Tavor-X95L-pic-114.jpg
+WPN-079|Desert Tech MDR|persis|File:Compliant MDRX in 7.62 with 20" Barrel and 3-15x Scope.jpg|CC BY-SA 4.0|FrozenIceman01|https://commons.wikimedia.org/wiki/File:Compliant_MDRX_in_7.62_with_20%22_Barrel_and_3-15x_Scope.jpg
+WPN-080|Kel-Tec RDB|fallback rifle|File:VHS-D assault rifle REMOV noBG.png|CC BY-SA 4.0|https://commons.wikimedia.org/wiki/User:REMOV|https://commons.wikimedia.org/wiki/File:VHS-D_assault_rifle_REMOV_noBG.png
+WPN-081|Kel-Tec RFB|fallback rifle|File:VHS-D assault rifle REMOV noBG.png|CC BY-SA 4.0|https://commons.wikimedia.org/wiki/User:REMOV|https://commons.wikimedia.org/wiki/File:VHS-D_assault_rifle_REMOV_noBG.png
+WPN-082|Franklin Armory Libertas|fallback ar15|File:AR-15 ex.jpg|CC BY-SA 2.0|Mitch Barrie|https://commons.wikimedia.org/wiki/File:AR-15_ex.jpg
+WPN-083|Remington 870 DM|fallback remington|File:Remington 870 Wingmaster (55416717369).jpg|CC BY-SA 4.0|Mitch Barrie|https://commons.wikimedia.org/wiki/File:Remington_870_Wingmaster_(55416717369).jpg
+WPN-084|Mossberg 590A1|persis|File:PEO Mossberg 590A1.jpg|Public domain|Photo Courtesy of PEO Soldier|https://commons.wikimedia.org/wiki/File:PEO_Mossberg_590A1.jpg
+WPN-085|Benelli M4|persis|File:Benelli M4 Super 90.jpg|Public domain||https://commons.wikimedia.org/wiki/File:Benelli_M4_Super_90.jpg
+WPN-086|Benelli M3|persis|File:Benelli M3.png|CC BY-SA 4.0|Blocatul|https://commons.wikimedia.org/wiki/File:Benelli_M3.png
+WPN-087|Franchi SPAS-12|persis|File:Franchi SPAS-12 Shotgun.JPG|CC0|Joguwa86|https://commons.wikimedia.org/wiki/File:Franchi_SPAS-12_Shotgun.JPG
+WPN-088|Kel-Tec KSG|fallback keltec|File:Kel-tec KSG1.jpg|CC BY 2.0|Mesa Tactical|https://commons.wikimedia.org/wiki/File:Kel-tec_KSG1.jpg
+WPN-089|UTAS UTS-15|persis|File:Utas-15-bitmap.png|CC BY-SA 3.0|Luk|https://commons.wikimedia.org/wiki/File:Utas-15-bitmap.png
+WPN-090|Mossberg 940 Pro|fallback mossberg|File:Mossberg 590-cbt.jpg|CC BY-SA 2.0|Teknorat|https://commons.wikimedia.org/wiki/File:Mossberg_590-cbt.jpg
+WPN-091|Beretta 1301 Tactical|persis|File:Beretta 1301 Tactical.jpg|CC BY-SA 4.0|Self|https://commons.wikimedia.org/wiki/File:Beretta_1301_Tactical.jpg
+WPN-092|Benelli Vinci|fallback benelli|File:Benelli M4 Super 90.jpg|Public domain||https://commons.wikimedia.org/wiki/File:Benelli_M4_Super_90.jpg
+WPN-093|Stoeger M3000|fallback shotgun|File:Remington 870 Wingmaster (55416717369).jpg|CC BY-SA 4.0|Mitch Barrie|https://commons.wikimedia.org/wiki/File:Remington_870_Wingmaster_(55416717369).jpg
+WPN-094|Retay PT25|fallback shotgun|File:Remington 870 Wingmaster (55416717369).jpg|CC BY-SA 4.0|Mitch Barrie|https://commons.wikimedia.org/wiki/File:Remington_870_Wingmaster_(55416717369).jpg
+WPN-095|HK MP5K|persis|File:HK MP5K (6109885573).jpg|CC BY 2.0|Andre Gustavo Stumpf Filho from Brasil|https://commons.wikimedia.org/wiki/File:HK_MP5K_(6109885573).jpg
+WPN-096|HK MP7|persis|File:HK MP7.jpg|CC BY-SA 3.0|Pistoufinaire|https://commons.wikimedia.org/wiki/File:HK_MP7.jpg
+WPN-097|FN P90|persis|File:FN-P90.JPG|Public domain|5erK|https://commons.wikimedia.org/wiki/File:FN-P90.JPG
+WPN-098|CZ Scorpion EVO 3|persis|File:CZ SCORPION EVO 3 A1.jpg|CC0|Land68|https://commons.wikimedia.org/wiki/File:CZ_SCORPION_EVO_3_A1.jpg
+WPN-099|SIG MPX|persis|File:SIG̠MPX.jpg|CC BY 2.0|gar2chan|https://commons.wikimedia.org/wiki/File:SIG%CC%A0MPX.jpg
+WPN-100|B&T APC9|fallback bt|File:B&T APC 9 K side profile.jpg|Public domain|PEO Soldier|https://commons.wikimedia.org/wiki/File:B%26T_APC_9_K_side_profile.jpg
+WPN-101|HK UMP45|fallback ump|File:Ump-side.png|CC BY-SA 3.0|Anynobody|https://commons.wikimedia.org/wiki/File:Ump-side.png
+WPN-102|Kriss Vector|persis|File:Kriss Vector SMG Realistic.png|CC BY-SA 3.0|Gasteiz ( Cristian Sánchez Reus ) ( http://gasteiz.deviantart.com/ )|https://commons.wikimedia.org/wiki/File:Kriss_Vector_SMG_Realistic.png
+WPN-103|MasterPiece MPA|fallback smg|File:K7 submachine gun (cropped).jpg|KOGL Type 1|War Memorial of Korea Open Archives|https://commons.wikimedia.org/wiki/File:K7_submachine_gun_(cropped).jpg
+WPN-104|Taurus CTT40|fallback smg|File:K7 submachine gun (cropped).jpg|KOGL Type 1|War Memorial of Korea Open Archives|https://commons.wikimedia.org/wiki/File:K7_submachine_gun_(cropped).jpg
+WPN-105|Beretta PMX|fallback smg|File:K7 submachine gun (cropped).jpg|KOGL Type 1|War Memorial of Korea Open Archives|https://commons.wikimedia.org/wiki/File:K7_submachine_gun_(cropped).jpg
+WPN-106|Barrett MRAD|persis|File:Barrett-MRAD-0018.jpg|CC BY-SA 2.0|Michael Dorausch|https://commons.wikimedia.org/wiki/File:Barrett-MRAD-0018.jpg
+WPN-107|Accuracy International AXMC|persis|File:Accuracy International AXMC.jpg|CC0|Dutch Ministry of Defence|https://commons.wikimedia.org/wiki/File:Accuracy_International_AXMC.jpg
+WPN-108|Sako TRG M10|fallback sako|File:Sako TRG folding stock + Zeiss 3-12x56 SSG P.JPG|Public domain|Francis Flinch at English Wikipedia|https://commons.wikimedia.org/wiki/File:Sako_TRG_folding_stock_%2B_Zeiss_3-12x56_SSG_P.JPG
+WPN-109|Remington MSR|persis|File:Remington MSR.JPG|CC BY-SA 3.0|Lory Tek|https://commons.wikimedia.org/wiki/File:Remington_MSR.JPG
+WPN-110|Desert Tech HTI|fallback deserttech|File:SRS 308 with flashhider.JPG|CC BY-SA 3.0|Desert Tactical Arms|https://commons.wikimedia.org/wiki/File:SRS_308_with_flashhider.JPG
+WPN-111|McMillan TAC-50|persis|File:MCMILLAN TAC-50.webp|CC BY-SA 4.0|Hoxton41|https://commons.wikimedia.org/wiki/File:MCMILLAN_TAC-50.webp
+WPN-112|Accuracy International AX50|persis|File:Accuracy International AX50.png|CC0|Kevin Payne Markus Rauchenberger|https://commons.wikimedia.org/wiki/File:Accuracy_International_AX50.png
+WPN-113|Barrett M107A1|persis|File:UA 28th bgd Barrett M107A1 01.jpg|CC BY 4.0|28th Knights of the First Winter Campaign Mechanized Brigade|https://commons.wikimedia.org/wiki/File:UA_28th_bgd_Barrett_M107A1_01.jpg
+WPN-114|Serbu BFG-50A|fallback sniper|File:M24-Sniper-Weapon-System.jpg|CC BY-SA 3.0|User:MathKnight, User:Bukvoed and PEO Soldier, US Army website|https://commons.wikimedia.org/wiki/File:M24-Sniper-Weapon-System.jpg
+WPN-115|Armalite AR-50|persis|File:Armalite AR-50 of Royal Malaysian Navy.JPG|CC BY-SA 4.0|Rizuan|https://commons.wikimedia.org/wiki/File:Armalite_AR-50_of_Royal_Malaysian_Navy.JPG
+WPN-116|Accuracy International AT|fallback ai|File:Accuracy International AXMC.jpg|CC0|Dutch Ministry of Defence|https://commons.wikimedia.org/wiki/File:Accuracy_International_AXMC.jpg
+WPN-117|Sako TRG 22|persis|File:Fiński karabin wyborowy Sako TRG-22 z wyposażenia jednostki w Tomaszowie Mazowieckim.jpg|Public domain|Warszawska róg Szerokiej w Tomaszowie Mazowieckim, w województwie łódzkim, PL, EU. CC0|https://commons.wikimedia.org/wiki/File:Fi%C5%84ski_karabin_wyborowy_Sako_TRG-22_z_wyposa%C5%BCenia_jednostki_w_Tomaszowie_Mazowieckim.jpg
+WPN-118|Remington 700 PCR|persis|File:Remington 700 Standard.jpg|CC BY-SA 3.0|Rizuan (talk)|https://commons.wikimedia.org/wiki/File:Remington_700_Standard.jpg
+WPN-119|Bergara B-14 HMR|fallback sniper|File:M24-Sniper-Weapon-System.jpg|CC BY-SA 3.0|User:MathKnight, User:Bukvoed and PEO Soldier, US Army website|https://commons.wikimedia.org/wiki/File:M24-Sniper-Weapon-System.jpg
+WPN-120|Tikka T3x TAC A1|fallback tikka|File:Tikka T3 02.01.2008 11-41-55 3156x2128.JPG|Public domain|Millermaster|https://commons.wikimedia.org/wiki/File:Tikka_T3_02.01.2008_11-41-55_3156x2128.JPG
+WPN-121|Ruger Precision Rifle|persis|File:Ruger Precision Rifle 6mm Creedmoor.png|CC BY 3.0|Tactical Accountants|https://commons.wikimedia.org/wiki/File:Ruger_Precision_Rifle_6mm_Creedmoor.png
+WPN-122|Savage 110 BA|persis|File:Savage 110 BA.jpg|Public domain|FrankWilliams|https://commons.wikimedia.org/wiki/File:Savage_110_BA.jpg
+WPN-123|Christensen Arms MPR|fallback ar15|File:AR-15 ex.jpg|CC BY-SA 2.0|Mitch Barrie|https://commons.wikimedia.org/wiki/File:AR-15_ex.jpg
+WPN-124|Seekins Precision HAVAK|fallback ar15|File:AR-15 ex.jpg|CC BY-SA 2.0|Mitch Barrie|https://commons.wikimedia.org/wiki/File:AR-15_ex.jpg
+WPN-125|Gunwerks ClymR|fallback ar15|File:AR-15 ex.jpg|CC BY-SA 2.0|Mitch Barrie|https://commons.wikimedia.org/wiki/File:AR-15_ex.jpg
+WPN-126|M249 SAW|persis|File:PEO M249 Para ACOG.jpg|Public domain|Photo Courtesy of PEO Soldier|https://commons.wikimedia.org/wiki/File:PEO_M249_Para_ACOG.jpg
+WPN-127|M240B|fallback machinegun|File:FN MAG white background.jpg|CC BY 2.0|FN Herstal|https://commons.wikimedia.org/wiki/File:FN_MAG_white_background.jpg
+WPN-128|HK MG4|persis|File:Machine gun HK MG43 (MG4).jpg|CC BY-SA 4.0|Michał Derela (User:Pibwl)|https://commons.wikimedia.org/wiki/File:Machine_gun_HK_MG43_(MG4).jpg
+WPN-129|HK MG5|persis|File:HK MG5 Viereck 2024.jpg|CC BY-SA 3.0 de|Boevaya mashina|https://commons.wikimedia.org/wiki/File:HK_MG5_Viereck_2024.jpg
+WPN-130|FN MAG|persis|File:FN MAG white background.jpg|CC BY 2.0|FN Herstal|https://commons.wikimedia.org/wiki/File:FN_MAG_white_background.jpg
+WPN-131|FN Minimi|persis|File:M249 FN MINIMI DA-SC-85-11586 c1.jpg|Public domain||https://commons.wikimedia.org/wiki/File:M249_FN_MINIMI_DA-SC-85-11586_c1.jpg
+WPN-132|HK21|fallback machinegun|File:FN MAG white background.jpg|CC BY 2.0|FN Herstal|https://commons.wikimedia.org/wiki/File:FN_MAG_white_background.jpg
+WPN-133|PKM|fallback pkm|File:PKM DD-ST-85-01257.JPEG|Public domain||https://commons.wikimedia.org/wiki/File:PKM_DD-ST-85-01257.JPEG
+WPN-134|M2HB|fallback m2|File:Browning M2 MLP 01.jpg|CC BY-SA 4.0|Zala|https://commons.wikimedia.org/wiki/File:Browning_M2_MLP_01.jpg
+WPN-135|Mk 19|persis|File:Maklar (MK-19) Automatic Grenade Launcher.JPG|CC BY-SA 3.0|Nahal08|https://commons.wikimedia.org/wiki/File:Maklar_(MK-19)_Automatic_Grenade_Launcher.JPG
+AMMO-001|9x19mm FMJ 115gr (50 rnd)|fallback 9mm|File:Cartridge 9x19mm Parabellum CC BY-SA 4.0 by Grasyl.jpg|CC BY-SA 4.0|Grasyl|https://commons.wikimedia.org/wiki/File:Cartridge_9x19mm_Parabellum_CC_BY-SA_4.0_by_Grasyl.jpg
+AMMO-002|9x19mm JHP 124gr (50 rnd)|fallback 9mm|File:Cartridge 9x19mm Parabellum CC BY-SA 4.0 by Grasyl.jpg|CC BY-SA 4.0|Grasyl|https://commons.wikimedia.org/wiki/File:Cartridge_9x19mm_Parabellum_CC_BY-SA_4.0_by_Grasyl.jpg
+AMMO-003|9x19mm +P+ 127gr (50 rnd)|fallback 9mm|File:Cartridge 9x19mm Parabellum CC BY-SA 4.0 by Grasyl.jpg|CC BY-SA 4.0|Grasyl|https://commons.wikimedia.org/wiki/File:Cartridge_9x19mm_Parabellum_CC_BY-SA_4.0_by_Grasyl.jpg
+AMMO-004|5.56x45mm M855 62gr (50 rnd)|fallback 556|File:5.56x45mm NATO (M855, SS109) & Blank.jpg|CC BY-SA 4.0|Girder2139|https://commons.wikimedia.org/wiki/File:5.56x45mm_NATO_(M855,_SS109)_%26_Blank.jpg
+AMMO-005|5.56x45mm M193 55gr (50 rnd)|fallback 556|File:5.56x45mm NATO (M855, SS109) & Blank.jpg|CC BY-SA 4.0|Girder2139|https://commons.wikimedia.org/wiki/File:5.56x45mm_NATO_(M855,_SS109)_%26_Blank.jpg
+AMMO-006|5.56x45mm MK262 77gr (50 rnd)|fallback 556|File:5.56x45mm NATO (M855, SS109) & Blank.jpg|CC BY-SA 4.0|Girder2139|https://commons.wikimedia.org/wiki/File:5.56x45mm_NATO_(M855,_SS109)_%26_Blank.jpg
+AMMO-007|7.62x51mm M80 147gr (50 rnd)|fallback 762nato|File:Cartridge 7.62x51mm NATO CC BY-SA 4.0 by Grasyl.jpg|CC BY-SA 4.0|Grasyl|https://commons.wikimedia.org/wiki/File:Cartridge_7.62x51mm_NATO_CC_BY-SA_4.0_by_Grasyl.jpg
+AMMO-008|7.62x51mm M118LR 175gr (50 rnd)|fallback 762nato|File:Cartridge 7.62x51mm NATO CC BY-SA 4.0 by Grasyl.jpg|CC BY-SA 4.0|Grasyl|https://commons.wikimedia.org/wiki/File:Cartridge_7.62x51mm_NATO_CC_BY-SA_4.0_by_Grasyl.jpg
+AMMO-009|.308 Win 168gr BTHP (50 rnd)|fallback 308|File:.308 Winchester FMJ.jpg|CC BY-SA 4.0|Dr. Hans Landa|https://commons.wikimedia.org/wiki/File:.308_Winchester_FMJ.jpg
+AMMO-010|.338 Lapua 250gr BTHP (50 rnd)|fallback 338|File:.338 Lapua Magnum vs .338 Norma Magnum.jpg|Public domain|SB Pete (talk)|https://commons.wikimedia.org/wiki/File:.338_Lapua_Magnum_vs_.338_Norma_Magnum.jpg
+AMMO-011|.50 BMG 660gr Ball (50 rnd)|fallback 50bmg|File:Cartridge .50 BMG DAG.jpg|CC BY-SA 4.0|Grasyl|https://commons.wikimedia.org/wiki/File:Cartridge_.50_BMG_DAG.jpg
+AMMO-012|.50 BMG 750gr AMAX (50 rnd)|fallback 50bmg|File:Cartridge .50 BMG DAG.jpg|CC BY-SA 4.0|Grasyl|https://commons.wikimedia.org/wiki/File:Cartridge_.50_BMG_DAG.jpg
+AMMO-013|12 Gauge 00 Buck (25 rnd)|fallback 12ga|File:Shotgun Shell 12-70 Gauge 70mm No 8 2.2mm red CC BY-SA 4.0 by Grasyl.jpg|CC BY-SA 4.0|Grasyl|https://commons.wikimedia.org/wiki/File:Shotgun_Shell_12-70_Gauge_70mm_No_8_2.2mm_red_CC_BY-SA_4.0_by_Grasyl.jpg
+AMMO-014|12 Gauge Slug (25 rnd)|fallback 12ga|File:Shotgun Shell 12-70 Gauge 70mm No 8 2.2mm red CC BY-SA 4.0 by Grasyl.jpg|CC BY-SA 4.0|Grasyl|https://commons.wikimedia.org/wiki/File:Shotgun_Shell_12-70_Gauge_70mm_No_8_2.2mm_red_CC_BY-SA_4.0_by_Grasyl.jpg
+AMMO-015|5.7x28mm SS197SR 40gr (50 rnd)|fallback 57|File:Cartridge 5.7x28mm FN CC BY-SA by Grasyl.jpg|CC BY-SA 4.0|Grasyl|https://commons.wikimedia.org/wiki/File:Cartridge_5.7x28mm_FN_CC_BY-SA_by_Grasyl.jpg
+AMMO-016|4.6x30mm DM11 40gr (50 rnd)|fallback 46|File:Cartridge 4.6x30mm HK CC BY-SA 4.0 by Grasyl.jpg|CC BY-SA 4.0|Grasyl|https://commons.wikimedia.org/wiki/File:Cartridge_4.6x30mm_HK_CC_BY-SA_4.0_by_Grasyl.jpg
+AMMO-017|.45 ACP 230gr FMJ (50 rnd)|fallback 45acp|File:45 ACP - FMJ - SB - 1.jpg|Public domain|Malis|https://commons.wikimedia.org/wiki/File:45_ACP_-_FMJ_-_SB_-_1.jpg
+AMMO-018|.45 ACP 230gr JHP (50 rnd)|fallback 45acp|File:45 ACP - FMJ - SB - 1.jpg|Public domain|Malis|https://commons.wikimedia.org/wiki/File:45_ACP_-_FMJ_-_SB_-_1.jpg
+AMMO-019|.40 S&W 180gr FMJ (50 rnd)|fallback 40sw|File:40 S&W - FMJ - 2.jpg|Public domain|Malis|https://commons.wikimedia.org/wiki/File:40_S%26W_-_FMJ_-_2.jpg
+AMMO-020|.300 BLK 125gr (50 rnd)|fallback 300blk|File:Three cartridges 300 AAC BLACKOUT.jpg|CC BY-SA 3.0|Silencertalk|https://commons.wikimedia.org/wiki/File:Three_cartridges_300_AAC_BLACKOUT.jpg
+AMMO-021|.300 BLK 220gr Subsonic (50 rnd)|fallback 300blk|File:Three cartridges 300 AAC BLACKOUT.jpg|CC BY-SA 3.0|Silencertalk|https://commons.wikimedia.org/wiki/File:Three_cartridges_300_AAC_BLACKOUT.jpg
+AMMO-022|7.62x39mm 123gr (50 rnd)|fallback 762x39|File:7.62x39mm Clip and Magazines.jpg|CC0|W3bj3d1|https://commons.wikimedia.org/wiki/File:7.62x39mm_Clip_and_Magazines.jpg
+AMMO-023|5.45x39mm 7N6 53gr (50 rnd)|fallback 545|File:Intermediate caliber cartridges comparison - 7.62x39mm, 5.45x39mm, 5.56x45mm and 7.62x51mm NATO.jpg|CC BY-SA 4.0|Grasyl|https://commons.wikimedia.org/wiki/File:Intermediate_caliber_cartridges_comparison_-_7.62x39mm,_5.45x39mm,_5.56x45mm_and_7.62x51mm_NATO.jpg
+AMMO-024|.300 PRC 212gr ELD-X (50 rnd)|fallback 300prc|File:Cartridge .300 Winchester Magnum.jpg|CC BY-SA 4.0|Grasyl|https://commons.wikimedia.org/wiki/File:Cartridge_.300_Winchester_Magnum.jpg
+AMMO-025|.300 Win Mag 180gr (50 rnd)|fallback 300wm|File:Cartridge .300 Winchester Magnum.jpg|CC BY-SA 4.0|Grasyl|https://commons.wikimedia.org/wiki/File:Cartridge_.300_Winchester_Magnum.jpg
+ACC-001|Aimpoint CompM5 Red Dot|fallback optic|File:Red Dot Sight "Docter Sight 3".jpg|CC BY-SA 4.0|Andreas Klehr|https://commons.wikimedia.org/wiki/File:Red_Dot_Sight_%22Docter_Sight_3%22.jpg
+ACC-002|EOTech EXPS3-0 Holographic|fallback optic|File:Red Dot Sight "Docter Sight 3".jpg|CC BY-SA 4.0|Andreas Klehr|https://commons.wikimedia.org/wiki/File:Red_Dot_Sight_%22Docter_Sight_3%22.jpg
+ACC-003|Trijicon VCOG 1-6x24|fallback optic|File:Red Dot Sight "Docter Sight 3".jpg|CC BY-SA 4.0|Andreas Klehr|https://commons.wikimedia.org/wiki/File:Red_Dot_Sight_%22Docter_Sight_3%22.jpg
+ACC-004|Nightforce ATACR 1-8x24|fallback optic|File:Red Dot Sight "Docter Sight 3".jpg|CC BY-SA 4.0|Andreas Klehr|https://commons.wikimedia.org/wiki/File:Red_Dot_Sight_%22Docter_Sight_3%22.jpg
+ACC-005|Vortex Razor HD Gen II 1-6x|persis|File:SU-300 PVS Vortex Razor HD Gen II-E 1-6x.jpg|Public domain|US Army Research lab|https://commons.wikimedia.org/wiki/File:SU-300_PVS_Vortex_Razor_HD_Gen_II-E_1-6x.jpg
+ACC-006|Primary Arms SLx 1-6x24|fallback optic|File:Red Dot Sight "Docter Sight 3".jpg|CC BY-SA 4.0|Andreas Klehr|https://commons.wikimedia.org/wiki/File:Red_Dot_Sight_%22Docter_Sight_3%22.jpg
+ACC-007|Holosun 507C-GR X2|fallback optic|File:Red Dot Sight "Docter Sight 3".jpg|CC BY-SA 4.0|Andreas Klehr|https://commons.wikimedia.org/wiki/File:Red_Dot_Sight_%22Docter_Sight_3%22.jpg
+ACC-008|Sig Sauer Romeo5|fallback optic|File:Red Dot Sight "Docter Sight 3".jpg|CC BY-SA 4.0|Andreas Klehr|https://commons.wikimedia.org/wiki/File:Red_Dot_Sight_%22Docter_Sight_3%22.jpg
+ACC-009|Trijicon RMR Type 2|persis|File:Trijicon RMR Pistol Optic on S&W Gun - Smith and Wesson M&P 2.0 Handgun.jpg|CC BY-SA 2.0|Tony Webster|https://commons.wikimedia.org/wiki/File:Trijicon_RMR_Pistol_Optic_on_S%26W_Gun_-_Smith_and_Wesson_M%26P_2.0_Handgun.jpg
+ACC-010|Leupold DeltaPoint Pro|fallback optic|File:Red Dot Sight "Docter Sight 3".jpg|CC BY-SA 4.0|Andreas Klehr|https://commons.wikimedia.org/wiki/File:Red_Dot_Sight_%22Docter_Sight_3%22.jpg
+ACC-011|Magpul MBUS Pro Front/Rear|fallback sights|File:Iron sights of Ak 5.jpg|CC BY-SA 2.0|jsandb|https://commons.wikimedia.org/wiki/File:Iron_sights_of_Ak_5.jpg
+ACC-012|Troy Industries HK Style Sights|fallback sights|File:Iron sights of Ak 5.jpg|CC BY-SA 2.0|jsandb|https://commons.wikimedia.org/wiki/File:Iron_sights_of_Ak_5.jpg
+ACC-013|Daniel Defense Fixed Sights|fallback sights|File:Iron sights of Ak 5.jpg|CC BY-SA 2.0|jsandb|https://commons.wikimedia.org/wiki/File:Iron_sights_of_Ak_5.jpg
+ACC-014|Scalarworks LEAP Mount|fallback mount|File:Scope mount on Gamo airgun.jpg|CC BY-SA 3.0|Janval|https://commons.wikimedia.org/wiki/File:Scope_mount_on_Gamo_airgun.jpg
+ACC-015|Geissele Super Precision Mount|fallback mount|File:Scope mount on Gamo airgun.jpg|CC BY-SA 3.0|Janval|https://commons.wikimedia.org/wiki/File:Scope_mount_on_Gamo_airgun.jpg
+ACC-016|ADM Recon Mount|fallback mount|File:Scope mount on Gamo airgun.jpg|CC BY-SA 3.0|Janval|https://commons.wikimedia.org/wiki/File:Scope_mount_on_Gamo_airgun.jpg
+ACC-017|SureFire M600DF Scout Light|fallback light|File:Flashlight.jpg|CC BY-SA 3.0|KMJ at German Wikipedia|https://commons.wikimedia.org/wiki/File:Flashlight.jpg
+ACC-018|Modlite PLHv2 Head|fallback light|File:Flashlight.jpg|CC BY-SA 3.0|KMJ at German Wikipedia|https://commons.wikimedia.org/wiki/File:Flashlight.jpg
+ACC-019|Cloud Defensive OWL|fallback light|File:Flashlight.jpg|CC BY-SA 3.0|KMJ at German Wikipedia|https://commons.wikimedia.org/wiki/File:Flashlight.jpg
+ACC-020|Streamlight ProTac Rail Mount|persis|File:Streamlight ProTac HL Tactical LED Flashlight (40251814600).jpg|CC BY 2.0|Tony Webster from Minneapolis, Minnesota, United States|https://commons.wikimedia.org/wiki/File:Streamlight_ProTac_HL_Tactical_LED_Flashlight_(40251814600).jpg
+ACC-021|Geissele SSA-E Trigger|fallback trigger|File:AR-15 drop-in trigger units arranged in a circle on concrete.jpg|CC BY-SA 4.0|Bradley Lanphear for CAT Outdoors|https://commons.wikimedia.org/wiki/File:AR-15_drop-in_trigger_units_arranged_in_a_circle_on_concrete.jpg
+ACC-022|TriggerTech AR Diamond|fallback trigger|File:AR-15 drop-in trigger units arranged in a circle on concrete.jpg|CC BY-SA 4.0|Bradley Lanphear for CAT Outdoors|https://commons.wikimedia.org/wiki/File:AR-15_drop-in_trigger_units_arranged_in_a_circle_on_concrete.jpg
+ACC-023|Hipertouch 24C Trigger|fallback trigger|File:AR-15 drop-in trigger units arranged in a circle on concrete.jpg|CC BY-SA 4.0|Bradley Lanphear for CAT Outdoors|https://commons.wikimedia.org/wiki/File:AR-15_drop-in_trigger_units_arranged_in_a_circle_on_concrete.jpg
+ACC-024|CMC Triggers AR-15|fallback trigger|File:AR-15 drop-in trigger units arranged in a circle on concrete.jpg|CC BY-SA 4.0|Bradley Lanphear for CAT Outdoors|https://commons.wikimedia.org/wiki/File:AR-15_drop-in_trigger_units_arranged_in_a_circle_on_concrete.jpg
+ACC-025|Magpul MOE SL-K Stock|fallback stock|File:Kolba.jpg|Public domain|Jens Mohr|https://commons.wikimedia.org/wiki/File:Kolba.jpg
+ACC-026|BCM Gunfighter Stock Mod 0|fallback stock|File:Kolba.jpg|Public domain|Jens Mohr|https://commons.wikimedia.org/wiki/File:Kolba.jpg
+ACC-027|LUTH-AR MBA-3 Stock|fallback stock|File:Kolba.jpg|Public domain|Jens Mohr|https://commons.wikimedia.org/wiki/File:Kolba.jpg
+ACC-028|Magpul CTR Stock|persis|File:Magpul CTR Stock.jpg|CC BY-SA 4.0|NobuttoO|https://commons.wikimedia.org/wiki/File:Magpul_CTR_Stock.jpg
+ACC-029|Magpul MOE Grip|fallback grip|File:Magpul MIAD pistol grip.jpg|CC0|NobuttoO|https://commons.wikimedia.org/wiki/File:Magpul_MIAD_pistol_grip.jpg
+ACC-030|BCM Gunfighter Grip Mod 3|fallback grip|File:Magpul MIAD pistol grip.jpg|CC0|NobuttoO|https://commons.wikimedia.org/wiki/File:Magpul_MIAD_pistol_grip.jpg
+ACC-031|Geissele Maritime Grip|fallback grip|File:Magpul MIAD pistol grip.jpg|CC0|NobuttoO|https://commons.wikimedia.org/wiki/File:Magpul_MIAD_pistol_grip.jpg
+ACC-032|Radian Raptor Charging Handle|fallback charging|File:Aero Precision Breach Charging Handle on AR-15 Rifle.jpg|CC BY 2.0|Tony Webster|https://commons.wikimedia.org/wiki/File:Aero_Precision_Breach_Charging_Handle_on_AR-15_Rifle.jpg
+ACC-033|Geissele Airborne Charging Handle|fallback charging|File:Aero Precision Breach Charging Handle on AR-15 Rifle.jpg|CC BY 2.0|Tony Webster|https://commons.wikimedia.org/wiki/File:Aero_Precision_Breach_Charging_Handle_on_AR-15_Rifle.jpg
+ACC-034|BCM Gunfighter Charging Handle|fallback charging|File:Aero Precision Breach Charging Handle on AR-15 Rifle.jpg|CC BY 2.0|Tony Webster|https://commons.wikimedia.org/wiki/File:Aero_Precision_Breach_Charging_Handle_on_AR-15_Rifle.jpg
+ACC-035|SilencerCo Omega 300|fallback suppressor|File:Suppressors.jpg|Public domain|Cortland at English Wikipedia|https://commons.wikimedia.org/wiki/File:Suppressors.jpg
+ACC-036|Dead Air Sandman-S|fallback suppressor|File:Suppressors.jpg|Public domain|Cortland at English Wikipedia|https://commons.wikimedia.org/wiki/File:Suppressors.jpg
+ACC-037|SureFire SOCOM556-RC2|persis|File:SureFire SOCOM556-RC2 Silencer - Rifle Suppressor.jpg|CC BY 2.0|Tony Webster|https://commons.wikimedia.org/wiki/File:SureFire_SOCOM556-RC2_Silencer_-_Rifle_Suppressor.jpg
+ACC-038|Griffin Armament Recce 5|fallback suppressor|File:Suppressors.jpg|Public domain|Cortland at English Wikipedia|https://commons.wikimedia.org/wiki/File:Suppressors.jpg
+ACC-039|OSS Helix 5.56|fallback suppressor|File:Suppressors.jpg|Public domain|Cortland at English Wikipedia|https://commons.wikimedia.org/wiki/File:Suppressors.jpg
+ACC-040|Dead Air Nomad-30|fallback suppressor|File:Suppressors.jpg|Public domain|Cortland at English Wikipedia|https://commons.wikimedia.org/wiki/File:Suppressors.jpg
+ACC-041|Magpul PMAG 30 Gen M3|persis|File:Magpul AR-15 PMAG 30-round Rifle Magazines (45777799584).jpg|CC BY 2.0|Tony Webster from Minneapolis, Minnesota, United States|https://commons.wikimedia.org/wiki/File:Magpul_AR-15_PMAG_30-round_Rifle_Magazines_(45777799584).jpg
+ACC-042|Lancer L5AWM 30rd|fallback magazine|File:Magpul PMAG.jpg|CC BY 2.0|Joe Cereghino|https://commons.wikimedia.org/wiki/File:Magpul_PMAG.jpg
+ACC-043|Hexmag 30rd|fallback magazine|File:Magpul PMAG.jpg|CC BY 2.0|Joe Cereghino|https://commons.wikimedia.org/wiki/File:Magpul_PMAG.jpg
+ACC-044|BCM PMAG 30rd|fallback magazine|File:Magpul PMAG.jpg|CC BY 2.0|Joe Cereghino|https://commons.wikimedia.org/wiki/File:Magpul_PMAG.jpg
+ACC-045|Magpul PMAG 40 Gen M3|fallback magazine|File:Magpul PMAG.jpg|CC BY 2.0|Joe Cereghino|https://commons.wikimedia.org/wiki/File:Magpul_PMAG.jpg
+ACC-046|Magpul PMAG D-50|fallback magazine|File:Magpul PMAG.jpg|CC BY 2.0|Joe Cereghino|https://commons.wikimedia.org/wiki/File:Magpul_PMAG.jpg
+ACC-047|Drum Magazine 50rd 9mm|fallback magazine|File:Magpul PMAG.jpg|CC BY 2.0|Joe Cereghino|https://commons.wikimedia.org/wiki/File:Magpul_PMAG.jpg
+ACC-048|Drum Magazine 60rd 5.56|fallback magazine|File:Magpul PMAG.jpg|CC BY 2.0|Joe Cereghino|https://commons.wikimedia.org/wiki/File:Magpul_PMAG.jpg
+ACC-049|HK MP5 30rd Magazine|fallback magazine|File:Magpul PMAG.jpg|CC BY 2.0|Joe Cereghino|https://commons.wikimedia.org/wiki/File:Magpul_PMAG.jpg
+ACC-050|SIG MPX 30rd Magazine|fallback magazine|File:Magpul PMAG.jpg|CC BY 2.0|Joe Cereghino|https://commons.wikimedia.org/wiki/File:Magpul_PMAG.jpg
+ACC-051|CZ Scorpion 30rd Magazine|fallback magazine|File:Magpul PMAG.jpg|CC BY 2.0|Joe Cereghino|https://commons.wikimedia.org/wiki/File:Magpul_PMAG.jpg
+ACC-052|FN P90 50rd Magazine|fallback magazine|File:Magpul PMAG.jpg|CC BY 2.0|Joe Cereghino|https://commons.wikimedia.org/wiki/File:Magpul_PMAG.jpg
+ACC-053|HK MP7 40rd Magazine|fallback magazine|File:Magpul PMAG.jpg|CC BY 2.0|Joe Cereghino|https://commons.wikimedia.org/wiki/File:Magpul_PMAG.jpg
+ACC-054|AR-15 Bolt Carrier Group|persis|File:AR-15 Bolt Carrier Group (BCG).jpg|CC BY 2.0|Tony Webster|https://commons.wikimedia.org/wiki/File:AR-15_Bolt_Carrier_Group_(BCG).jpg
+ACC-055|BCM BCG Full Auto|fallback bcg|File:Desert Tech MDR Bolt Carrier Group.jpg|CC0|Odinforever2000|https://commons.wikimedia.org/wiki/File:Desert_Tech_MDR_Bolt_Carrier_Group.jpg
+ACC-056|Geissele Super 42 BCG|fallback bcg|File:Desert Tech MDR Bolt Carrier Group.jpg|CC0|Odinforever2000|https://commons.wikimedia.org/wiki/File:Desert_Tech_MDR_Bolt_Carrier_Group.jpg
+ACC-057|LMT Enhanced BCG|fallback bcg|File:Desert Tech MDR Bolt Carrier Group.jpg|CC0|Odinforever2000|https://commons.wikimedia.org/wiki/File:Desert_Tech_MDR_Bolt_Carrier_Group.jpg
+ACC-058|Faxon BCG|fallback bcg|File:Desert Tech MDR Bolt Carrier Group.jpg|CC0|Odinforever2000|https://commons.wikimedia.org/wiki/File:Desert_Tech_MDR_Bolt_Carrier_Group.jpg
+ACC-059|Toolcraft BCG|fallback bcg|File:Desert Tech MDR Bolt Carrier Group.jpg|CC0|Odinforever2000|https://commons.wikimedia.org/wiki/File:Desert_Tech_MDR_Bolt_Carrier_Group.jpg
+ACC-060|Ballistic Advantage 16" Barrel|fallback barrel|File:Barrel Rifling Borescope Keppeler 7.5x55 Swiss 200 shots.jpg|CC BY-SA 4.0|BreTho|https://commons.wikimedia.org/wiki/File:Barrel_Rifling_Borescope_Keppeler_7.5x55_Swiss_200_shots.jpg
+ACC-061|Faxon 14.5" Pinned Barrel|fallback barrel|File:Barrel Rifling Borescope Keppeler 7.5x55 Swiss 200 shots.jpg|CC BY-SA 4.0|BreTho|https://commons.wikimedia.org/wiki/File:Barrel_Rifling_Borescope_Keppeler_7.5x55_Swiss_200_shots.jpg
+ACC-062|Criterion 18" Match Barrel|fallback barrel|File:Barrel Rifling Borescope Keppeler 7.5x55 Swiss 200 shots.jpg|CC BY-SA 4.0|BreTho|https://commons.wikimedia.org/wiki/File:Barrel_Rifling_Borescope_Keppeler_7.5x55_Swiss_200_shots.jpg
+ACC-063|Rosco 16" CHF Barrel|fallback barrel|File:Barrel Rifling Borescope Keppeler 7.5x55 Swiss 200 shots.jpg|CC BY-SA 4.0|BreTho|https://commons.wikimedia.org/wiki/File:Barrel_Rifling_Borescope_Keppeler_7.5x55_Swiss_200_shots.jpg
+ACC-064|Geissele Super Duty 14.5"|fallback barrel|File:Barrel Rifling Borescope Keppeler 7.5x55 Swiss 200 shots.jpg|CC BY-SA 4.0|BreTho|https://commons.wikimedia.org/wiki/File:Barrel_Rifling_Borescope_Keppeler_7.5x55_Swiss_200_shots.jpg
+ACC-065|SureFire WarComp Flash Hider|fallback muzzle|File:Threaded Flash Hider.jpg|CC BY-SA 3.0|Jonathanmallard|https://commons.wikimedia.org/wiki/File:Threaded_Flash_Hider.jpg
+ACC-066|Dead Air Keymo Flash Hider|fallback muzzle|File:Threaded Flash Hider.jpg|CC BY-SA 3.0|Jonathanmallard|https://commons.wikimedia.org/wiki/File:Threaded_Flash_Hider.jpg
+ACC-067|Griffin Armament Taper Mount|fallback muzzle|File:Threaded Flash Hider.jpg|CC BY-SA 3.0|Jonathanmallard|https://commons.wikimedia.org/wiki/File:Threaded_Flash_Hider.jpg
+ACC-068|SilencerCo ASR Flash Hider|fallback muzzle|File:Threaded Flash Hider.jpg|CC BY-SA 3.0|Jonathanmallard|https://commons.wikimedia.org/wiki/File:Threaded_Flash_Hider.jpg
+ACC-069|VSeven 2-Port Muzzle Brake|fallback muzzle|File:Threaded Flash Hider.jpg|CC BY-SA 3.0|Jonathanmallard|https://commons.wikimedia.org/wiki/File:Threaded_Flash_Hider.jpg
+ACC-070|Precision Armament M4-72|fallback brake|File:Muzzle brake maschine gun.jpg|CC BY-SA 3.0||https://commons.wikimedia.org/wiki/File:Muzzle_brake_maschine_gun.jpg
+ACC-071|Magpul MS4 Sling|fallback sling|File:AR-15 style rifle with two-point sling on forest floor.jpg|CC BY-SA 4.0|Bradley Lanphear for CAT Outdoors|https://commons.wikimedia.org/wiki/File:AR-15_style_rifle_with_two-point_sling_on_forest_floor.jpg
+ACC-072|Blue Force Gear Vickers Sling|fallback sling|File:AR-15 style rifle with two-point sling on forest floor.jpg|CC BY-SA 4.0|Bradley Lanphear for CAT Outdoors|https://commons.wikimedia.org/wiki/File:AR-15_style_rifle_with_two-point_sling_on_forest_floor.jpg
+ACC-073|Ferro Concepts Slingster|fallback sling|File:AR-15 style rifle with two-point sling on forest floor.jpg|CC BY-SA 4.0|Bradley Lanphear for CAT Outdoors|https://commons.wikimedia.org/wiki/File:AR-15_style_rifle_with_two-point_sling_on_forest_floor.jpg
+ACC-074|Haley Strategic Thorntail|fallback sling|File:AR-15 style rifle with two-point sling on forest floor.jpg|CC BY-SA 4.0|Bradley Lanphear for CAT Outdoors|https://commons.wikimedia.org/wiki/File:AR-15_style_rifle_with_two-point_sling_on_forest_floor.jpg
+ACC-075|Spiritus Systems LV119|fallback platecarrier|File:NIJ LVLIIIA Kogelvrij vest, BA8001.jpg|CC BY-SA 3.0|PMullahaa|https://commons.wikimedia.org/wiki/File:NIJ_LVLIIIA_Kogelvrij_vest,_BA8001.jpg
+ACC-076|Crye Precision JPC 2.0|fallback platecarrier|File:NIJ LVLIIIA Kogelvrij vest, BA8001.jpg|CC BY-SA 3.0|PMullahaa|https://commons.wikimedia.org/wiki/File:NIJ_LVLIIIA_Kogelvrij_vest,_BA8001.jpg
+ACC-077|HSGI RAC Plate Carrier|fallback platecarrier|File:NIJ LVLIIIA Kogelvrij vest, BA8001.jpg|CC BY-SA 3.0|PMullahaa|https://commons.wikimedia.org/wiki/File:NIJ_LVLIIIA_Kogelvrij_vest,_BA8001.jpg
+ACC-077|Condor MOPC|fallback platecarrier|File:NIJ LVLIIIA Kogelvrij vest, BA8001.jpg|CC BY-SA 3.0|PMullahaa|https://commons.wikimedia.org/wiki/File:NIJ_LVLIIIA_Kogelvrij_vest,_BA8001.jpg
+ACC-078|Hesco 4401 Level IV Plate|fallback armorplate|File:Granit ceramic plate for 6B45.jpg|CC BY-SA 4.0|User:VitalyKuzmin|https://commons.wikimedia.org/wiki/File:Granit_ceramic_plate_for_6B45.jpg
+ACC-079|RMA 1155 Level IV Plate|fallback armorplate|File:Granit ceramic plate for 6B45.jpg|CC BY-SA 4.0|User:VitalyKuzmin|https://commons.wikimedia.org/wiki/File:Granit_ceramic_plate_for_6B45.jpg
+ACC-080|LTC 26605 Level III+ Plate|fallback armorplate|File:Granit ceramic plate for 6B45.jpg|CC BY-SA 4.0|User:VitalyKuzmin|https://commons.wikimedia.org/wiki/File:Granit_ceramic_plate_for_6B45.jpg
+ACC-081|Hesco 4800 Level III Plate|fallback armorplate|File:Granit ceramic plate for 6B45.jpg|CC BY-SA 4.0|User:VitalyKuzmin|https://commons.wikimedia.org/wiki/File:Granit_ceramic_plate_for_6B45.jpg
+ACC-082|Crye Precision G3 Combat Pants|fallback apparel|File:Danish Nordic Combat Uniform (Layer 1A+1B).jpg|CC BY-SA 4.0|Skjoldbro|https://commons.wikimedia.org/wiki/File:Danish_Nordic_Combat_Uniform_(Layer_1A%2B1B).jpg
+ACC-083|Crye Precision G3 Combat Shirt|fallback apparel|File:Danish Nordic Combat Uniform (Layer 1A+1B).jpg|CC BY-SA 4.0|Skjoldbro|https://commons.wikimedia.org/wiki/File:Danish_Nordic_Combat_Uniform_(Layer_1A%2B1B).jpg
+ACC-084|Vertx Phantom LT Pants|fallback apparel|File:Danish Nordic Combat Uniform (Layer 1A+1B).jpg|CC BY-SA 4.0|Skjoldbro|https://commons.wikimedia.org/wiki/File:Danish_Nordic_Combat_Uniform_(Layer_1A%2B1B).jpg
+ACC-085|5.11 Tactical Apex Pants|fallback apparel|File:Danish Nordic Combat Uniform (Layer 1A+1B).jpg|CC BY-SA 4.0|Skjoldbro|https://commons.wikimedia.org/wiki/File:Danish_Nordic_Combat_Uniform_(Layer_1A%2B1B).jpg
+ACC-086|Mechanix Wear M-Pact Gloves|fallback gloves|File:Snowboard glove with Kevlar reenforcement 1990ies.jpeg|CC BY-SA 4.0|Pittigrilli~commonswiki|https://commons.wikimedia.org/wiki/File:Snowboard_glove_with_Kevlar_reenforcement_1990ies.jpeg
+ACC-087|Oakley SI Ballistic M Frame|fallback eyewear|File:Ballistic eyewear.jpg|CC BY-SA 3.0|Yozh|https://commons.wikimedia.org/wiki/File:Ballistic_eyewear.jpg
+ACC-088|ESS Crossbow Suppressor|fallback eyewear|File:Ballistic eyewear.jpg|CC BY-SA 3.0|Yozh|https://commons.wikimedia.org/wiki/File:Ballistic_eyewear.jpg
+ACC-089|Revision Military Stingerhawk|fallback eyewear|File:Ballistic eyewear.jpg|CC BY-SA 3.0|Yozh|https://commons.wikimedia.org/wiki/File:Ballistic_eyewear.jpg
+ACC-090|SureFire EP4 Ear Pro|fallback hearing|File:Peltor earmuffs.jpg|CC BY-SA 4.0|JiriMatejicek|https://commons.wikimedia.org/wiki/File:Peltor_earmuffs.jpg
+ACC-091|3M Peltor ComTac VI|fallback hearing|File:Peltor earmuffs.jpg|CC BY-SA 4.0|JiriMatejicek|https://commons.wikimedia.org/wiki/File:Peltor_earmuffs.jpg
+ACC-092|Ops-Core AMP Headset|fallback hearing|File:Peltor earmuffs.jpg|CC BY-SA 4.0|JiriMatejicek|https://commons.wikimedia.org/wiki/File:Peltor_earmuffs.jpg
+ACC-093|Walker's Razor Slim|fallback hearing|File:Peltor earmuffs.jpg|CC BY-SA 4.0|JiriMatejicek|https://commons.wikimedia.org/wiki/File:Peltor_earmuffs.jpg
+ACC-094|Garmin Tactix 7|persis|File:Garmin tactix.JPG|CC BY-SA 3.0|Hieronymousch|https://commons.wikimedia.org/wiki/File:Garmin_tactix.JPG
+ACC-095|Garmin Instinct 2X Tactical|persis|File:Garmin instinct.jpg|CC BY-SA 4.0|Jothishbabu|https://commons.wikimedia.org/wiki/File:Garmin_instinct.jpg
+ACC-096|Kestrel 5700 Ballistics|fallback weather|File:Vane style anemometer 20141012 085944.jpg|CC BY-SA 4.0|Ka23 13|https://commons.wikimedia.org/wiki/File:Vane_style_anemometer_20141012_085944.jpg
+ACC-097|Applied Ballistics Kestrel Link|fallback software|File:Ballistic table for 7.62x51 mm NATO (mrad and moa).png|CC BY-SA 4.0|Sauer202|https://commons.wikimedia.org/wiki/File:Ballistic_table_for_7.62x51_mm_NATO_(mrad_and_moa).png
+ACC-098|Hornady 4DOF Solver|fallback software|File:Ballistic table for 7.62x51 mm NATO (mrad and moa).png|CC BY-SA 4.0|Sauer202|https://commons.wikimedia.org/wiki/File:Ballistic_table_for_7.62x51_mm_NATO_(mrad_and_moa).png
+ACC-099|Strelok Pro Ballistic Calculator|fallback software|File:Ballistic table for 7.62x51 mm NATO (mrad and moa).png|CC BY-SA 4.0|Sauer202|https://commons.wikimedia.org/wiki/File:Ballistic_table_for_7.62x51_mm_NATO_(mrad_and_moa).png
+ACC-100|Range Finder Sig Kilo 2400|fallback rangefinder|File:2024-09-14 PA Laser Rangefinder 003.jpg|Public domain|8th Field Artillery Battalion, Army Artillery Regiment (AAR), Philippine Army (PA)|https://commons.wikimedia.org/wiki/File:2024-09-14_PA_Laser_Rangefinder_003.jpg

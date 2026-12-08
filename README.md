@@ -127,6 +127,18 @@ Customer baru juga dapat didaftarkan melalui layar registrasi (ID otomatis `CST-
 | **Ammunition** | 25+ | 9mm (FMJ/JHP/+P+), 5.56 (M855/M193/MK262), 7.62 (M80/M118LR), .308 Match, .338 Lapua, .50 BMG (Ball/AMAX), 12ga (Buck/Slug), 5.7, 4.6, .45 ACP, .40 S&W, .300 BLK (supersonic/subsonic), 7.62×39, 5.45×39, .300 PRC, .300 Win Mag |
 | **Accessories** | 100+ | Optics (Aimpoint, EOTech, Trijicon VCOG, Nightforce, Vortex, Primary Arms, Holosun, Sig, Leupold), Mounts (Scalarworks, Geissele, ADM), Lights (SureFire, Modlite, Cloud, Streamlight), Triggers (Geissele, TriggerTech, Hipertouch, CMC), Stocks (Magpul, BCM, LUTH-AR), Grips (Magpul, BCM, Geissele), CH (Radian, Geissele, BCM), Suppressors (SilencerCo, Dead Air, SureFire, Griffin, OSS), Magazines (PMAG, Lancer, Hexmag, BCM, Drums, MP5/MPX/Scorpion/P90/MP7), BCGs (Mil-spec, BCM, Geissele, LMT, Faxon, Toolcraft), Barrels (Ballistic Advantage, Faxon, Criterion, Rosco, Geissele), Muzzle Devices (SureFire, Dead Air, Griffin, SilencerCo, VSeven, Precision Armament), Slings (Magpul, BFG, Ferro, Haley), Armor (Spiritus LV119, Crye JPC, HSGI, Condor, Hesco, RMA, LTC), Apparel (Crye G3, Vertx, 5.11), Gloves (Mechanix), Eyewear (Oakley, ESS, Revision), Hearing (SureFire EP4, Peltor ComTac, Ops-Core AMP, Walker's), GPS (Garmin Tactix/Instinct), Ballistics (Kestrel 5700, AB Link, Hornady 4DOF, Strelok), Rangefinder (Sig Kilo 2400) |
 
+### Foto Produk
+
+Setiap item katalog ditampilkan dengan foto pada kartu produk
+(`src/web/ui/assets/products/<ID>.jpg`, kanvas 904×508). Foto berasal dari
+**Wikimedia Commons** dengan lisensi bebas (CC BY, CC BY-SA, CC0, atau domain
+publik). Daftar lengkap sumber, lisensi, dan kreator setiap foto tercatat di
+[`data/foto-sumber.txt`](data/foto-sumber.txt).
+
+Sebagian item memakai foto model yang persis; item lain memakai foto
+brand/kategori terdekat (misalnya varian Glock memakai foto Glock, amunisi
+memakai foto kaliber yang sama) agar gambar tetap relevan dengan nama barang.
+
 ---
 
 ## Alur Demo Singkat
